@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DASHBOARD PROGRESS - SUMATERA</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0b172a;
+      --navy-2: #13233c;
+      --cyan: #06b6d4;
+      --blue: #2563eb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 16px 24px;
+      border-bottom: 3px solid var(--cyan);
+    }
+    .wrap { max-width: 1380px; margin: 0 auto; }
+    .hdr-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hdr-title { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.3px; }
+    .hdr-sub { margin: 4px 0 0; font-size: 12px; color: #67e8f9; }
+    .brand-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge-brand {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .b-xls { background: #1d4ed8; }
+    .b-tsel { background: #e11d48; }
+    .b-hw { background: #0891b2; }
+
+    main { padding: 20px 24px 40px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      margin-bottom: 16px;
+    }
+    .section-title { margin: 0 0 12px; font-size: 14px; font-weight: 700; color: var(--navy); }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(140px, 1fr)) auto;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 980px) { .filters-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .filters-grid { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    select, input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+    button {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    button.secondary { background: #fff; color: var(--text); border-color: #cbd5e1; }
+    button.success { background: #059669; border-color: #059669; }
+    button.dark { background: var(--navy); border-color: var(--navy); }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1180px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .kpi-lbl { font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .kpi-num { font-size: 21px; font-weight: 800; margin: 5px 0 2px; color: var(--navy); }
+    .kpi-note { font-size: 11px; color: var(--muted); }
+
+    .sub-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 768px) { .sub-grid-2 { grid-template-columns: 1fr; } }
+
+    .health-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (max-width: 768px) { .health-grid { grid-template-columns: 1fr; } }
+
+    .health-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+    }
+    .h-tag { font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .h-val { font-size: 20px; font-weight: 800; margin: 4px 0; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .charts-grid { grid-template-columns: 1fr; } }
+
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+
+    .bar-item { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; font-weight: 600; }
+    .bar-bg { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: flex; }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 820px) { .insight-grid { grid-template-columns: 1fr; } }
+    .insight-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .p-ok { background: #d1fae5; color: #065f46; }
+    .p-warn { background: #fef3c7; color: #92400e; }
+    .p-bad { background: #fee2e2; color: #991b1b; }
+
+    .table-wrap { overflow-x: auto; max-height: 380px; border: 1px solid var(--border); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f1f5f9; color: #334155; font-size: 11px; text-transform: uppercase; position: sticky; top: 0; }
+    tbody tr:hover { background: #eff6ff; cursor: pointer; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin: 12px 0;
+    }
+    @media print {
+      header, .filters-card, .toolbar, .modal-bg { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hdr-flex">
+    <div>
+      <h1 class="hdr-title">DASHBOARD PROGRESS - SUMATERA</h1>
+      <p id="liveStatus" class="hdr-sub">Live Tracker Ready • Auto-Sync &amp; Real-Time Calculation Active</p>
+    </div>
+    <div class="brand-badges">
+      <span class="badge-brand b-xls">XLSMART</span>
+      <span class="badge-brand b-tsel">TELKOMSEL</span>
+      <span class="badge-brand b-hw">HUAWEI</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card filters-card">
+    <div class="filters-grid">
+      <div>
+        <label for="fOperator">Operator</label>
+        <select id="fOperator">
+          <option value="ALL">All Operators</option>
+          <option value="XLSMART">XLSMART</option>
+          <option value="Telkomsel">Telkomsel</option>
+        </select>
+      </div>
+      <div>
+        <label for="fRegion">Delivery Region</label>
+        <select id="fRegion"><option value="ALL">All Regions</option></select>
+      </div>
+      <div>
+        <label for="fSow">SOW Scope</label>
+        <select id="fSow"><option value="ALL">All SOWs</option></select>
+      </div>
+      <div>
+        <label for="fFrom">Date From</label>
+        <input id="fFrom" type="date" />
+      </div>
+      <div>
+        <label for="fTo">Date To</label>
+        <input id="fTo" type="date" />
+      </div>
+      <button id="btnResetFilter" type="button" class="secondary">Reset</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="btn-group">
+        <input id="fileInput" type="file" accept=".csv,.txt" hidden />
+        <button id="btnUpload" type="button">Upload CSV</button>
+        <button id="btnAutoSync" type="button" class="secondary">Auto-Sync Local File</button>
+        <button id="btnExportCsv" type="button" class="success">Export CSV</button>
+        <button id="btnPrint" type="button" class="dark">Export PDF / Print</button>
+        <button id="btnResetData" type="button" class="secondary">Restore Tracker Data</button>
+      </div>
+      <span id="sourceLabel" style="font-size:12px;color:var(--muted);font-weight:600;">Source: TRACKER SUM-06122026.xlsx</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Executive Summary &amp; KPI Cards</h2>
+    <div class="kpi-grid">
+      <div class="kpi" style="border-left-color:#0b172a;">
+        <div class="kpi-lbl">Total Site</div>
+        <div id="kpiTotal" class="kpi-num">0</div>
+        <div id="kpiRows" class="kpi-note">0 SOW rows</div>
+      </div>
+      <div class="kpi" style="border-left-color:#0284c7;">
+        <div class="kpi-lbl">MOS</div>
+        <div id="kpiMos" class="kpi-num">0</div>
+        <div class="kpi-note">M-04 MOS</div>
+      </div>
+      <div class="kpi" style="border-left-color:#06b6d4;">
+        <div class="kpi-lbl">Installation Completed</div>
+        <div id="kpiInst" class="kpi-num">0</div>
+        <div class="kpi-note">M-05 milestone</div>
+      </div>
+      <div class="kpi" style="border-left-color:#2563eb;">
+        <div class="kpi-lbl">Integration</div>
+        <div id="kpiInt" class="kpi-num">0</div>
+        <div class="kpi-note">M-06 / M-06a integrated</div>
+      </div>
+      <div class="kpi" style="border-left-color:#10b981;">
+        <div class="kpi-lbl">ATP Approved</div>
+        <div id="kpiAtp" class="kpi-num">0</div>
+        <div class="kpi-note">M-10 approved</div>
+      </div>
+      <div class="kpi" style="border-left-color:#f59e0b;">
+        <div class="kpi-lbl">GAP MOS–ATP</div>
+        <div id="kpiGap" class="kpi-num">0</div>
+        <div class="kpi-note">Open site gap</div>
+      </div>
+      <div class="kpi" style="border-left-color:#4f46e5;">
+        <div class="kpi-lbl">Overall Progress</div>
+        <div id="kpiOverall" class="kpi-num">0.0%</div>
+        <div id="kpiOverallPct" class="kpi-note">ATP Approved / MOS Ratio</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Project Health Status &amp; Dismantle GAP M-08b</h2>
+    <div class="sub-grid-2">
+      <div class="health-box">
+        <span class="h-tag" style="color:var(--blue);">Dismantle Keep (GAP M-08b %)</span>
+        <div id="dkPct" class="h-val">0%</div>
+        <div id="dkMeta" style="font-size:12px;color:var(--muted);">GAP M-08b: 0 / 0 sites</div>
+      </div>
+      <div class="health-box">
+        <span class="h-tag" style="color:var(--warn);">Dismantle Drop (GAP M-08b %)</span>
+        <div id="ddPct" class="h-val">0%</div>
+        <div id="ddMeta" style="font-size:12px;color:var(--muted);">GAP M-08b: 0 / 0 sites</div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;font-size:12px;color:var(--muted);" id="targetActualLine">
+      Target vs Actual: 0 / 0 • Completed: 0 • Remaining: 0
+    </div>
+
+    <div class="health-grid">
+      <div class="health-box">
+        <span class="h-tag" style="color:var(--ok);">On Track</span>
+        <div id="hOnTrack" class="h-val">0 SOWs</div>
+        <div style="font-size:12px;color:var(--muted);">Progress &ge; 85%</div>
+      </div>
+      <div class="health-box">
+        <span class="h-tag" style="color:var(--warn);">At Risk</span>
+        <div id="hAtRisk" class="h-val">0 SOWs</div>
+        <div style="font-size:12px;color:var(--muted);">Progress 65% – 84.9%</div>
+      </div>
+      <div class="health-box">
+        <span class="h-tag" style="color:var(--bad);">Overdue</span>
+        <div id="hOverdue" class="h-val">0 SOWs</div>
+        <div style="font-size:12px;color:var(--muted);">Progress &lt; 65%</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="charts-grid" style="margin-bottom:16px;">
+    <div class="card" style="margin-bottom:0;">
+      <h2 class="section-title">Overall Progress Trend &amp; Operator &amp; Regional Comparison</h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#0284c7;"></i>MOS</span>
+        <span><i class="dot" style="background:#06b6d4;"></i>Installation</span>
+        <span><i class="dot" style="background:#2563eb;"></i>Integration</span>
+        <span><i class="dot" style="background:#10b981;"></i>ATP Approved</span>
+      </div>
+      <div id="trendSvgBox"></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+      <div id="opRegionBars"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:0;">
+      <h2 class="section-title">Approval Percentage (Donut)</h2>
+      <div id="donutBox"></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+      <h2 class="section-title">SOW Progress Monitoring</h2>
+      <div id="sowProgressBars"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Smart Insight &amp; Project Attention</h2>
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:12px;color:var(--muted);">LOWEST PROGRESS SOW</strong>
+          <span class="pill p-bad">CRITICAL</span>
+        </div>
+        <p id="insLowest" style="margin:8px 0 0;font-size:13px;font-weight:700;">-</p>
+      </div>
+      <div class="insight-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:12px;color:var(--muted);">LARGEST GAP MOS–ATP</strong>
+          <span class="pill p-warn">WARNING</span>
+        </div>
+        <p id="insGap" style="margin:8px 0 0;font-size:13px;font-weight:700;">-</p>
+      </div>
+      <div class="insight-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:12px;color:var(--muted);">NEEDS IMMEDIATE ATTENTION</strong>
+          <span class="pill p-ok">FOCUS</span>
+        </div>
+        <p id="insAttention" style="margin:8px 0 0;font-size:13px;font-weight:700;">-</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h2 class="section-title" style="margin:0;">Detailed Progress Table (Click any row for Drill-Down)</h2>
+      <span style="font-size:11px;color:var(--muted);">Interactive Site / SOW Inspection</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Region</th>
+            <th>SOW</th>
+            <th>Total Site</th>
+            <th>MOS</th>
+            <th>Inst.</th>
+            <th>Integ.</th>
+            <th>ATP Appr.</th>
+            <th>GAP</th>
+            <th>M-08b</th>
+            <th>Progress</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">Data Change &amp; Sync History</h2>
+    <ul id="historyList" style="margin:0;padding-left:18px;font-size:12px;color:#334155;"></ul>
+  </section>
+</main>
+
+<div id="drillModal" class="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:start;">
+      <div>
+        <div id="mOpReg" style="font-size:11px;font-weight:700;color:var(--blue);"></div>
+        <h3 id="mTitle" style="margin:2px 0 0;font-size:18px;"></h3>
+      </div>
+      <button type="button" class="secondary" onclick="closeModal()">Close</button>
+    </div>
+    <div id="mGrid" class="modal-grid"></div>
+    <p id="mActionNote" style="margin:0;font-size:12px;color:#334155;"></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const INITIAL_DATA = [
+    { operator: "XLSMART", region: "South Sumatera", sow: "Dismantle Keep", total_site: 252, mos: 0, inst: 0, integ: 0, atp: 0, gap: 0, m08b: 189, progress_pct: 75.0, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "South Sumatera", sow: "Dismantle Drop", total_site: 38, mos: 0, inst: 0, integ: 0, atp: 0, gap: 0, m08b: 28, progress_pct: 73.7, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "South Sumatera", sow: "MOCN", total_site: 90, mos: 90, inst: 90, integ: 90, atp: 84, gap: 6, m08b: 0, progress_pct: 93.3, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "South Sumatera", sow: "New Site", total_site: 43, mos: 43, inst: 43, integ: 42, atp: 42, gap: 1, m08b: 0, progress_pct: 97.7, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "South Sumatera", sow: "New Link", total_site: 10, mos: 10, inst: 10, integ: 10, atp: 10, gap: 0, m08b: 0, progress_pct: 100.0, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "South Sumatera", sow: "LTC (LB/HB)", total_site: 252, mos: 252, inst: 252, integ: 252, atp: 250, gap: 2, m08b: 0, progress_pct: 99.2, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "South Sumatera", sow: "Swap", total_site: 11, mos: 11, inst: 11, integ: 11, atp: 11, gap: 0, m08b: 0, progress_pct: 100.0, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "South Sumatera", sow: "IPRAN", total_site: 24, mos: 23, inst: 5, integ: 6, atp: 9, gap: 14, m08b: 0, progress_pct: 39.1, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "Central Sumatera", sow: "Dismantle Keep", total_site: 64, mos: 0, inst: 0, integ: 0, atp: 0, gap: 0, m08b: 48, progress_pct: 75.0, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "Central Sumatera", sow: "Dismantle Drop", total_site: 22, mos: 0, inst: 0, integ: 0, atp: 0, gap: 0, m08b: 10, progress_pct: 45.5, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "Central Sumatera", sow: "MOCN", total_site: 57, mos: 57, inst: 57, integ: 55, atp: 55, gap: 2, m08b: 0, progress_pct: 96.5, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "Central Sumatera", sow: "LTC", total_site: 13, mos: 13, inst: 13, integ: 13, atp: 13, gap: 0, m08b: 0, progress_pct: 100.0, updated_date: "2026-12-06" },
+    { operator: "XLSMART", region: "Central Sumatera", sow: "New Site", total_site: 8, mos: 8, inst: 8, integ: 8, atp: 8, gap: 0, m08b: 0, progress_pct: 100.0, updated_date: "2026-12-06" },
+    { operator: "Telkomsel", region: "South Sumatera", sow: "4G NEW", total_site: 7, mos: 7, inst: 7, integ: 7, atp: 6, gap: 1, m08b: 0, progress_pct: 85.7, updated_date: "2026-12-06" },
+    { operator: "Telkomsel", region: "South Sumatera", sow: "4G UPGRADE", total_site: 58, mos: 56, inst: 55, integ: 49, atp: 40, gap: 16, m08b: 0, progress_pct: 71.4, updated_date: "2026-12-06" },
+    { operator: "Telkomsel", region: "South Sumatera", sow: "5G NEW", total_site: 7, mos: 7, inst: 7, integ: 7, atp: 7, gap: 0, m08b: 0, progress_pct: 100.0, updated_date: "2026-12-06" }
+  ];
+
+  let rowsData = INITIAL_DATA.map((d) => ({ ...d }));
+  const changeHistory = ["2026-12-06 14:41 — Loaded 16 SOW rows from TRACKER SUM-06122026.xlsx"];
+  let fileHandle = null;
+  let lastMod = 0;
+
+  const toNum = (v) => {
+    if (typeof v === "number") return Number.isFinite(v) ? v : 0;
+    const n = parseFloat(String(v || "0").replace("%", "").replace(/,/g, "").trim());
+    return Number.isFinite(n) ? n : 0;
+  };
+
+  const statusOf = (pct) => {
+    if (pct >= 85) return { label: "On Track", cls: "p-ok" };
+    if (pct >= 65) return { label: "At Risk", cls: "p-warn" };
+    return { label: "Overdue", cls: "p-bad" };
+  };
+
+  function parseCsvRows(text, fileName) {
+    const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+    if (lines.length < 2) return [];
+    const sep = lines[0].includes(";") ? ";" : ",";
+    const headers = lines[0].split(sep).map((h) => h.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+
+    return lines.slice(1).map((line) => {
+      const cols = line.split(sep).map((c) => c.trim());
+      const r = {};
+      headers.forEach((h, i) => { r[h] = cols[i] || ""; });
+      const opRaw = String(r.operator || (fileName.toUpperCase().includes("TSEL") ? "Telkomsel" : "XLSMART"));
+      const operator = opRaw.toUpperCase().includes("TELKOMSEL") ? "Telkomsel" : "XLSMART";
+      const total_site = toNum(r.total_site || r.site_total || 0);
+      const mos = toNum(r.mos || r.m_04_mos || 0);
+      const inst = toNum(r.inst || r.m_05_installation_complated || r.m_05_inst || 0);
+      const integ = toNum(r.integ || r.m_06_integrated || r.m_06a_integration || 0);
+      const atp = toNum(r.atp || r.m_10_atp_approved || 0);
+      const gap = toNum(r.gap || r.gap_mos_atp_approved || r.gap_mos_atp_closed || Math.max(0, mos - atp));
+      const m08b = toNum(r.m08b || r.m_08b_atp_dismantle || 0);
+      let pct = toNum(r.progress_pct || r.perncentage_atp || r.percentage_mos_atp_approved || 0);
+      if (pct > 0 && pct <= 1) pct = pct * 100;
+      return {
+        operator,
+        region: String(r.region || r.delivery_region || "South Sumatera").trim(),
+        sow: String(r.sow || "").trim(),
+        total_site,
+        mos,
+        inst,
+        integ,
+        atp,
+        gap,
+        m08b,
+        progress_pct: Number(pct.toFixed(1)),
+        updated_date: new Date().toISOString().slice(0, 10)
+      };
+    }).filter((x) => x.sow && !x.sow.toLowerCase().startsWith("grand total") && x.total_site > 0);
+  }
+
+  function populateSelects() {
+    ["fRegion", "fSow"].forEach((id) => {
+      const el = document.getElementById(id);
+      const prev = el.value;
+      const key = id === "fRegion" ? "region" : "sow";
+      const defText = id === "fRegion" ? "All Regions" : "All SOWs";
+      const uniq = Array.from(new Set(rowsData.map((r) => r[key]).filter(Boolean))).sort();
+      el.innerHTML = `<option value="ALL">${defText}</option>` + uniq.map((v) => `<option value="${v}">${v}</option>`).join("");
+      el.value = uniq.includes(prev) ? prev : "ALL";
+    });
+  }
+
+  function getFiltered() {
+    const op = document.getElementById("fOperator").value;
+    const reg = document.getElementById("fRegion").value;
+    const sow = document.getElementById("fSow").value;
+    const from = document.getElementById("fFrom").value;
+    const to = document.getElementById("fTo").value;
+
+    return rowsData.filter((r) => {
+      if (op !== "ALL" && r.operator !== op) return false;
+      if (reg !== "ALL" && r.region !== reg) return false;
+      if (sow !== "ALL" && r.sow !== sow) return false;
+      if (from && r.updated_date < from) return false;
+      if (to && r.updated_date > to) return false;
+      return true;
+    });
+  }
+
+  function calcDismantleM08b(rows, sowName) {
+    const sub = rows.filter((r) => r.sow.toLowerCase() === sowName.toLowerCase());
+    const tot = sub.reduce((a, b) => a + b.total_site, 0);
+    const m08bSum = sub.reduce((a, b) => a + b.m08b, 0);
+    const gap08b = Math.max(0, tot - m08bSum);
+    const pct = tot > 0 ? ((gap08b / tot) * 100).toFixed(1) : "0.0";
+    return { tot, m08bSum, gap08b, pct };
+  }
+
+  function renderCharts(rows) {
+    const checkpoints = rows.slice(0, 10);
+    const w = 640, h = 175, pL = 38, pR = 16, pT = 14, pB = 24;
+    const pW = w - pL - pR, pH = h - pT - pB;
+    const maxY = Math.max(10, ...checkpoints.flatMap((r) => [r.mos, r.inst, r.integ, r.atp]));
+
+    const linePts = (key) => checkpoints.map((r, i) => {
+      const x = checkpoints.length <= 1 ? pL + pW / 2 : pL + (i / (checkpoints.length - 1)) * pW;
+      const y = pT + pH - (r[key] / maxY) * pH;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+
+    document.getElementById("trendSvgBox").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+        <line x1="${pL}" y1="${pT + pH}" x2="${w - pR}" y2="${pT + pH}" stroke="#cbd5e1" />
+        <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + pH}" stroke="#cbd5e1" />
+        <text x="4" y="${pT + 8}" fill="#64748b" font-size="10">${maxY}</text>
+        <text x="14" y="${pT + pH}" fill="#64748b" font-size="10">0</text>
+        <polyline fill="none" stroke="#0284c7" stroke-width="2" points="${linePts("mos")}" />
+        <polyline fill="none" stroke="#06b6d4" stroke-width="2" points="${linePts("inst")}" />
+        <polyline fill="none" stroke="#2563eb" stroke-width="2" points="${linePts("integ")}" />
+        <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="${linePts("atp")}" />
+      </svg>`;
+
+    const grpMap = new Map();
+    rows.forEach((r) => {
+      const k = `${r.operator} — ${r.region}`;
+      const cur = grpMap.get(k) || { total: 0, atp: 0, gap: 0 };
+      cur.total += r.total_site;
+      cur.atp += r.atp;
+      cur.gap += r.gap;
+      grpMap.set(k, cur);
+    });
+    const grpEntries = Array.from(grpMap.entries());
+    const maxGrp = Math.max(1, ...grpEntries.map(([, v]) => v.total));
+
+    document.getElementById("opRegionBars").innerHTML = grpEntries.map(([name, v]) => `
+      <div class="bar-item">
+        <div class="bar-head"><span>${name}</span><span>ATP: ${v.atp} | GAP: ${v.gap} / Total: ${v.total}</span></div>
+        <div class="bar-bg">
+          <div style="width:${((v.atp / maxGrp) * 100).toFixed(1)}%;background:#10b981;"></div>
+          <div style="width:${((v.gap / maxGrp) * 100).toFixed(1)}%;background:#f59e0b;"></div>
+        </div>
+      </div>`).join("");
+
+    const totSites = rows.reduce((a, b) => a + b.total_site, 0);
+    const totAtp = rows.reduce((a, b) => a + b.atp, 0);
+    const pctAppr = totSites > 0 ? Math.min(100, Math.round((totAtp / totSites) * 100)) : 0;
+    const rad = 46, circ = 2 * Math.PI * rad, dash = (pctAppr / 100) * circ;
+
+    document.getElementById("donutBox").innerHTML = `
+      <div style="display:flex;align-items:center;gap:16px;">
+        <svg width="116" height="116" viewBox="0 0 116 116">
+          <circle cx="58" cy="58" r="${rad}" fill="none" stroke="#e2e8f0" stroke-width="12" />
+          <circle cx="58" cy="58" r="${rad}" fill="none" stroke="#10b981" stroke-width="12" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 58 58)" />
+          <text x="58" y="62" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">${pctAppr}%</text>
+        </svg>
+        <div style="font-size:12px;">
+          <div><strong style="color:#10b981;">Approved (ATP):</strong> ${totAtp.toLocaleString()}</div>
+          <div style="margin-top:4px;"><strong style="color:#64748b;">Total Sites:</strong> ${totSites.toLocaleString()}</div>
+        </div>
+      </div>`;
+
+    document.getElementById("sowProgressBars").innerHTML = rows.slice(0, 6).map((row) => {
+      const color = row.progress_pct >= 85 ? "#10b981" : (row.progress_pct >= 65 ? "#f59e0b" : "#ef4444");
+      return `
+        <div class="bar-item">
+          <div class="bar-head"><span>${row.sow} (${row.region.slice(0, 5)})</span><span>${row.progress_pct}%</span></div>
+          <div class="bar-bg"><div style="width:${Math.min(100, row.progress_pct)}%;background:${color};"></div></div>
+        </div>`;
+    }).join("");
+  }
+
+  function renderDashboard() {
+    try {
+      const rows = getFiltered();
+      const totalSite = rows.reduce((a, b) => a + b.total_site, 0);
+      const mos = rows.reduce((a, b) => a + b.mos, 0);
+      const inst = rows.reduce((a, b) => a + b.inst, 0);
+      const integ = rows.reduce((a, b) => a + b.integ, 0);
+      const atp = rows.reduce((a, b) => a + b.atp, 0);
+      const gap = rows.reduce((a, b) => a + b.gap, 0);
+      const overallDiff = atp - mos;
+      const atpToMosRatioPct = mos > 0 ? ((atp / mos) * 100).toFixed(1) : "0.0";
+      const remaining = Math.max(0, totalSite - atp);
+
+      document.getElementById("kpiTotal").textContent = totalSite.toLocaleString();
+      document.getElementById("kpiRows").textContent = `${rows.length} SOW rows`;
+      document.getElementById("kpiMos").textContent = mos.toLocaleString();
+      document.getElementById("kpiInst").textContent = inst.toLocaleString();
+      document.getElementById("kpiInt").textContent = integ.toLocaleString();
+      document.getElementById("kpiAtp").textContent = atp.toLocaleString();
+      document.getElementById("kpiGap").textContent = gap.toLocaleString();
+      document.getElementById("kpiOverall").textContent = `${atpToMosRatioPct}%`;
+      document.getElementById("kpiOverallPct").textContent =
+        `ATP/MOS: ${atp.toLocaleString()}/${mos.toLocaleString()} (Diff: ${overallDiff > 0 ? "+" : ""}${overallDiff.toLocaleString()})`;
+
+      const dk = calcDismantleM08b(rows, "Dismantle Keep");
+      const dd = calcDismantleM08b(rows, "Dismantle Drop");
+      document.getElementById("dkPct").textContent = `${dk.pct}%`;
+      document.getElementById("dkMeta").textContent = `GAP M-08b: ${dk.gap08b} / ${dk.tot} sites (M-08b: ${dk.m08bSum})`;
+      document.getElementById("ddPct").textContent = `${dd.pct}%`;
+      document.getElementById("ddMeta").textContent = `GAP M-08b: ${dd.gap08b} / ${dd.tot} sites (M-08b: ${dd.m08bSum})`;
+
+      document.getElementById("targetActualLine").textContent =
+        `Target vs Actual: ${totalSite.toLocaleString()} / ${atp.toLocaleString()} • Completed: ${atp.toLocaleString()} • Remaining: ${remaining.toLocaleString()}`;
+
+      document.getElementById("hOnTrack").textContent = `${rows.filter((r) => r.progress_pct >= 85).length} SOWs`;
+      document.getElementById("hAtRisk").textContent = `${rows.filter((r) => r.progress_pct >= 65 && r.progress_pct < 85).length} SOWs`;
+      document.getElementById("hOverdue").textContent = `${rows.filter((r) => r.progress_pct < 65).length} SOWs`;
+
+      renderCharts(rows);
+
+      if (rows.length) {
+        const lowest = [...rows].sort((a, b) => a.progress_pct - b.progress_pct)[0];
+        const maxGap = [...rows].sort((a, b) => b.gap - a.gap)[0];
+        const attn = [...rows].sort((a, b) => (b.gap + (100 - b.progress_pct)) - (a.gap + (100 - a.progress_pct)))[0];
+        document.getElementById("insLowest").textContent = `${lowest.sow} (${lowest.operator} - ${lowest.region}) at ${lowest.progress_pct}%`;
+        document.getElementById("insGap").textContent = `${maxGap.sow} (${maxGap.operator}) with ${maxGap.gap} GAP sites`;
+        document.getElementById("insAttention").textContent = `${attn.sow} (${attn.region}) — ${attn.progress_pct}% progress, ${attn.gap} GAP`;
+      } else {
+        document.getElementById("insLowest").textContent = "No matching records";
+        document.getElementById("insGap").textContent = "No matching records";
+        document.getElementById("insAttention").textContent = "No matching records";
+      }
+
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      rows.forEach((r) => {
+        const st = statusOf(r.progress_pct);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${r.operator}</strong></td>
+          <td>${r.region}</td>
+          <td>${r.sow}</td>
+          <td>${r.total_site}</td>
+          <td>${r.mos}</td>
+          <td>${r.inst}</td>
+          <td>${r.integ}</td>
+          <td>${r.atp}</td>
+          <td>${r.gap}</td>
+          <td>${r.m08b}</td>
+          <td><strong>${r.progress_pct}%</strong></td>
+          <td><span class="pill ${st.cls}">${st.label}</span></td>`;
+        tr.onclick = () => openDrillDown(r);
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("historyList").innerHTML = changeHistory.map((h) => `<li>${h}</li>`).join("");
+    } catch (err) {
+      document.getElementById("liveStatus").textContent = `Render error: ${err.message}`;
+    }
+  }
+
+  window.openDrillDown = (r) => {
+    const st = statusOf(r.progress_pct);
+    const ratio = r.mos > 0 ? `${((r.atp / r.mos) * 100).toFixed(1)}%` : "0.0%";
+    document.getElementById("mOpReg").textContent = `${r.operator} • ${r.region} • ${st.label}`;
+    document.getElementById("mTitle").textContent = r.sow;
+    document.getElementById("mGrid").innerHTML = `
+      <div><strong>Total Site:</strong> ${r.total_site}</div>
+      <div><strong>Progress:</strong> ${r.progress_pct}%</div>
+      <div><strong>MOS:</strong> ${r.mos}</div>
+      <div><strong>ATP / MOS Ratio:</strong> ${ratio}</div>
+      <div><strong>Installation:</strong> ${r.inst}</div>
+      <div><strong>Integration:</strong> ${r.integ}</div>
+      <div><strong>ATP Approved:</strong> ${r.atp}</div>
+      <div><strong>GAP MOS–ATP:</strong> ${r.gap}</div>
+      <div><strong>M-08b Dismantle:</strong> ${r.m08b}</div>`;
+    document.getElementById("mActionNote").textContent =
+      r.gap > 0
+        ? `Action needed: Close ${r.gap} open GAP site(s) between MOS and ATP approval.`
+        : "Status healthy: No open MOS–ATP GAP reported.";
+    document.getElementById("drillModal").classList.add("open");
+  };
+
+  window.closeModal = () => {
+    document.getElementById("drillModal").classList.remove("open");
+  };
+
+  const fileInput = document.getElementById("fileInput");
+  document.getElementById("btnUpload").onclick = () => fileInput.click();
+  fileInput.onchange = (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    f.text().then((txt) => {
+      const parsed = parseCsvRows(txt, f.name);
+      if (!parsed.length) {
+        alert("CSV header not recognized. Use columns: Operator,Region,SOW,Total Site,MOS,Installation,Integration,ATP Approved,GAP,M-08b,Progress %");
+        return;
+      }
+      rowsData = parsed;
+      document.getElementById("sourceLabel").textContent = `Source: ${f.name}`;
+      changeHistory.unshift(`${new Date().toLocaleString()} — Uploaded ${parsed.length} rows from ${f.name}`);
+      document.getElementById("liveStatus").textContent = `Updated from ${f.name} at ${new Date().toLocaleTimeString()}`;
+      populateSelects();
+      renderDashboard();
+      fileInput.value = "";
+    });
+  };
+
+  document.getElementById("btnAutoSync").onclick = async () => {
+    if (!window.showOpenFilePicker) {
+      alert("Use Upload CSV button on this browser.");
+      return;
+    }
+    try {
+      const [h] = await window.showOpenFilePicker();
+      fileHandle = h;
+      const f = await h.getFile();
+      lastMod = f.lastModified;
+      const parsed = parseCsvRows(await f.text(), f.name);
+      if (parsed.length) {
+        rowsData = parsed;
+        document.getElementById("sourceLabel").textContent = `Auto-Sync: ${f.name}`;
+        changeHistory.unshift(`${new Date().toLocaleString()} — Enabled Auto-Sync on ${f.name}`);
+        populateSelects();
+        renderDashboard();
+      }
+    } catch (_) {}
+  };
+
+  setInterval(async () => {
+    if (!fileHandle) return;
+    try {
+      const f = await fileHandle.getFile();
+      if (f.lastModified !== lastMod) {
+        lastMod = f.lastModified;
+        const parsed = parseCsvRows(await f.text(), f.name);
+        if (parsed.length) {
+          rowsData = parsed;
+          changeHistory.unshift(`${new Date().toLocaleString()} — Auto-synced changes from ${f.name}`);
+          document.getElementById("liveStatus").textContent = `Auto-synced ${f.name} at ${new Date().toLocaleTimeString()}`;
+          populateSelects();
+          renderDashboard();
+        }
+      }
+    } catch (_) {}
+  }, 2500);
+
+  document.getElementById("btnExportCsv").onclick = () => {
+    const rows = getFiltered();
+    const lines = ["Operator,Region,SOW,Total Site,MOS,Installation,Integration,ATP Approved,GAP,M-08b,Progress %"]
+      .concat(rows.map((r) => [r.operator, `"${r.region}"`, `"${r.sow}"`, r.total_site, r.mos, r.inst, r.integ, r.atp, r.gap, r.m08b, r.progress_pct].join(",")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+    a.download = "dashboard_progress_sumatera.csv";
+    a.click();
+  };
+
+  document.getElementById("btnPrint").onclick = () => window.print();
+
+  document.getElementById("btnResetData").onclick = () => {
+    fileHandle = null;
+    rowsData = INITIAL_DATA.map((d) => ({ ...d }));
+    document.getElementById("sourceLabel").textContent = "Source: TRACKER SUM-06122026.xlsx";
+    changeHistory.unshift(`${new Date().toLocaleString()} — Restored default tracker dataset`);
+    populateSelects();
+    renderDashboard();
+  };
+
+  document.getElementById("btnResetFilter").onclick = () => {
+    ["fOperator", "fRegion", "fSow"].forEach((id) => { document.getElementById(id).value = "ALL"; });
+    ["fFrom", "fTo"].forEach((id) => { document.getElementById(id).value = ""; });
+    renderDashboard();
+  };
+
+  ["fOperator", "fRegion", "fSow", "fFrom", "fTo"].forEach((id) => {
+    document.getElementById(id).addEventListener("change", renderDashboard);
+  });
+
+  populateSelects();
+  renderDashboard();
+})();
+</script>
+</body>
+</html>
