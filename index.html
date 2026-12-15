@@ -106,13 +106,33 @@ body::before{
 .insight b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
 .insight strong{display:block;margin:7px 0 2px;color:var(--navy);font-size:15px}
 .insight span{font-size:11px;color:var(--muted)}
-.tablewrap{overflow:auto;border-bottom:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;min-width:1120px;background:white}
+.tablewrap{overflow:auto;border-bottom:1px solid var(--line);min-height:260px}
+table{width:100%;border-collapse:collapse;min-width:1050px;background:white}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #edf0f5;font-size:12px;white-space:nowrap}
-th{background:#f7f9fc;color:#65738d;font-size:10px;text-transform:uppercase;letter-spacing:.6px;position:sticky;top:0;z-index:2;vertical-align:top}
-.th-title{display:block;margin-bottom:6px;font-weight:750;color:#51607a}
-.col-filter{width:100%;min-width:74px;padding:5px 7px;font-size:11px;border:1px solid #d5deeb;border-radius:6px;background:#fff;color:var(--ink);font-weight:500}
-.col-filter:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(52,120,246,.14)}
+th{background:#f7f9fc;color:#51607a;font-size:10px;text-transform:uppercase;letter-spacing:.6px;position:sticky;top:0;z-index:3;user-select:none}
+.th-flex{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.th-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:22px;padding:0 6px;border-radius:6px;border:1px solid #d5deeb;background:#fff;color:#51607a;cursor:pointer;flex-shrink:0;transition:all .15s ease}
+.th-btn:hover{background:#eaf1fc;border-color:#9bb8eb;color:var(--blue)}
+.th-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.th-btn svg{width:11px;height:11px;fill:currentColor;pointer-events:none}
+
+/* Floating Dropdown Filter Menu */
+.col-popover{position:fixed;z-index:9999;width:250px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(16,29,56,.22);padding:10px;display:none;flex-direction:column;gap:8px;font-size:12px;color:var(--ink)}
+.col-popover.show{display:flex}
+.pop-title{font-size:11px;font-weight:750;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;padding-bottom:4px;border-bottom:1px solid #edf0f5}
+.pop-sort{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pop-sort button{border:1px solid #dce3ee;background:#f8fafd;color:var(--navy);border-radius:7px;padding:6px 8px;font-size:11px;font-weight:650;cursor:pointer}
+.pop-sort button:hover,.pop-sort button.active{background:#eaf1fc;border-color:var(--blue);color:var(--blue)}
+.pop-list{max-height:210px;overflow-y:auto;border:1px solid #edf0f5;border-radius:8px;padding:4px 6px;display:flex;flex-direction:column;gap:2px}
+.pop-item{display:flex;align-items:center;gap:7px;padding:4px 5px;border-radius:5px;cursor:pointer;font-size:12px}
+.pop-item:hover{background:#f4f8ff}
+.pop-item input{margin:0;cursor:pointer}
+.pop-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop-actions{display:flex;justify-content:space-between;gap:6px;padding-top:4px;border-top:1px solid #edf0f5}
+.pop-actions button{flex:1;padding:6px 10px;border-radius:7px;font-size:11px;font-weight:650;cursor:pointer;border:0}
+.pop-clear{background:#f1f5f9;color:#475569}
+.pop-apply{background:var(--blue);color:#fff}
+
 tbody tr{cursor:pointer}
 tbody tr:hover{background:#f4f9ff}
 .tag{padding:4px 7px;border-radius:20px;background:#edf4ff;color:#3565a9;font-size:10px}
@@ -340,7 +360,7 @@ tbody tr:hover{background:#f4f9ff}
   <div class="sectionhead">
     <h2>Detailed Site Progress</h2>
     <div style="display:flex;align-items:center;gap:10px">
-      <small>Filter on each header · Click a row for site details</small>
+      <small>Click dropdown filter button on each header · Click a row for site details</small>
       <button class="btn secondary" id="dtReset" type="button" style="padding:6px 10px;font-size:11px">Reset Column Filters</button>
     </div>
   </div>
@@ -349,18 +369,18 @@ tbody tr:hover{background:#f4f9ff}
       <table>
         <thead>
           <tr>
-            <th><span class="th-title">Operator</span><input class="col-filter" data-col="operator" placeholder="Filter..."></th>
-            <th><span class="th-title">Delivery Region</span><input class="col-filter" data-col="region" placeholder="Filter..."></th>
-            <th><span class="th-title">Site ID</span><input class="col-filter" data-col="site_id" placeholder="Filter..."></th>
-            <th><span class="th-title">DU Name</span><input class="col-filter" data-col="du_name" placeholder="Filter..."></th>
-            <th><span class="th-title">SOW</span><input class="col-filter" data-col="sow" placeholder="Filter..."></th>
-            <th><span class="th-title">MOS</span><input class="col-filter" data-col="mos_display" placeholder="Filter..."></th>
-            <th><span class="th-title">Installation</span><input class="col-filter" data-col="install_display" placeholder="Filter..."></th>
-            <th><span class="th-title">Integration</span><input class="col-filter" data-col="integ_display" placeholder="Filter..."></th>
-            <th><span class="th-title">ATP Approved</span><input class="col-filter" data-col="atp_display" placeholder="Filter..."></th>
-            <th><span class="th-title">GAP</span><input class="col-filter" data-col="gap_val" placeholder="0 / 1"></th>
-            <th><span class="th-title" id="thDismantleOrSir">Dismantle</span><input class="col-filter" data-col="dismantle_col" placeholder="Filter..."></th>
-            <th><span class="th-title">ATP Status</span><input class="col-filter" data-col="milestone_status" placeholder="Filter..."></th>
+            <th><div class="th-flex"><span>Operator</span><button type="button" class="th-btn" data-col="operator" data-label="Operator" title="Dropdown Filter Operator"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>Delivery Region</span><button type="button" class="th-btn" data-col="region" data-label="Delivery Region" title="Dropdown Filter Delivery Region"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>Site ID</span><button type="button" class="th-btn" data-col="site_id" data-label="Site ID" title="Dropdown Filter Site ID"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>DU Name</span><button type="button" class="th-btn" data-col="du_name" data-label="DU Name" title="Dropdown Filter DU Name"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>SOW</span><button type="button" class="th-btn" data-col="sow" data-label="SOW" title="Dropdown Filter SOW"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>MOS</span><button type="button" class="th-btn" data-col="mos_display" data-label="MOS" title="Dropdown Filter MOS"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>Installation</span><button type="button" class="th-btn" data-col="install_display" data-label="Installation" title="Dropdown Filter Installation"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>Integration</span><button type="button" class="th-btn" data-col="integ_display" data-label="Integration" title="Dropdown Filter Integration"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>ATP Approved</span><button type="button" class="th-btn" data-col="atp_display" data-label="ATP Approved" title="Dropdown Filter ATP Approved"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>GAP</span><button type="button" class="th-btn" data-col="gap_val" data-label="GAP" title="Dropdown Filter GAP"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span id="thDismantleOrSir">Dismantle</span><button type="button" class="th-btn" data-col="dismantle_col" data-label="Dismantle / SIR" title="Dropdown Filter Dismantle"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
+            <th><div class="th-flex"><span>ATP Status</span><button type="button" class="th-btn" data-col="milestone_status" data-label="ATP Status" title="Dropdown Filter ATP Status"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
           </tr>
         </thead>
         <tbody id="siteRows"><tr><td colspan="12" class="empty">Loading production data...</td></tr></tbody>
@@ -371,6 +391,23 @@ tbody tr:hover{background:#f4f9ff}
 
   <p class="smallmuted" style="margin:18px 3px">Data source: XL SMART South Sumatera, XL SMART Central Sumatera, and Telkomsel South Sumatera tracker sheets. Metrics are calculated from imported source records. Verify milestone definitions before operational sign-off.</p>
 </main>
+
+<div class="col-popover" id="colPopover">
+  <div class="pop-title" id="popTitle">Filter Column</div>
+  <div class="pop-sort">
+    <button type="button" id="popSortAsc">Sort A → Z</button>
+    <button type="button" id="popSortDesc">Sort Z → A</button>
+  </div>
+  <label class="pop-item" style="font-weight:700;border-bottom:1px solid #edf0f5;padding-bottom:6px">
+    <input type="checkbox" id="popSelectAll" checked>
+    <span>(Select All)</span>
+  </label>
+  <div class="pop-list" id="popList"></div>
+  <div class="pop-actions">
+    <button type="button" class="pop-clear" id="popClear">Clear</button>
+    <button type="button" class="pop-apply" id="popApply">Apply</button>
+  </div>
+</div>
 
 <div class="modal" id="detailModal">
   <div class="modalbox">
@@ -387,12 +424,17 @@ const TABLE='dashboard_sites', SNAP='dashboard_snapshots';
 const DEFAULT_SUPABASE_URL='https://zqghezguaaeumseurunr.supabase.co';
 const DEFAULT_SUPABASE_KEY='sb_publishable_ld_COq336GHWR5y5qAdRow_vYlxPI_0';
 let sb=null,user=null,isAdmin=false,allRows=[],filteredRows=[],detailMatchedRows=[],charts={};
+let colSelections={},activeSort={col:'',dir:1},activePopCol='';
 
 const $=id=>document.getElementById(id);
 const clean=v=>v===null||v===undefined?'':String(v).trim();
 const esc=s=>clean(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const norm=s=>clean(s).toLowerCase().replace(/[\r\n]+/g,' ').replace(/\s+/g,' ').replace(/[^a-z0-9]/g,'');
 const valid=v=>{const x=clean(v).toLowerCase();return x!==''&&!['-','—','na','n/a','null','undefined','not yet','pending','open','ny','no','false','0'].includes(x)};
+const isExcludedUnassignedSow=v=>{
+  const s=clean(v).toLowerCase();
+  return !s||s==='unassigned'||s.startsWith('unassigned ')||s.startsWith('unassigned(')||s.includes('unassigned');
+};
 const isDone=v=>{
   if(!valid(v))return false;
   if(v instanceof Date&&!isNaN(v))return true;
@@ -679,6 +721,9 @@ async function handleExcelUpload(e){
         const duId=clean(pickField(raw,['du_id','du id']));
         if(!duId){skipped++;return;}
 
+        const sowRaw=clean(pickField(raw,['sow','detail_sow','detail sow']));
+        if(isExcludedUnassignedSow(sowRaw)){skipped++;return;}
+
         const opRaw=clean(pickField(raw,['operator','op']));
         const regionRaw=clean(pickField(raw,['delivery_region','delivery region','region_group','region']));
         const sourceTableRaw=clean(pickField(raw,['source_table','source table','table']));
@@ -698,7 +743,7 @@ async function handleExcelUpload(e){
           operator:opRaw||defaultOperator,
           delivery_region:finalRegion,
           region_group:finalRegion,
-          sow:clean(pickField(raw,['sow','detail_sow','detail sow']))||'Unassigned',
+          sow:sowRaw,
           du_name:clean(pickField(raw,['du_name','du name','project_name','project name'])),
           category:pickCategoryField(raw),
           mos_date:asDateStr(pickField(raw,['mos_date','m-04 mos','m-04','m04','mos']))||null,
@@ -717,7 +762,7 @@ async function handleExcelUpload(e){
     }
 
     const totalValid=Object.values(grouped).reduce((acc,mp)=>acc+mp.size,0);
-    if(!totalValid)return setStatus('No valid rows found (missing DU ID).',false);
+    if(!totalValid)return setStatus('No valid rows found (missing DU ID or SOW).',false);
 
     setStatus(`Updating ${totalValid.toLocaleString()} records in Supabase (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size})...`,true);
 
@@ -827,7 +872,9 @@ async function loadData(){
     }
   }catch(_){}
 
-  allRows=rows.map(normalizeViewRow);
+  allRows=rows
+    .map(normalizeViewRow)
+    .filter(r=>!isExcludedUnassignedSow(r.sow));
   populateFilters();
   applyFilters();
   $('lastUpdated').textContent='Last update: '+new Date().toLocaleString();
@@ -849,7 +896,7 @@ function populateFilters(){
     el.value=old;
   };
   fill('regionFilter',allRows.map(r=>r.region),'All Regions');
-  fill('sowFilter',allRows.map(r=>r.sow),'All SOW');
+  fill('sowFilter',allRows.map(r=>r.sow).filter(s=>!isExcludedUnassignedSow(s)),'All SOW');
 }
 
 function applyFilters(){
@@ -860,7 +907,7 @@ function applyFilters(){
     reg='';
   }
   const sow=$('sowFilter').value,from=$('dateFrom').value,to=$('dateTo').value;
-  filteredRows=allRows.filter(r=>(!op||r.operator===op)&&(!reg||r.region===reg)&&(!sow||r.sow===sow)&&(!from||!r.sort_date||r.sort_date>=from)&&(!to||!r.sort_date||r.sort_date<=to));
+  filteredRows=allRows.filter(r=>!isExcludedUnassignedSow(r.sow)&&(!op||r.operator===op)&&(!reg||r.region===reg)&&(!sow||r.sow===sow)&&(!from||!r.sort_date||r.sort_date>=from)&&(!to||!r.sort_date||r.sort_date<=to));
   $('filterCount').textContent=filteredRows.length.toLocaleString()+' records';
   $('scopeLabel').textContent=[op||'All operators',reg||'All regions',sow||'All SOW'].join(' · ');
   renderDashboard();
@@ -922,37 +969,40 @@ function renderApprovalAndSowProgress(a){
 
   const listEl=$('sowProgressList');
   if(!listEl)return;
-  if(!filteredRows.length){
+  const validRows=filteredRows.filter(r=>!isExcludedUnassignedSow(r.sow));
+  if(!validRows.length){
     listEl.innerHTML='<div class="smallmuted">No records available.</div>';
     return;
   }
 
   const groups={};
-  filteredRows.forEach(r=>{
+  validRows.forEach(r=>{
     const regShort=clean(r.region).replace(/\s+sumatera$/i,'').trim();
     const label=regShort&&regShort!=='Unassigned'?`${r.sow} (${regShort})`:r.sow;
     (groups[label]??=[]).push(r);
   });
 
-  listEl.innerHTML=Object.entries(groups).map(([label,rows])=>{
-    const isDismantle=norm(label).includes('dismantle');
-    const done=isDismantle?rows.filter(r=>r.m08_done).length:rows.filter(r=>r.atp_done).length;
-    const denom=isDismantle?rows.length:(rows.filter(r=>r.mos_done).length||rows.length);
-    const ratio=denom?Math.min(100,(done/denom)*100):0;
-    const pctText=Number.isInteger(ratio)?`${ratio}%`:`${ratio.toFixed(1)}%`;
-    const barColor=ratio>=90?'#10b981':'#f59e0b';
-    return `
-      <div class="sow-item">
-        <div class="sow-item-head">
-          <span>${esc(label)}</span>
-          <span>${pctText}</span>
+  listEl.innerHTML=Object.entries(groups)
+    .filter(([label])=>!isExcludedUnassignedSow(label))
+    .map(([label,rows])=>{
+      const isDismantle=norm(label).includes('dismantle');
+      const done=isDismantle?rows.filter(r=>r.m08_done).length:rows.filter(r=>r.atp_done).length;
+      const denom=isDismantle?rows.length:(rows.filter(r=>r.mos_done).length||rows.length);
+      const ratio=denom?Math.min(100,(done/denom)*100):0;
+      const pctText=Number.isInteger(ratio)?`${ratio}%`:`${ratio.toFixed(1)}%`;
+      const barColor=ratio>=90?'#10b981':'#f59e0b';
+      return `
+        <div class="sow-item">
+          <div class="sow-item-head">
+            <span>${esc(label)}</span>
+            <span>${pctText}</span>
+          </div>
+          <div class="sow-bar-bg">
+            <div class="sow-bar-fill" style="width:${ratio.toFixed(1)}%;background:${barColor}"></div>
+          </div>
         </div>
-        <div class="sow-bar-bg">
-          <div class="sow-bar-fill" style="width:${ratio.toFixed(1)}%;background:${barColor}"></div>
-        </div>
-      </div>
-    `;
-  }).join('');
+      `;
+    }).join('');
 }
 
 function renderDashboard(){
@@ -1037,7 +1087,7 @@ function renderDashboard(){
 
   renderApprovalAndSowProgress(a);
 
-  const sows=[...new Set(filteredRows.map(r=>r.sow))].map(s=>{
+  const sows=[...new Set(filteredRows.map(r=>r.sow).filter(s=>!isExcludedUnassignedSow(s)))].map(s=>{
     const sub=filteredRows.filter(r=>r.sow===s);
     const ag=aggregate(sub);
     return{sow:s,...ag};
@@ -1061,21 +1111,117 @@ function renderDashboard(){
   renderDetailTable();
 }
 
+function getColDisplayValue(r, col, isTselFilter){
+  if(col==='dismantle_col')return clean(isTselFilter?r.m09_date_display:r.dismantle_category)||'—';
+  if(col==='gap_val')return String(r.gap_val);
+  return clean(r[col])||'—';
+}
+
+function updateFilterButtonStates(){
+  document.querySelectorAll('.th-btn').forEach(btn=>{
+    const col=btn.dataset.col;
+    const isFiltered=Boolean(colSelections[col]);
+    const isSorted=activeSort.col===col;
+    btn.classList.toggle('active',isFiltered||isSorted);
+  });
+}
+
+function openColPopover(btn){
+  const col=btn.dataset.col;
+  const label=btn.dataset.label||col;
+  const pop=$('colPopover');
+  if(pop.classList.contains('show')&&activePopCol===col){
+    pop.classList.remove('show');
+    activePopCol='';
+    return;
+  }
+  activePopCol=col;
+  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
+
+  $('popTitle').textContent=`Filter: ${label}`;
+  $('popSortAsc').classList.toggle('active',activeSort.col===col&&activeSort.dir===1);
+  $('popSortDesc').classList.toggle('active',activeSort.col===col&&activeSort.dir===-1);
+
+  const uniqueVals=[...new Set(filteredRows.map(r=>getColDisplayValue(r,col,isTselFilter)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const currentSet=colSelections[col]||new Set(uniqueVals);
+
+  $('popList').innerHTML=uniqueVals.map(v=>`
+    <label class="pop-item">
+      <input type="checkbox" value="${esc(v)}" ${currentSet.has(v)?'checked':''}>
+      <span title="${esc(v)}">${esc(v)}</span>
+    </label>
+  `).join('');
+
+  const syncSelectAll=()=>{
+    const allBoxes=[...$('popList').querySelectorAll('input[type="checkbox"]')];
+    $('popSelectAll').checked=allBoxes.length>0&&allBoxes.every(cb=>cb.checked);
+  };
+  syncSelectAll();
+
+  $('popSelectAll').onchange=e=>{
+    $('popList').querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.checked=e.target.checked);
+  };
+  $('popList').onchange=syncSelectAll;
+
+  $('popSortAsc').onclick=()=>{
+    activeSort={col,dir:1};
+    pop.classList.remove('show');
+    activePopCol='';
+    renderDetailTable();
+  };
+  $('popSortDesc').onclick=()=>{
+    activeSort={col,dir:-1};
+    pop.classList.remove('show');
+    activePopCol='';
+    renderDetailTable();
+  };
+  $('popClear').onclick=()=>{
+    delete colSelections[col];
+    if(activeSort.col===col)activeSort={col:'',dir:1};
+    pop.classList.remove('show');
+    activePopCol='';
+    renderDetailTable();
+  };
+  $('popApply').onclick=()=>{
+    const checkedVals=[...$('popList').querySelectorAll('input[type="checkbox"]:checked')].map(cb=>cb.value);
+    if(checkedVals.length===uniqueVals.length){
+      delete colSelections[col];
+    }else{
+      colSelections[col]=new Set(checkedVals);
+    }
+    pop.classList.remove('show');
+    activePopCol='';
+    renderDetailTable();
+  };
+
+  const rect=btn.getBoundingClientRect();
+  const left=Math.min(window.innerWidth-262,Math.max(10,rect.right-250));
+  const top=Math.min(window.innerHeight-360,rect.bottom+6);
+  pop.style.left=`${left}px`;
+  pop.style.top=`${top}px`;
+  pop.classList.add('show');
+}
+
 function renderDetailTable(){
   const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
-  const colFilters=[...document.querySelectorAll('.col-filter')]
-    .map(inp=>({col:inp.dataset.col,val:clean(inp.value).toLowerCase()}))
-    .filter(f=>f.val!=='');
+  updateFilterButtonStates();
 
   detailMatchedRows=filteredRows.filter(r=>{
-    for(const f of colFilters){
-      const cellVal=f.col==='dismantle_col'
-        ?clean(isTselFilter?r.m09_date_display:r.dismantle_category).toLowerCase()
-        :clean(r[f.col]).toLowerCase();
-      if(!cellVal.includes(f.val))return false;
+    for(const [col,allowedSet] of Object.entries(colSelections)){
+      const val=getColDisplayValue(r,col,isTselFilter);
+      if(!allowedSet.has(val))return false;
     }
     return true;
   });
+
+  if(activeSort.col){
+    const {col,dir}=activeSort;
+    detailMatchedRows.sort((a,b)=>{
+      const va=getColDisplayValue(a,col,isTselFilter);
+      const vb=getColDisplayValue(b,col,isTselFilter);
+      return va.localeCompare(vb,undefined,{numeric:true})*dir;
+    });
+  }
 
   $('tableCount').textContent=`${detailMatchedRows.length.toLocaleString()} records`;
   const tbody=$('siteRows');
@@ -1119,12 +1265,25 @@ $('resetFilters').addEventListener('click',()=>{
   applyFilters();
 });
 ['operatorFilter','regionFilter','sowFilter','dateFrom','dateTo'].forEach(id=>$(id).addEventListener('change',applyFilters));
-document.querySelectorAll('.col-filter').forEach(inp=>{
-  inp.addEventListener('input',renderDetailTable);
-  inp.addEventListener('click',e=>e.stopPropagation());
+
+document.querySelectorAll('.th-btn').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    e.stopPropagation();
+    openColPopover(btn);
+  });
+});
+document.addEventListener('click',e=>{
+  const pop=$('colPopover');
+  if(pop.classList.contains('show')&&!pop.contains(e.target)&&!e.target.closest('.th-btn')){
+    pop.classList.remove('show');
+    activePopCol='';
+  }
 });
 $('dtReset').addEventListener('click',()=>{
-  document.querySelectorAll('.col-filter').forEach(inp=>inp.value='');
+  colSelections={};
+  activeSort={col:'',dir:1};
+  $('colPopover').classList.remove('show');
+  activePopCol='';
   renderDetailTable();
 });
 $('siteRows').addEventListener('click',e=>{
