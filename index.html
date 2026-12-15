@@ -853,19 +853,39 @@ async function loadData(){
     from+=step;
   }
 
-  try{
-    const {data:tselData}=await sb.from('tracker_tsel').select('du_id, m_09_sir_approved');
-    if(tselData&&tselData.length){
-      const sirMap=new Map(tselData.map(x=>[clean(x.du_id),x.m_09_sir_approved]));
-      rows=rows.map(r=>{
-        const id=clean(r.du_id);
-        if(!r.m_09_sir_approved&&sirMap.has(id)&&sirMap.get(id)){
-          return{...r,m_09_sir_approved:sirMap.get(id)};
+  // Ambil m_09_sir_approved dan category langsung dari tabel sumber sebagai cadangan jika View dashboard_sites belum mengeksposnya
+  const catMap=new Map();
+  for(const srcTbl of ['tracker_xl_ss','tracker_xl_cs','tracker_tsel']){
+    try{
+      const selCols=srcTbl==='tracker_tsel'?'du_id, category, m_09_sir_approved':'du_id, category';
+      const {data:srcData}=await sb.from(srcTbl).select(selCols);
+      if(srcData&&srcData.length){
+        const sirMap=srcTbl==='tracker_tsel'?new Map(srcData.map(x=>[clean(x.du_id),x.m_09_sir_approved])):null;
+        srcData.forEach(x=>{
+          if(clean(x.category))catMap.set(clean(x.du_id),clean(x.category));
+        });
+        if(sirMap){
+          rows=rows.map(r=>{
+            const id=clean(r.du_id);
+            if(!r.m_09_sir_approved&&sirMap.has(id)&&sirMap.get(id)){
+              return{...r,m_09_sir_approved:sirMap.get(id)};
+            }
+            return r;
+          });
         }
-        return r;
-      });
-    }
-  }catch(_){}
+      }
+    }catch(_){}
+  }
+
+  if(catMap.size){
+    rows=rows.map(r=>{
+      const id=clean(r.du_id);
+      if(!clean(r.category)&&catMap.has(id)){
+        return{...r,category:catMap.get(id)};
+      }
+      return r;
+    });
+  }
 
   allRows=rows
     .map(normalizeViewRow)
@@ -919,8 +939,8 @@ function aggregate(rows){
   const m08=rows.filter(r=>r.m08_done).length;
   const m09=rows.filter(r=>r.m09_done).length;
   const gap=Math.max(0,mos-atp);
-  const remainingBacklog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm==='backlog').length;
-  const remainingFrontlog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm==='frontlog').length;
+  const remainingBacklog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('backlog')).length;
+  const remainingFrontlog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('frontlog')).length;
   return{total:rows.length,mos,install,integ,atp,gap,progress:mos?atp/mos:0,m08,m09,remainingBacklog,remainingFrontlog};
 }
 
