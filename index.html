@@ -9,16 +9,47 @@
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 <style>
-:root{--navy:#101d38;--navy2:#182b4d;--cyan:#12b8d5;--blue:#3478f6;--ink:#17233b;--muted:#71809a;--line:#e5eaf2;--bg:#f4f7fb;--green:#16a477;--yellow:#e5a52d;--red:#df5b61;--white:#fff;--shadow:0 8px 28px rgba(23,43,77,.07)}
+:root{--navy:#101d38;--navy2:#182b4d;--cyan:#12b8d5;--blue:#3478f6;--gold:#e68a1e;--ink:#17233b;--muted:#71809a;--line:#e5eaf2;--bg:#f4f7fb;--green:#16a477;--yellow:#e5a52d;--red:#df5b61;--white:#fff;--shadow:0 8px 28px rgba(23,43,77,.07)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-.app{max-width:1600px;margin:auto;padding:22px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;background:linear-gradient(110deg,var(--navy),#203d68);color:white;padding:20px 24px;border-radius:18px;box-shadow:var(--shadow)}
-.brand{display:flex;align-items:center;gap:14px}
-.brandmark{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),#3b7cff);display:grid;place-items:center;font-weight:900;font-size:15px;overflow:hidden;flex-shrink:0}
-.brandmark img{width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}
+body{
+  position:relative;
+  margin:0;
+  background-color:var(--bg);
+  color:var(--ink);
+  font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.08;
+  background-image:url("songket.png?v=1");
+  background-repeat:repeat;
+  background-size:180px 180px
+}
+.app{position:relative;z-index:1;max-width:1600px;margin:auto;padding:22px}
+.top{
+  position:relative;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  background:linear-gradient(110deg,rgba(11,17,30,.92),rgba(21,37,64,.9));
+  color:white;padding:20px 24px;border-radius:18px;
+  border-bottom:3px solid rgba(230,138,30,.75);
+  box-shadow:var(--shadow);overflow:hidden
+}
+.top::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0.26;
+  background-image:url("songket.png?v=1");
+  background-repeat:repeat;
+  background-size:150px 150px
+}
+.top>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:16px}
+.brandmark{width:80px;height:80px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),#3b7cff);display:grid;place-items:center;font-weight:900;font-size:15px;overflow:hidden;flex-shrink:0;border:2px solid rgba(230,138,30,.7)}
+.brandmark img{width:100%;height:100%;object-fit:contain;background:#fff;padding:2px}
 .brand h1{font-size:20px;margin:0;letter-spacing:.2px}
-.brand p{margin:3px 0 0;color:#b9c8df;font-size:12px}
+.brand p{margin:3px 0 0;color:#d6e2f3;font-size:12px}
 .topright{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .pill{border:1px solid #ffffff40;padding:7px 11px;border-radius:30px;color:#e5efff;font-size:11px}
 .btn{border:0;border-radius:9px;padding:9px 13px;background:var(--blue);color:white;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
@@ -31,30 +62,48 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans
 .status{font-size:12px;color:var(--muted)}
 .status.good{color:var(--green)}
 .status.bad{color:var(--red)}
-.filters{display:flex;gap:10px;align-items:end;flex-wrap:wrap;background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
+.filters{display:flex;gap:10px;align-items:end;flex-wrap:wrap;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
 .table-filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-bottom:1px solid var(--line);background:#fbfcfe}
 .table-filters input,.table-filters select{padding:7px 10px;font-size:12px;min-width:155px}
 .table-filters input.search{min-width:220px;flex:1;max-width:340px}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:10px;font-weight:750;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
 .filters .field{min-width:140px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px}
+.filters .field.grow{flex:1}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px;padding-left:10px;border-left:3px solid var(--gold)}
 .sectionhead h2{font-size:15px;margin:0;color:var(--navy)}
 .sectionhead small{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
 .kpi{position:relative;overflow:hidden}
 .kpi:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;right:-25px;top:-28px;background:var(--tint,#eaf4ff)}
 .kpi .label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.7px;text-transform:uppercase}
 .kpi .value{font-size:29px;font-weight:800;letter-spacing:-1px;margin:8px 0 2px;color:var(--navy)}
 .kpi .sub{font-size:11px;color:var(--muted)}
 .kpi .accent{height:3px;width:36px;border-radius:5px;background:var(--accent,var(--blue));margin-top:12px}
-.two{display:grid;grid-template-columns:1.35fr 1fr;gap:13px}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:13px}
 .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
 .card h3{font-size:13px;margin:0 0 13px;color:var(--navy)}
-.chartbox{height:255px;position:relative}
+.chartbox{height:300px;position:relative}
 .chartbox.small{height:220px}
 .legendnote{font-size:11px;color:var(--muted);margin-top:8px}
+
+/* Approval Percentage (Donut) + SOW Progress Monitoring */
+.donut-top{display:flex;align-items:center;gap:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.donut-box{position:relative;width:116px;height:116px;flex-shrink:0}
+.donut-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:var(--navy);pointer-events:none}
+.donut-stats{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.donut-stat-green{color:#10b981;font-weight:700}
+.donut-stat-green span{color:var(--ink);font-weight:600}
+.donut-stat-muted{color:#64748b;font-weight:700}
+.donut-stat-muted span{color:var(--ink);font-weight:600}
+.sow-progress-wrap{margin-top:14px}
+.sow-progress-wrap h4{font-size:13px;margin:0 0 11px;color:var(--navy);font-weight:750}
+.sow-list{display:flex;flex-direction:column;gap:10px;max-height:245px;overflow-y:auto;padding-right:4px}
+.sow-item-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.sow-bar-bg{width:100%;height:9px;background:#e6ebf2;border-radius:999px;overflow:hidden}
+.sow-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
+
 .insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .insight{padding:13px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe}
 .insight b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
@@ -80,21 +129,22 @@ tbody tr:hover{background:#f4f9ff}
 .detail b{font-size:12px}
 .login{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hidden{display:none!important}
+.public-hide{display:none!important}
 .water{height:4px;border-radius:9px;overflow:hidden;background:#e8f6fb;margin-top:14px}
-.water:after{content:"";display:block;height:100%;width:45%;background:linear-gradient(90deg,transparent,var(--cyan),#69dcf0,transparent);animation:flow 2.7s linear infinite}
+.water:after{content:"";display:block;height:100%;width:45%;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);animation:flow 2.7s linear infinite}
 @keyframes flow{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
 .smallmuted{font-size:10px;color:var(--muted)}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.three{grid-template-columns:1fr}.insights{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.app{padding:12px}.top{align-items:flex-start;flex-direction:column;padding:17px}.grid{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px}.kpi .value{font-size:23px}.insights{grid-template-columns:1fr}.filters .field{flex:1;min-width:42%}.brand h1{font-size:17px}.detailgrid{grid-template-columns:1fr}}
+@media(max-width:600px){.app{padding:12px}.top{align-items:flex-start;flex-direction:column;padding:17px}.brandmark{width:64px;height:64px}.grid{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px}.kpi .value{font-size:23px}.insights{grid-template-columns:1fr}.filters .field{flex:1;min-width:42%}.brand h1{font-size:17px}.detailgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main class="app">
   <header class="top">
     <div class="brand">
-     <div class="brandmark" id="brandLogo">
-  <img src="logo.png?v=2" alt="Logo">
-</div>
+      <div class="brandmark" id="brandLogo">
+        <img src="logo.png?v=1" alt="Logo">
+      </div>
       <div>
         <h1>DASHBOARD PROGRESS — SUMATERA</h1>
         <p>XL SMART &amp; TELKOMSEL · PROJECT DELIVERY MONITORING</p>
@@ -103,15 +153,13 @@ tbody tr:hover{background:#f4f9ff}
     <div class="topright">
       <span class="pill" id="connectionPill">NOT CONNECTED</span>
       <span class="pill" id="lastUpdated">Last update: —</span>
-      <label class="btn ghost" for="logoFile" title="Preview custom logo in browser">Change Logo</label>
-      <input class="hidden" id="logoFile" type="file" accept="image/*">
       <button class="btn ghost" id="refreshBtn">Refresh</button>
       <button class="btn" id="exportXlsx">Export Excel</button>
       <button class="btn" id="exportPdf">Export PDF</button>
     </div>
   </header>
 
-  <section class="setup" id="setupPanel">
+  <section class="setup public-hide" id="setupPanel">
     <strong>Database connection</strong>
     <button class="btn secondary" id="copySqlBtn">Copy database setup SQL</button>
     <input id="supabaseUrl" placeholder="Supabase Project URL">
@@ -120,7 +168,7 @@ tbody tr:hover{background:#f4f9ff}
     <span class="status" id="setupStatus">Enter your Supabase project credentials. They are saved only in this browser.</span>
   </section>
 
-  <section class="setup" id="adminPanel">
+  <section class="setup public-hide" id="adminPanel">
     <div class="login" id="loginForm">
       <strong>User sign in</strong>
       <input id="email" type="email" placeholder="Admin email">
@@ -129,10 +177,6 @@ tbody tr:hover{background:#f4f9ff}
     </div>
     <div class="login hidden" id="adminActions">
       <strong id="userLabel">Signed in</strong>
-      <span id="uploadControl">
-        <label class="btn secondary" for="excelFile">Upload Excel / CSV</label>
-        <input class="hidden" id="excelFile" type="file" accept=".xlsx,.xls,.csv">
-      </span>
       <button class="btn secondary" id="signOutBtn">Sign out</button>
       <span class="smallmuted" id="accessLabel">Signed-in viewer access.</span>
     </div>
@@ -145,6 +189,10 @@ tbody tr:hover{background:#f4f9ff}
     <div class="field"><label>From Date</label><input id="dateFrom" type="date"></div>
     <div class="field"><label>To Date</label><input id="dateTo" type="date"></div>
     <button class="btn secondary" id="resetFilters">Reset Filters</button>
+    <span id="uploadControl">
+      <label class="btn" for="excelFile">Upload Excel / CSV</label>
+      <input class="hidden" id="excelFile" type="file" accept=".xlsx,.xls,.csv">
+    </span>
     <span class="status" id="filterCount">0 records</span>
   </section>
 
@@ -154,29 +202,47 @@ tbody tr:hover{background:#f4f9ff}
     <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff"><div class="label">MOS Completed</div><div class="value" id="kMos">—</div><div class="sub" id="kMosSub">M-04 milestone</div><div class="accent"></div></div>
     <div class="card kpi" style="--accent:#3478f6;--tint:#eaf1ff"><div class="label">Installation Completed</div><div class="value" id="kInstall">—</div><div class="sub">M-05 milestone</div><div class="accent"></div></div>
     <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">Integration</div><div class="value" id="kIntegration">—</div><div class="sub">M-06 / M-06a milestone</div><div class="accent"></div></div>
-    <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">ATP Approved</div><div class="value" id="kAtp">—</div><div class="sub">M-10 milestone</div><div class="accent"></div></div>
+    <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">ATP Approved</div><div class="value" id="kAtp">—</div><div class="sub">M-10 L4 milestone</div><div class="accent"></div></div>
     <div class="card kpi" style="--accent:#e5a52d;--tint:#fff5df"><div class="label">GAP MOS – ATP</div><div class="value" id="kGap">—</div><div class="sub">MOS minus ATP Approved</div><div class="accent"></div></div>
     <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">Overall Progress</div><div class="value" id="kProgress">—</div><div class="sub">ATP Approved / MOS</div><div class="accent"></div></div>
-    <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff"><div class="label">M-08b Dismantle Approved</div><div class="value" id="kDismantle">—</div><div class="sub">Dated M-08b milestone sites</div><div class="accent"></div></div>
+    <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff"><div class="label" id="kDismantleLabel">M-08b Dismantle Approved</div><div class="value" id="kDismantle">—</div><div class="sub" id="kDismantleSub">Dated M-08b milestone sites</div><div class="accent"></div></div>
   </section>
 
   <div class="sectionhead"><h2>Progress Analytics</h2><small>Calculated from the selected site records</small></div>
   <section class="two">
     <div class="card"><h3>Overall Progress Trend</h3><div class="chartbox"><canvas id="trendChart"></canvas></div><div class="legendnote" id="trendNote">2-D weekly line trend across active records.</div></div>
-    <div class="card"><h3>ATP Approval Overview</h3><div class="chartbox"><canvas id="approvalChart"></canvas></div><div class="legendnote">Approved vs remaining MOS sites.</div></div>
+    <div class="card">
+      <h3>Approval Percentage (Donut)</h3>
+      <div class="donut-top">
+        <div class="donut-box">
+          <canvas id="approvalChart"></canvas>
+          <div class="donut-center" id="donutPct">0%</div>
+        </div>
+        <div class="donut-stats">
+          <div class="donut-stat-green">Approved (ATP): <span id="donutAtpCount">0</span></div>
+          <div class="donut-stat-muted">Total Sites: <span id="donutTotalCount">0</span></div>
+        </div>
+      </div>
+      <div class="sow-progress-wrap">
+        <h4>SOW Progress Monitoring</h4>
+        <div class="sow-list" id="sowProgressList">
+          <div class="smallmuted">Awaiting data...</div>
+        </div>
+      </div>
+    </div>
   </section>
   <section class="three" style="margin-top:13px">
     <div class="card"><h3>Operator Comparison</h3><div class="chartbox small"><canvas id="operatorChart"></canvas></div></div>
     <div class="card"><h3>Regional Comparison</h3><div class="chartbox small"><canvas id="regionChart"></canvas></div></div>
-    <div class="card"><h3>Dismantle Progress by Category</h3><div class="chartbox small"><canvas id="dismantleChart"></canvas></div><div class="legendnote">M-08b dated / total sites in category.</div></div>
+    <div class="card"><h3 id="dismantleChartTitle">Dismantle Progress by Category</h3><div class="chartbox small"><canvas id="dismantleChart"></canvas></div><div class="legendnote" id="dismantleChartNote">M-08b dated / total sites in category.</div></div>
   </section>
 
-  <div class="sectionhead"><h2>Project Monitoring</h2><small>Schedule health requires target dates in the source data</small></div>
+  <div class="sectionhead"><h2>Project Monitoring</h2><small>Calculated from Category &amp; milestone status</small></div>
   <section class="grid">
-    <div class="card kpi"><div class="label">Target vs Actual</div><div class="value" id="targetActual">Not set</div><div class="sub">No baseline target date field detected</div></div>
-    <div class="card kpi"><div class="label">Completed</div><div class="value" id="completedCount">—</div><div class="sub">ATP-approved sites</div></div>
-    <div class="card kpi"><div class="label">Remaining</div><div class="value" id="remainingCount">—</div><div class="sub">MOS minus ATP-approved sites</div></div>
-    <div class="card kpi"><div class="label">On Track / At Risk / Overdue</div><div class="value" style="font-size:18px">Not configured</div><div class="sub">Requires agreed baseline schedule dates</div></div>
+    <div class="card kpi" style="--accent:#e5a52d;--tint:#fff5df"><div class="label">Remaining Backlog</div><div class="value" id="remainingBacklogCount">—</div><div class="sub">Backlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
+    <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">Completed</div><div class="value" id="completedCount">—</div><div class="sub">ATP-approved sites (L4)</div><div class="accent"></div></div>
+    <div class="card kpi" style="--accent:#3478f6;--tint:#eaf1ff"><div class="label">Remaining</div><div class="value" id="remainingCount">—</div><div class="sub">MOS minus ATP-approved sites</div><div class="accent"></div></div>
+    <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff"><div class="label">Remaining Frontlog</div><div class="value" id="remainingFrontlogCount">—</div><div class="sub">Frontlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
   </section>
 
   <div class="sectionhead"><h2>Smart Insights &amp; Project Attention</h2><small>Based on current filtered data</small></div>
@@ -208,10 +274,10 @@ tbody tr:hover{background:#f4f9ff}
           <tr>
             <th>Operator</th><th>Delivery Region</th><th>Site ID</th><th>DU Name</th><th>SOW</th>
             <th>MOS</th><th>Installation</th><th>Integration</th><th>ATP Approved</th>
-            <th>GAP</th><th>Dismantle</th><th>ATP Status</th>
+            <th>GAP</th><th id="thDismantleOrSir">Dismantle</th><th>ATP Status</th>
           </tr>
         </thead>
-        <tbody id="siteRows"><tr><td colspan="12" class="empty">Connect to Supabase to load production data.</td></tr></tbody>
+        <tbody id="siteRows"><tr><td colspan="12" class="empty">Loading production data...</td></tr></tbody>
       </table>
     </div>
     <div class="footer"><span id="tableCount">0 records</span><span>Production data only · No demo records</span></div>
@@ -232,6 +298,8 @@ tbody tr:hover{background:#f4f9ff}
 
 <script>
 const TABLE='dashboard_sites', SNAP='dashboard_snapshots';
+const DEFAULT_SUPABASE_URL='https://zqghezguaaeumseurunr.supabase.co';
+const DEFAULT_SUPABASE_KEY='sb_publishable_ld_COq336GHWR5y5qAdRow_vYlxPI_0';
 let sb=null,user=null,isAdmin=false,allRows=[],filteredRows=[],detailMatchedRows=[],charts={};
 
 const $=id=>document.getElementById(id);
@@ -244,89 +312,154 @@ const isDone=v=>{
   if(v instanceof Date&&!isNaN(v))return true;
   const s=clean(v).toLowerCase();
   if(/^\d{4}-\d{2}-\d{2}/.test(s)||/^\d{1,2}[\/\-][a-z0-9]{2,3}[\/\-]\d{2,4}$/i.test(s))return true;
-  if(/^(done|completed|complete|approved|approve|ok|yes|closed|passed|verified|integrated|on air|live)/.test(s))return true;
+  if(/^(done|completed|complete|approved|approve|ok|yes|closed|passed|verified|integrated|on air|live|done\b)/.test(s))return true;
   if(s.includes('done')||s.includes('complete')||s.includes('approv')||s.includes('integrat'))return !s.includes('not ')&&!s.includes('unapprov')&&!s.includes('pending')&&!s.includes('reject');
   return true;
 };
 
 function asDateStr(v){
   if(!valid(v))return '';
-  if(v instanceof Date&&!isNaN(v))return v.toISOString().slice(0,10);
+  if(v instanceof Date&&!isNaN(v)){
+    const y=v.getUTCFullYear(),m=String(v.getUTCMonth()+1).padStart(2,'0'),d=String(v.getUTCDate()).padStart(2,'0');
+    return `${y}-${m}-${d}`;
+  }
   if(typeof v==='number'&&v>20000&&v<80000&&window.XLSX?.SSF){
-    const d=XLSX.SSF.parse_date_code(v);
+    const d=XLSX.SSF.parse_date_code(Math.floor(v));
     if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
   }
   const s=clean(v);
-  const iso=s.match(/^(\d{4}-\d{2}-\d{2})/);
-  if(iso)return iso[1];
+  if(/^\d{5}(\.\d+)?$/.test(s)&&window.XLSX?.SSF){
+    const num=Number(s);
+    if(num>20000&&num<80000){
+      const d=XLSX.SSF.parse_date_code(Math.floor(num));
+      if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+    }
+  }
+  const iso=s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
+  if(iso)return `${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;
+  const dmy=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+  if(dmy){
+    const yr=dmy[3].length===2?'20'+dmy[3]:dmy[3];
+    const p1=Number(dmy[1]),p2=Number(dmy[2]);
+    const day=p1>12?p1:(p2>12?p2:p1);
+    const mon=p1>12?p2:(p2>12?p1:p2);
+    return `${yr}-${String(mon).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+  }
   const d=new Date(s);
-  if(!isNaN(d))return d.toISOString().slice(0,10);
+  if(!isNaN(d)){
+    const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+    return `${y}-${m}-${day}`;
+  }
   return '';
 }
 
 function hasDateValue(v){return Boolean(asDateStr(v))}
 function getMatchingFieldEntries(r,predicate){return Object.entries(r||{}).filter(([k])=>predicate(norm(k)))}
-function getAtpL4DateEntries(r){return getMatchingFieldEntries(r,k=>k.includes('l4')&&!k.includes('l1')&&!k.includes('l2')&&!k.includes('l3'))}
+
+function getAtpL4DateEntries(r){
+  const op=clean(r?.operator).toUpperCase();
+  const src=clean(r?.source_table).toLowerCase();
+  const isTsel=op.includes('TELKOMSEL')||op.includes('TSEL')||src.includes('tsel');
+  return getMatchingFieldEntries(r,k=>{
+    if(k.includes('l1')||k.includes('l2')||k.includes('l3'))return false;
+    if(isTsel){
+      return k.includes('m10')||k.includes('atp');
+    }
+    return k.includes('l4')||k==='atpdate'||k==='atpapproveddate';
+  });
+}
+
 function isFinalAtpApproved(r){return getAtpL4DateEntries(r).some(([,val])=>hasDateValue(val))}
 function getFinalAtpRaw(r){for(const [,val] of getAtpL4DateEntries(r)){if(hasDateValue(val))return val}return ''}
 function getM08bDate(r){for(const [,val] of getMatchingFieldEntries(r,k=>k.includes('08b'))){const dt=asDateStr(val);if(dt)return dt}return ''}
+function getM09SirDate(r){for(const [,val] of getMatchingFieldEntries(r,k=>k.includes('09')||k.includes('sir'))){const dt=asDateStr(val);if(dt)return dt}return ''}
+
+function getCategoryValue(r){
+  if(clean(r.category))return clean(r.category);
+  const catEntry=getMatchingFieldEntries(r,k=>k==='category'||(k.includes('category')&&!k.includes('dismantle'))).find(([,val])=>clean(val)!=='');
+  if(catEntry)return clean(catEntry[1]);
+  if(clean(r.overview))return clean(r.overview);
+  return '';
+}
+
+function normalizeOperator(opRaw, sourceTableRaw){
+  const op=clean(opRaw).toUpperCase();
+  const src=clean(sourceTableRaw).toLowerCase();
+  if(op.includes('TELKOMSEL')||op.includes('TSEL')||src.includes('tsel'))return 'TELKOMSEL';
+  if(op.includes('XL')||src.includes('xl'))return 'XL SMART';
+  return clean(opRaw)||'Unassigned';
+}
 
 function normalizeViewRow(r){
-  const regionVal=clean(r.delivery_region)||clean(r.region_group)||clean(r.region)||'Unassigned';
+  const operatorVal=normalizeOperator(r.operator,r.source_table);
+  let regionVal=clean(r.delivery_region)||clean(r.region_group)||clean(r.region)||'';
+  if(!regionVal&&operatorVal==='TELKOMSEL')regionVal='South Sumatera';
+  if(!regionVal)regionVal='Unassigned';
+
   const sowVal=clean(r.sow)||clean(r.detail_sow)||'Unassigned';
   const siteIdVal=clean(r.du_id)||clean(r.customer_site_id)||clean(r.site_id)||clean(r.source_id)||'';
   const duNameVal=clean(r.du_name)||clean(r.project_name)||'';
-  const mosRaw=r.mos_status??r.mos_date;
-  const instRaw=r.installation_status??r.installation_date;
-  const integRaw=r.integration_status??r.integration_date;
+  const mosRaw=r.mos_status??r.mos_date??r.m_04_mos;
+  const instRaw=r.installation_status??r.installation_date??r.m_05_installation_completed??r.m_05_installation_complated;
+  const integRaw=r.integration_status??r.integration_date??r.m_06a_integration??r.m_06_integrated;
   const atpDone=isFinalAtpApproved(r);
   const atpRaw=atpDone?getFinalAtpRaw(r):'';
   const m08DateStr=getM08bDate(r);
   const m08Done=Boolean(m08DateStr);
+  const m09DateStr=getM09SirDate(r);
+  const m09Done=Boolean(m09DateStr);
   const dismCat=clean(r.dismantle_category)||clean(r.dismantle_status)||(m08Done?'Dated':'—');
-  const atpStat=clean(r.atp_status)||clean(r.atp_l4)||clean(r.milestone_status)||(atpDone?'Approved':'Pending');
+  const atpStat=clean(r.milestone_status)||clean(r.milestone_status_atp)||clean(r.atp_status)||(atpDone?'ATP Approved':'Pending');
   const gapVal=(isDone(mosRaw)&&!atpDone)?1:0;
+  const catRaw=getCategoryValue(r);
 
   return {
     ...r,
-    operator:clean(r.operator)||'Unassigned',
+    operator:operatorVal,
     region:regionVal,
     sow:sowVal,
     site_id:siteIdVal,
     du_name:duNameVal,
+    category:catRaw,
+    category_norm:catRaw.toLowerCase(),
     mos_done:isDone(mosRaw),
     install_done:isDone(instRaw),
     integ_done:isDone(integRaw),
     atp_done:atpDone,
     m08_done:m08Done,
+    m09_done:m09Done,
     gap_val:gapVal,
     m08_date_display:m08DateStr||'—',
+    m09_date_display:m09DateStr||'—',
     mos_display:asDateStr(mosRaw)||clean(mosRaw)||'—',
     install_display:asDateStr(instRaw)||clean(instRaw)||'—',
     integ_display:asDateStr(integRaw)||clean(integRaw)||'—',
     atp_display:atpDone?(asDateStr(atpRaw)||clean(atpRaw)||'—'):'—',
     dismantle_category:dismCat,
     milestone_status:atpStat,
-    sort_date:asDateStr(r.source_updated_at)||asDateStr(atpRaw)||asDateStr(integRaw)||asDateStr(instRaw)||asDateStr(mosRaw)||''
+    sort_date:asDateStr(r.source_updated_at)||asDateStr(atpRaw)||asDateStr(m09DateStr)||asDateStr(integRaw)||asDateStr(instRaw)||asDateStr(mosRaw)||''
   };
 }
 
-function setStatus(t,good=true){const el=$('setupStatus');if(el){el.textContent=t;el.className='status '+(good?'good':'bad')}}
+function setStatus(t,good=true){
+  const el=$('setupStatus')||$('filterCount');
+  if(el){el.textContent=t;if(el.classList)el.className='status '+(good?'good':'bad')}
+}
 
 async function connect(){
-  const url=$('supabaseUrl').value.trim(),key=$('supabaseKey').value.trim();
+  const url=($('supabaseUrl')?.value||DEFAULT_SUPABASE_URL).trim();
+  const key=($('supabaseKey')?.value||DEFAULT_SUPABASE_KEY).trim();
   if(!url||!key)return setStatus('Enter both Project URL and anon/publishable key.',false);
   try{
     localStorage.setItem('sum_sb_url',url);
     localStorage.setItem('sum_sb_key',key);
-    if(!sb)sb=window.supabase.createClient(url,key);
+    sb=window.supabase.createClient(url,key);
     const {data,error}=await sb.auth.getSession();
-    if(error)throw error;
-    user=data.session?.user||null;
+    if(!error)user=data.session?.user||null;
     if(user)await checkAdmin();else updateAuth();
     const pill=$('connectionPill');if(pill){pill.textContent='CONNECTED';pill.style.background='#16845f'}
     setStatus('Connected to Supabase.');
-    if(user){try{await loadData();subscribe()}catch(e){console.error('Load error:',e)}}
+    try{await loadData();subscribe()}catch(e){console.error('Load error:',e)}
   }catch(e){
     setStatus('Connection failed: '+e.message,false);
     const pill=$('connectionPill');if(pill){pill.textContent='CONNECTION ERROR';pill.style.background=''}
@@ -335,14 +468,13 @@ async function connect(){
 
 function updateAuth(){
   if(user){
-    $('loginForm').classList.add('hidden');
-    $('adminActions').classList.remove('hidden');
-    $('userLabel').textContent=user.email||'Signed-in user';
-    $('uploadControl').classList.toggle('hidden',!isAdmin);
-    $('accessLabel').textContent=isAdmin?'Administrator: upload and manage tracker data.':'Viewer: read-only dashboard access.';
+    $('loginForm')?.classList.add('hidden');
+    $('adminActions')?.classList.remove('hidden');
+    if($('userLabel'))$('userLabel').textContent=user.email||'Signed-in user';
+    if($('accessLabel'))$('accessLabel').textContent=isAdmin?'Administrator: upload and manage tracker data.':'Viewer: read-only dashboard access.';
   }else{
-    $('loginForm').classList.remove('hidden');
-    $('adminActions').classList.add('hidden');
+    $('loginForm')?.classList.remove('hidden');
+    $('adminActions')?.classList.add('hidden');
   }
 }
 
@@ -365,9 +497,226 @@ async function login(){
 
 async function signout(){if(sb)await sb.auth.signOut();user=null;isAdmin=false;updateAuth()}
 
+function pickField(rawRow, candidates){
+  const entries=Object.entries(rawRow||{});
+  for(const cand of candidates){
+    const target=norm(cand);
+    const found=entries.find(([k])=>norm(k)===target);
+    if(found&&valid(found[1]))return found[1];
+  }
+  for(const cand of candidates){
+    const target=norm(cand);
+    const found=entries.find(([k])=>norm(k).includes(target));
+    if(found&&valid(found[1]))return found[1];
+  }
+  return '';
+}
+
+function pickCategoryField(rawRow){
+  const entries=Object.entries(rawRow||{});
+  const exact=entries.find(([k])=>norm(k)==='category'||norm(k)==='overview');
+  if(exact&&valid(exact[1]))return clean(exact[1]);
+  const partial=entries.find(([k])=>{
+    const nk=norm(k);
+    return (nk.includes('category')&&!nk.includes('dismantle'))||nk.includes('overview');
+  });
+  return partial&&valid(partial[1])?clean(partial[1]):'';
+}
+
+function pickAtpL4Date(rawRow, targetTable){
+  const entries=Object.entries(rawRow||{});
+  if(targetTable==='tracker_tsel'){
+    for(const [k,v] of entries){
+      const nk=norm(k);
+      if((nk.includes('m10')||nk.includes('atpapproved'))&&!nk.includes('status')&&valid(v)){
+        const dt=asDateStr(v);
+        if(dt)return dt;
+      }
+    }
+    return null;
+  }
+  for(const [k,v] of entries){
+    const nk=norm(k);
+    if(nk.includes('l4')&&!nk.includes('l1')&&!nk.includes('l2')&&!nk.includes('l3')&&valid(v)){
+      const dt=asDateStr(v);
+      if(dt)return dt;
+    }
+  }
+  return null;
+}
+
+function resolveTrackerTable(operatorVal, regionVal, sourceTableRaw){
+  const src=clean(sourceTableRaw).toLowerCase();
+  if(src.includes('tracker_tsel')||src.includes('tsel'))return 'tracker_tsel';
+  if(src.includes('tracker_xl_cs')||src.includes('xl_cs'))return 'tracker_xl_cs';
+  if(src.includes('tracker_xl_ss')||src.includes('xl_ss'))return 'tracker_xl_ss';
+
+  const op=clean(operatorVal).toUpperCase();
+  const reg=clean(regionVal).toLowerCase();
+  if(op.includes('TELKOMSEL')||op.includes('TSEL'))return 'tracker_tsel';
+  if(reg.includes('central')||op.includes('CS'))return 'tracker_xl_cs';
+  return 'tracker_xl_ss';
+}
+
+async function handleExcelUpload(e){
+  const file=e.target.files?.[0];
+  if(!file)return;
+  if(!sb)return alert('Supabase is not connected.');
+
+  try{
+    setStatus(`Reading ${file.name}...`,true);
+    const buffer=await file.arrayBuffer();
+    const wb=XLSX.read(buffer,{type:'array',cellDates:false});
+
+    const sheetToTable={
+      'tracker xls-ss':'tracker_xl_ss',
+      'tracker_xl_ss':'tracker_xl_ss',
+      'tracker xls-cs':'tracker_xl_cs',
+      'tracker_xl_cs':'tracker_xl_cs',
+      'tracker tsel':'tracker_tsel',
+      'tracker_tsel':'tracker_tsel'
+    };
+
+    const matchedSheets=wb.SheetNames.filter(name=>sheetToTable[clean(name).toLowerCase()]);
+    const sheetsToProcess=matchedSheets.length?matchedSheets:[wb.SheetNames[0]];
+
+    const grouped={tracker_tsel:new Map(),tracker_xl_cs:new Map(),tracker_xl_ss:new Map()};
+    let skipped=0;
+
+    for(const sheetName of sheetsToProcess){
+      const ws=wb.Sheets[sheetName];
+      const rawRows=XLSX.utils.sheet_to_json(ws,{defval:''});
+      const forcedTable=sheetToTable[clean(sheetName).toLowerCase()]||
+        (sheetName===wb.SheetNames[0]?'tracker_xl_ss':'');
+
+      rawRows.forEach(raw=>{
+        const duId=clean(pickField(raw,['du_id','du id']));
+        if(!duId){skipped++;return;}
+
+        const opRaw=clean(pickField(raw,['operator','op']));
+        const regionRaw=clean(pickField(raw,['delivery_region','delivery region','region_group','region']));
+        const sourceTableRaw=clean(pickField(raw,['source_table','source table','table']));
+        const targetTable=forcedTable||resolveTrackerTable(opRaw,regionRaw,sourceTableRaw);
+
+        const defaultOperator=targetTable==='tracker_tsel'?'TELKOMSEL':'XL SMART';
+        const defaultRegion=targetTable==='tracker_tsel'
+          ?'South Sumatera'
+          :(targetTable==='tracker_xl_cs'?'Central Sumatera':'South Sumatera');
+
+        const finalRegion=regionRaw||defaultRegion;
+        const atpL4Date=pickAtpL4Date(raw,targetTable);
+
+        const record={
+          du_id:duId,
+          customer_site_id:clean(pickField(raw,['customer_site_id','customer site id','site_id','site id'])),
+          operator:opRaw||defaultOperator,
+          delivery_region:finalRegion,
+          region_group:finalRegion,
+          sow:clean(pickField(raw,['sow','detail_sow','detail sow']))||'Unassigned',
+          du_name:clean(pickField(raw,['du_name','du name','project_name','project name'])),
+          category:pickCategoryField(raw),
+          mos_date:asDateStr(pickField(raw,['mos_date','m-04 mos','m-04','m04','mos']))||null,
+          installation_date:asDateStr(pickField(raw,['installation_date','m-05 installation complated','m-05 installation completed','m-05','m05','installation']))||null,
+          integration_date:asDateStr(pickField(raw,['integration_date','m-06a integration','m-06 integrated','m-06a','m06a','m-06','m06','integration']))||null,
+          m09_sir:asDateStr(pickField(raw,['m_09_sir_approved','m-09 sir approved','m09 sir approved','m-09','m09','sir approved']))||null,
+          atp_l4:atpL4Date,
+          m08b:asDateStr(pickField(raw,['m08b','m-08b','dismantle_date','dismantle']))||null,
+          dismantle_category:clean(pickField(raw,['dismantle_category','dismantle category','dismantle_status'])),
+          milestone_status:clean(pickField(raw,['milestone_status_atp','milestone status atp','milestone_status','milestone status'])),
+          source_updated_at:new Date().toISOString()
+        };
+
+        grouped[targetTable].set(duId,record);
+      });
+    }
+
+    const totalValid=Object.values(grouped).reduce((acc,mp)=>acc+mp.size,0);
+    if(!totalValid)return setStatus('No valid rows found (missing DU ID).',false);
+
+    setStatus(`Updating ${totalValid.toLocaleString()} records in Supabase (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size})...`,true);
+
+    for(const [tbl,mp] of Object.entries(grouped)){
+      const items=[...mp.values()].map(rec=>{
+        if(tbl==='tracker_tsel'){
+          return{
+            du_id:rec.du_id,
+            du_name:rec.du_name||null,
+            sow:rec.sow||null,
+            category:rec.category||null,
+            delivery_region:rec.delivery_region||'South Sumatera',
+            m_04_mos:rec.mos_date||null,
+            m_05_installation_complated:rec.installation_date||null,
+            m_06_integrated:rec.integration_date||null,
+            m_09_sir_approved:rec.m09_sir||null,
+            m_10_atp_approved:rec.atp_l4||null,
+            milestone_status:rec.milestone_status||null,
+            source_updated_at:rec.source_updated_at
+          };
+        }
+        if(tbl==='tracker_xl_ss'){
+          return{
+            du_id:rec.du_id,
+            du_name:rec.du_name||null,
+            sow:rec.sow||null,
+            category:rec.category||null,
+            delivery_region:rec.delivery_region||'South Sumatera',
+            m_04_mos:rec.mos_date||null,
+            m_05_installation_complated:rec.installation_date||null,
+            m_06a_integration:rec.integration_date||null,
+            m_10_atp_approved_l4:rec.atp_l4||null,
+            dismantle_category:rec.dismantle_category||null,
+            m_08b_aproved:rec.m08b||null,
+            milestone_status_atp:rec.milestone_status||null,
+            source_updated_at:rec.source_updated_at
+          };
+        }
+        return{
+          du_id:rec.du_id,
+          du_name:rec.du_name||null,
+          sow:rec.sow||null,
+          category:rec.category||null,
+          delivery_region:rec.delivery_region||'Central Sumatera',
+          m_04_mos:rec.mos_date||null,
+          m_05_installation_completed:rec.installation_date||null,
+          m_06a_integration:rec.integration_date||null,
+          m_10_atp_apv_l4:rec.atp_l4||null,
+          dismantle_category:rec.dismantle_category||null,
+          m_08b:rec.m08b||null,
+          milestone_status:rec.milestone_status||null,
+          source_updated_at:rec.source_updated_at
+        };
+      });
+      if(!items.length)continue;
+      const chunkSize=500;
+      for(let i=0;i<items.length;i+=chunkSize){
+        let chunk=items.slice(i,i+chunkSize);
+        let {error}=await sb.from(tbl).upsert(chunk,{onConflict:'du_id'});
+        if(error&&(error.message.includes('m_09_sir_approved')||error.message.includes('category'))){
+          const fallbackChunk=chunk.map(row=>{
+            const copy={...row};
+            if(error.message.includes('m_09_sir_approved'))delete copy.m_09_sir_approved;
+            if(error.message.includes('category'))delete copy.category;
+            return copy;
+          });
+          const retry=await sb.from(tbl).upsert(fallbackChunk,{onConflict:'du_id'});
+          error=retry.error;
+        }
+        if(error)throw new Error(`${tbl}: ${error.message}`);
+      }
+    }
+
+    await loadData();
+    setStatus(`Updated ${totalValid.toLocaleString()} records (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size}).`,true);
+  }catch(err){
+    console.error('Upload failed:',err);
+    setStatus('Upload failed: '+err.message,false);
+  }finally{
+    e.target.value='';
+  }
+}
+
 async function loadData(){
   if(!sb)return;
-  if(!user){setStatus('Sign in with an authorized viewer account to load protected project data.',true);return}
   let rows=[],from=0,step=1000;
   while(true){
     const {data,error}=await sb.from(TABLE).select('*').range(from,from+step-1);
@@ -377,6 +726,21 @@ async function loadData(){
     if(data.length<step)break;
     from+=step;
   }
+
+  try{
+    const {data:tselData}=await sb.from('tracker_tsel').select('du_id, m_09_sir_approved');
+    if(tselData&&tselData.length){
+      const sirMap=new Map(tselData.map(x=>[clean(x.du_id),x.m_09_sir_approved]));
+      rows=rows.map(r=>{
+        const id=clean(r.du_id);
+        if(!r.m_09_sir_approved&&sirMap.has(id)&&sirMap.get(id)){
+          return{...r,m_09_sir_approved:sirMap.get(id)};
+        }
+        return r;
+      });
+    }
+  }catch(_){}
+
   allRows=rows.map(normalizeViewRow);
   populateFilters();
   applyFilters();
@@ -393,7 +757,8 @@ function subscribe(){
 
 function populateFilters(){
   const fill=(id,values,label)=>{
-    const el=$(id),old=el.value;
+    const el=$(id);if(!el)return;
+    const old=el.value;
     el.innerHTML=`<option value="">${label}</option>`+[...new Set(values.filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
     el.value=old;
   };
@@ -404,7 +769,13 @@ function populateFilters(){
 }
 
 function applyFilters(){
-  const op=$('operatorFilter').value,reg=$('regionFilter').value,sow=$('sowFilter').value,from=$('dateFrom').value,to=$('dateTo').value;
+  const op=$('operatorFilter').value;
+  let reg=$('regionFilter').value;
+  if(op==='TELKOMSEL'&&reg==='Central Sumatera'){
+    $('regionFilter').value='';
+    reg='';
+  }
+  const sow=$('sowFilter').value,from=$('dateFrom').value,to=$('dateTo').value;
   filteredRows=allRows.filter(r=>(!op||r.operator===op)&&(!reg||r.region===reg)&&(!sow||r.sow===sow)&&(!from||!r.sort_date||r.sort_date>=from)&&(!to||!r.sort_date||r.sort_date<=to));
   $('filterCount').textContent=filteredRows.length.toLocaleString()+' records';
   $('scopeLabel').textContent=[op||'All operators',reg||'All regions',sow||'All SOW'].join(' · ');
@@ -420,11 +791,88 @@ function aggregate(rows){
   const integ=rows.filter(r=>r.integ_done).length;
   const atp=rows.filter(r=>r.atp_done).length;
   const m08=rows.filter(r=>r.m08_done).length;
+  const m09=rows.filter(r=>r.m09_done).length;
   const gap=Math.max(0,mos-atp);
-  return{total:rows.length,mos,install,integ,atp,gap,progress:mos?atp/mos:0,m08};
+  const remainingBacklog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm==='backlog').length;
+  const remainingFrontlog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm==='frontlog').length;
+  return{total:rows.length,mos,install,integ,atp,gap,progress:mos?atp/mos:0,m08,m09,remainingBacklog,remainingFrontlog};
+}
+
+function renderChart(key, canvasId, config){
+  const ctx=$(canvasId);if(!ctx)return;
+  if(charts[key])charts[key].destroy();
+  charts[key]=new Chart(ctx,config);
+}
+
+function renderApprovalAndSowProgress(a){
+  const approved=a.atp;
+  const total=a.total;
+  const remaining=Math.max(0,total-approved);
+  const pctVal=total?Math.round((approved/total)*100):0;
+
+  if($('donutPct'))$('donutPct').textContent=`${pctVal}%`;
+  if($('donutAtpCount'))$('donutAtpCount').textContent=fmt(approved);
+  if($('donutTotalCount'))$('donutTotalCount').textContent=fmt(total);
+
+  renderChart('approval','approvalChart',{
+    type:'doughnut',
+    data:{
+      labels:['Approved (ATP)','Remaining'],
+      datasets:[{
+        data:total?[approved,remaining]:[0,1],
+        backgroundColor:['#10b981','#e6ebf2'],
+        borderWidth:0,
+        hoverOffset:3
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      cutout:'74%',
+      plugins:{
+        legend:{display:false},
+        tooltip:{enabled:total>0}
+      }
+    }
+  });
+
+  const listEl=$('sowProgressList');
+  if(!listEl)return;
+  if(!filteredRows.length){
+    listEl.innerHTML='<div class="smallmuted">No records available.</div>';
+    return;
+  }
+
+  const groups={};
+  filteredRows.forEach(r=>{
+    const regShort=clean(r.region).replace(/\s+sumatera$/i,'').trim();
+    const label=regShort&&regShort!=='Unassigned'?`${r.sow} (${regShort})`:r.sow;
+    (groups[label]??=[]).push(r);
+  });
+
+  listEl.innerHTML=Object.entries(groups).map(([label,rows])=>{
+    const isDismantle=norm(label).includes('dismantle');
+    const done=isDismantle?rows.filter(r=>r.m08_done).length:rows.filter(r=>r.atp_done).length;
+    const denom=isDismantle?rows.length:(rows.filter(r=>r.mos_done).length||rows.length);
+    const ratio=denom?Math.min(100,(done/denom)*100):0;
+    const pctText=Number.isInteger(ratio)?`${ratio}%`:`${ratio.toFixed(1)}%`;
+    const barColor=ratio>=90?'#10b981':'#f59e0b';
+    return `
+      <div class="sow-item">
+        <div class="sow-item-head">
+          <span>${esc(label)}</span>
+          <span>${pctText}</span>
+        </div>
+        <div class="sow-bar-bg">
+          <div class="sow-bar-fill" style="width:${ratio.toFixed(1)}%;background:${barColor}"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 function renderDashboard(){
+  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
   const a=aggregate(filteredRows);
   $('kTotal').textContent=fmt(a.total);
   $('kMos').textContent=fmt(a.mos);
@@ -433,266 +881,262 @@ function renderDashboard(){
   $('kAtp').textContent=fmt(a.atp);
   $('kGap').textContent=fmt(a.gap);
   $('kProgress').textContent=pct(a.atp,a.mos);
-  $('kDismantle').textContent=fmt(a.m08);
+
+  if(isTselFilter){
+    $('kDismantleLabel').textContent='M-09 SIR Approved';
+    $('kDismantle').textContent=fmt(a.m09);
+    $('kDismantleSub').textContent='Dated M-09 SIR milestone sites';
+    $('thDismantleOrSir').textContent='M-09 SIR Approved';
+  }else{
+    $('kDismantleLabel').textContent='M-08b Dismantle Approved';
+    $('kDismantle').textContent=fmt(a.m08);
+    $('kDismantleSub').textContent='Dated M-08b milestone sites';
+    $('thDismantleOrSir').textContent='Dismantle';
+  }
+
+  $('remainingBacklogCount').textContent=fmt(a.remainingBacklog);
   $('completedCount').textContent=fmt(a.atp);
   $('remainingCount').textContent=fmt(a.gap);
-  $('filterCount').textContent=filteredRows.length.toLocaleString()+' records';
-  renderCharts();
-  renderInsights();
-  renderTable();
-}
+  $('remainingFrontlogCount').textContent=fmt(a.remainingFrontlog);
 
-function destroyChart(id){if(charts[id])charts[id].destroy()}
-function chart(id,type,data,opts={}){
-  destroyChart(id);
-  const el=$(id);if(!el)return;
-  charts[id]=new Chart(el.getContext('2d'),{type,data,options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,usePointStyle:true,font:{size:10}}}},scales:type==='doughnut'?{}:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{beginAtZero:true,grid:{color:'#edf1f6'},ticks:{font:{size:10}}}},...opts}});
-}
+  const byWeek=new Map();
+  const addToWeek=(isoDate,field)=>{
+    if(!isoDate)return;
+    const d=new Date(isoDate+'T00:00:00');if(isNaN(d))return;
+    const weekStart=new Date(d);
+    weekStart.setDate(d.getDate()-d.getDay());
+    const lbl=weekStart.toISOString().slice(0,10);
+    if(!byWeek.has(lbl))byWeek.set(lbl,{mos:0,atp:0});
+    byWeek.get(lbl)[field]++;
+  };
 
-function renderCharts(){
-  renderTrend();
-  const a=aggregate(filteredRows);
-  chart('approvalChart','doughnut',{labels:['ATP Approved','Remaining to ATP'],datasets:[{data:[a.atp,a.gap],backgroundColor:['#16a477','#e9eef5'],borderWidth:0,hoverOffset:5}]},{cutout:'72%'});
-  const ops=[...new Set(filteredRows.map(r=>r.operator).filter(Boolean))];
-  chart('operatorChart','bar',{labels:ops,datasets:[{label:'MOS',data:ops.map(o=>aggregate(filteredRows.filter(r=>r.operator===o)).mos),backgroundColor:'#12b8d5',borderRadius:5},{label:'ATP Approved',data:ops.map(o=>aggregate(filteredRows.filter(r=>r.operator===o)).atp),backgroundColor:'#3478f6',borderRadius:5}]});
-  const regions=[...new Set(filteredRows.map(r=>r.region).filter(Boolean))];
-  chart('regionChart','bar',{labels:regions,datasets:[{label:'MOS',data:regions.map(x=>aggregate(filteredRows.filter(r=>r.region===x)).mos),backgroundColor:'#9bb5d9',borderRadius:5},{label:'ATP Approved',data:regions.map(x=>aggregate(filteredRows.filter(r=>r.region===x)).atp),backgroundColor:'#3478f6',borderRadius:5}]},{indexAxis:'y'});
-
-  const baseCatList=['Dismantle Keep','Dismantle Drop'];
-  const extraCats=[...new Set(filteredRows.map(r=>clean(r.dismantle_category)).filter(c=>valid(c)&&!baseCatList.some(b=>norm(c).includes(norm(b)))))];
-  const catList=[...baseCatList,...extraCats];
-  const totals=catList.map(c=>filteredRows.filter(r=>norm(r.dismantle_category).includes(norm(c))).length);
-  const approved=catList.map(c=>filteredRows.filter(r=>norm(r.dismantle_category).includes(norm(c))&&r.m08_done).length);
-  chart('dismantleChart','bar',{labels:catList,datasets:[{label:'Total Sites',data:totals,backgroundColor:'#dce7f5',borderRadius:5},{label:'M-08b Dated',data:approved,backgroundColor:'#12b8d5',borderRadius:5}]},{indexAxis:'y'});
-  const note=$('dismantleChart')?.parentElement?.querySelector('.legendnote');
-  if(note)note.textContent=catList.map((c,i)=>`${c}: ${pct(approved[i],totals[i])} (${fmt(approved[i])}/${fmt(totals[i])})`).join(' · ');
-}
-
-function getWeekStartStr(dateStr){
-  if(!dateStr)return '';
-  const m=String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if(!m)return '';
-  const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));
-  if(isNaN(d))return '';
-  const day=d.getDay();
-  const diffToMon=(day+6)%7;
-  d.setDate(d.getDate()-diffToMon);
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-}
-
-function getRowSubmissionDate(r){
-  const milestoneDates=[
-    asDateStr(r.atp_date),asDateStr(r.atp_l4),asDateStr(r.integration_date),
-    asDateStr(r.installation_date),asDateStr(r.mos_date),
-    r.atp_display!=='—'?asDateStr(r.atp_display):'',
-    r.integ_display!=='—'?asDateStr(r.integ_display):'',
-    r.install_display!=='—'?asDateStr(r.install_display):'',
-    r.mos_display!=='—'?asDateStr(r.mos_display):''
-  ].filter(Boolean).sort();
-  return milestoneDates.length?milestoneDates[milestoneDates.length-1]:(r.sort_date||'');
-}
-
-function renderTrend(){
-  const dated=filteredRows.map(r=>({row:r,wk:getWeekStartStr(getRowSubmissionDate(r))})).filter(x=>x.wk);
-  if(!dated.length){
-    chart('trendChart','line',{labels:[],datasets:[]});
-    if($('trendNote'))$('trendNote').textContent='No weekly submission dates found in the selected site records.';
-    return;
-  }
-  const weeks=[...new Set(dated.map(x=>x.wk))].sort();
-  let cumMos=0,cumAtp=0;
-  const labels=weeks.map(w=>{const [y,m,d]=w.split('-').map(Number);return 'Wk '+new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric'})});
-  const weeklyMos=weeks.map(w=>dated.filter(x=>x.wk===w&&x.row.mos_done).length);
-  const weeklyAtp=weeks.map(w=>dated.filter(x=>x.wk===w&&x.row.atp_done).length);
-  const cumProgress=weeks.map(w=>{
-    const items=dated.filter(x=>x.wk===w).map(x=>x.row);
-    cumMos+=items.filter(r=>r.mos_done).length;
-    cumAtp+=items.filter(r=>r.atp_done).length;
-    return cumMos?Number(((cumAtp/cumMos)*100).toFixed(1)):0;
+  filteredRows.forEach(r=>{
+    const mosDt=asDateStr(r.mos_date??r.mos_status??r.m_04_mos);
+    const atpDt=r.atp_done?asDateStr(getFinalAtpRaw(r)):'';
+    if(r.mos_done&&mosDt)addToWeek(mosDt,'mos');
+    if(r.atp_done&&atpDt)addToWeek(atpDt,'atp');
   });
-  const maxPct=Math.max(100,...cumProgress,10);
-  destroyChart('trendChart');
-  const el=$('trendChart');if(!el)return;
-  charts['trendChart']=new Chart(el.getContext('2d'),{
+
+  const weekLabels=[...byWeek.keys()].sort();
+  let cumMos=0,cumAtp=0;
+  const mosSeries=[];
+  const atpSeries=[];
+  const pctSeries=[];
+
+  weekLabels.forEach(k=>{
+    cumMos+=byWeek.get(k).mos;
+    cumAtp+=byWeek.get(k).atp;
+    mosSeries.push(cumMos);
+    atpSeries.push(cumAtp);
+    pctSeries.push(cumMos?Number(((cumAtp/cumMos)*100).toFixed(1)):0);
+  });
+
+  renderChart('trend','trendChart',{
     type:'line',
     data:{
-      labels,
+      labels:weekLabels,
       datasets:[
-        {label:'Weekly MOS',data:weeklyMos,yAxisID:'yCnt',borderColor:'#3478f6',backgroundColor:'#3478f6',borderWidth:2.2,fill:false,tension:0,pointRadius:4,pointHoverRadius:6},
-        {label:'Weekly ATP Approved',data:weeklyAtp,yAxisID:'yCnt',borderColor:'#16a477',backgroundColor:'#16a477',borderWidth:2.2,fill:false,tension:0,pointRadius:4,pointHoverRadius:6},
-        {label:'Cumulative Progress (%)',data:cumProgress,yAxisID:'yPct',borderColor:'#475569',backgroundColor:'#475569',borderWidth:2,fill:false,tension:0,pointRadius:4,pointHoverRadius:6}
+        {label:'Cumulative MOS',data:mosSeries,borderColor:'#12b8d5',backgroundColor:'#12b8d5',tension:.25,pointRadius:2,yAxisID:'yCount'},
+        {label:'Cumulative ATP',data:atpSeries,borderColor:'#16a477',backgroundColor:'#16a477',tension:.25,pointRadius:2,yAxisID:'yCount'},
+        {label:'Progress % (ATP/MOS)',data:pctSeries,borderColor:'#e68a1e',backgroundColor:'#e68a1e',tension:.25,pointRadius:2,yAxisID:'yPct'}
       ]
     },
     options:{
-      responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{position:'bottom',labels:{boxWidth:10,usePointStyle:true,font:{size:10}}}},
+      responsive:true,
+      maintainAspectRatio:false,
       scales:{
-        x:{grid:{display:false},ticks:{font:{size:10}}},
-        yCnt:{type:'linear',position:'left',beginAtZero:true,grid:{color:'#edf1f6'},ticks:{font:{size:10},precision:0}},
-        yPct:{type:'linear',position:'right',beginAtZero:true,suggestedMax:maxPct,grid:{drawOnChartArea:false},ticks:{font:{size:10},callback:v=>v+'%'}}
+        yCount:{type:'linear',position:'left',beginAtZero:true},
+        yPct:{type:'linear',position:'right',beginAtZero:true,max:100,ticks:{callback:v=>v+'%'},grid:{drawOnChartArea:false}}
       }
     }
   });
-  if($('trendNote'))$('trendNote').textContent=`2-D weekly line across ${weeks.length} week(s) (${dated.length.toLocaleString('en-US')} dated records out of ${filteredRows.length.toLocaleString('en-US')}).`;
+
+  renderApprovalAndSowProgress(a);
+
+  const ops=[...new Set(filteredRows.map(r=>r.operator))];
+  renderChart('operator','operatorChart',{
+    type:'bar',
+    data:{
+      labels:ops,
+      datasets:[
+        {label:'MOS',data:ops.map(o=>filteredRows.filter(r=>r.operator===o&&r.mos_done).length),backgroundColor:'#12b8d5'},
+        {label:'ATP',data:ops.map(o=>filteredRows.filter(r=>r.operator===o&&r.atp_done).length),backgroundColor:'#16a477'}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false}
+  });
+
+  const regs=[...new Set(filteredRows.map(r=>r.region))];
+  renderChart('region','regionChart',{
+    type:'bar',
+    data:{
+      labels:regs,
+      datasets:[
+        {label:'MOS',data:regs.map(g=>filteredRows.filter(r=>r.region===g&&r.mos_done).length),backgroundColor:'#3478f6'},
+        {label:'ATP',data:regs.map(g=>filteredRows.filter(r=>r.region===g&&r.atp_done).length),backgroundColor:'#16a477'}
+      ]
+    },
+    options:{responsive:true,maintainAspectRatio:false}
+  });
+
+  if(isTselFilter){
+    $('dismantleChartTitle').textContent='M-09 SIR Progress by SOW';
+    $('dismantleChartNote').textContent='M-09 SIR dated / total sites by SOW.';
+    const tselSows=[...new Set(filteredRows.map(r=>r.sow))];
+    renderChart('dismantle','dismantleChart',{
+      type:'bar',
+      data:{
+        labels:tselSows,
+        datasets:[
+          {label:'M-09 SIR Approved',data:tselSows.map(s=>filteredRows.filter(r=>r.sow===s&&r.m09_done).length),backgroundColor:'#12b8d5'},
+          {label:'Total Sites',data:tselSows.map(s=>filteredRows.filter(r=>r.sow===s).length),backgroundColor:'#dce3ee'}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false}
+    });
+  }else{
+    $('dismantleChartTitle').textContent='Dismantle Progress by Category';
+    $('dismantleChartNote').textContent='M-08b dated / total sites in category.';
+    const cats=[...new Set(filteredRows.map(r=>r.dismantle_category))];
+    renderChart('dismantle','dismantleChart',{
+      type:'bar',
+      data:{
+        labels:cats,
+        datasets:[
+          {label:'M-08b Dated',data:cats.map(c=>filteredRows.filter(r=>r.dismantle_category===c&&r.m08_done).length),backgroundColor:'#12b8d5'},
+          {label:'Total',data:cats.map(c=>filteredRows.filter(r=>r.dismantle_category===c).length),backgroundColor:'#dce3ee'}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false}
+    });
+  }
+
+  const sows=[...new Set(filteredRows.map(r=>r.sow))].map(s=>{
+    const sub=filteredRows.filter(r=>r.sow===s);
+    const ag=aggregate(sub);
+    return{sow:s,...ag};
+  }).filter(x=>x.mos>0);
+
+  if(sows.length){
+    const lowest=[...sows].sort((x,y)=>x.progress-y.progress)[0];
+    $('insightLow').textContent=lowest.sow;
+    $('insightLowSub').textContent=`${pct(lowest.atp,lowest.mos)} (${lowest.atp}/${lowest.mos} ATP)`;
+    const largestGap=[...sows].sort((x,y)=>y.gap-x.gap)[0];
+    $('insightGap').textContent=largestGap.sow;
+    $('insightGapSub').textContent=`${fmt(largestGap.gap)} sites pending ATP`;
+    $('insightAttention').textContent=largestGap.sow;
+    $('insightAttentionSub').textContent=`${fmt(largestGap.gap)} GAP · ${pct(largestGap.atp,largestGap.mos)} progress`;
+  }else{
+    $('insightLow').textContent='—';$('insightLowSub').textContent='No data';
+    $('insightGap').textContent='—';$('insightGapSub').textContent='No data';
+    $('insightAttention').textContent='—';$('insightAttentionSub').textContent='No data';
+  }
+
+  renderDetailTable();
 }
 
-function renderInsights(){
-  if(!filteredRows.length){
-    $('insightLow').textContent='—';$('insightLowSub').textContent='Awaiting data';
-    $('insightGap').textContent='—';$('insightGapSub').textContent='Awaiting data';
-    $('insightAttention').textContent='—';$('insightAttentionSub').textContent='Awaiting data';
-    return;
-  }
-  const sowMap={};
-  filteredRows.forEach(r=>{const k=r.sow||'Unassigned';(sowMap[k]??=[]).push(r)});
-  const sowStats=Object.entries(sowMap)
-    .map(([sow,rows])=>{const a=aggregate(rows);return{sow,ratio:a.mos?a.atp/a.mos:1,atp:a.atp,mos:a.mos,gap:a.gap}})
-    .filter(x=>x.mos>0)
-    .sort((a,b)=>a.ratio-b.ratio);
-
-  if(sowStats.length){
-    const low=sowStats[0];
-    $('insightLow').textContent=`${low.sow} (${pct(low.atp,low.mos)})`;
-    $('insightLowSub').textContent=`${fmt(low.atp)} ATP / ${fmt(low.mos)} MOS`;
-  }else{
-    $('insightLow').textContent='—';$('insightLowSub').textContent='No MOS records';
-  }
-
-  const gapSorted=[...Object.entries(sowMap)]
-    .map(([sow,rows])=>({sow,...aggregate(rows)}))
-    .sort((a,b)=>b.gap-a.gap);
-  if(gapSorted.length&&gapSorted[0].gap>0){
-    $('insightGap').textContent=`${gapSorted[0].sow} (${fmt(gapSorted[0].gap)})`;
-    $('insightGapSub').textContent='Pending ATP after MOS';
-  }else{
-    $('insightGap').textContent='0 GAP';$('insightGapSub').textContent='All MOS sites approved';
-  }
-
-  const pending=filteredRows.filter(r=>r.mos_done&&!r.atp_done).length;
-  $('insightAttention').textContent=`${fmt(pending)} sites`;
-  $('insightAttentionSub').textContent='MOS completed, ATP still pending';
-}
-
-function renderTable(){
-  const q=clean($('dtSearch').value).toLowerCase();
-  const gapSel=$('dtGap').value;
-  const dismSel=$('dtDismantle').value;
-  const atpSel=$('dtAtpStatus').value;
+function renderDetailTable(){
+  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
+  const q=clean($('dtSearch')?.value).toLowerCase();
+  const gapSel=$('dtGap')?.value;
+  const dismSel=$('dtDismantle')?.value;
+  const atpSel=$('dtAtpStatus')?.value;
 
   detailMatchedRows=filteredRows.filter(r=>{
-    if(q&&!`${r.site_id} ${r.du_name} ${r.operator} ${r.region} ${r.sow}`.toLowerCase().includes(q))return false;
+    if(q&&!r.site_id.toLowerCase().includes(q)&&!r.du_name.toLowerCase().includes(q))return false;
     if(gapSel!==''&&String(r.gap_val)!==gapSel)return false;
     if(dismSel&&r.dismantle_category!==dismSel)return false;
     if(atpSel&&r.milestone_status!==atpSel)return false;
     return true;
   });
 
+  $('tableCount').textContent=`${detailMatchedRows.length.toLocaleString()} records`;
   const tbody=$('siteRows');
   if(!detailMatchedRows.length){
-    tbody.innerHTML=`<tr><td colspan="12" class="empty">${allRows.length?'No matching site records for current filter.':'Connect to Supabase to load production data.'}</td></tr>`;
-    $('tableCount').textContent='0 records';
+    tbody.innerHTML='<tr><td colspan="12" class="empty">No matching site records.</td></tr>';
     return;
   }
 
-  const limit=detailMatchedRows.slice(0,500);
-  tbody.innerHTML=limit.map((r,idx)=>`
+  tbody.innerHTML=detailMatchedRows.slice(0,300).map((r,idx)=>`
     <tr data-idx="${idx}">
       <td>${esc(r.operator)}</td>
       <td>${esc(r.region)}</td>
-      <td><b>${esc(r.site_id||'—')}</b></td>
-      <td>${esc(r.du_name||'—')}</td>
+      <td><b>${esc(r.site_id)}</b></td>
+      <td>${esc(r.du_name)}</td>
       <td><span class="tag">${esc(r.sow)}</span></td>
       <td>${esc(r.mos_display)}</td>
       <td>${esc(r.install_display)}</td>
       <td>${esc(r.integ_display)}</td>
       <td>${esc(r.atp_display)}</td>
       <td>${r.gap_val}</td>
-      <td>${esc(r.dismantle_category)}</td>
+      <td>${esc(isTselFilter?r.m09_date_display:r.dismantle_category)}</td>
       <td>${esc(r.milestone_status)}</td>
     </tr>
   `).join('');
-
-  $('tableCount').textContent=`Showing ${limit.length.toLocaleString()} of ${detailMatchedRows.length.toLocaleString()} records`;
-  tbody.querySelectorAll('tr[data-idx]').forEach(tr=>{
-    tr.addEventListener('click',()=>openDetail(limit[Number(tr.dataset.idx)]));
-  });
 }
 
-function openDetail(row){
-  if(!row)return;
-  $('detailTitle').textContent=`Site Details — ${row.site_id||row.du_name||'Record'}`;
-  $('detailGrid').innerHTML=Object.entries(row)
-    .filter(([k])=>!['mos_done','install_done','integ_done','atp_done','m08_done','gap_val','sort_date'].includes(k))
-    .map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><b>${esc(clean(v)||'—')}</b></div>`)
+function openDetail(idx){
+  const r=detailMatchedRows[idx];if(!r)return;
+  $('detailTitle').textContent=r.site_id||'Site Details';
+  $('detailGrid').innerHTML=Object.entries(r)
+    .filter(([k])=>!['mos_done','install_done','integ_done','atp_done','m08_done','m09_done','gap_val','sort_date','category_norm'].includes(k))
+    .map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><b>${esc(v??'—')}</b></div>`)
     .join('');
   $('detailModal').classList.add('show');
 }
 
-function exportExcel(){
-  if(!detailMatchedRows.length)return alert('No records to export.');
-  const ws=XLSX.utils.json_to_sheet(detailMatchedRows.map(r=>({
-    Operator:r.operator,Region:r.region,Site_ID:r.site_id,DU_Name:r.du_name,SOW:r.sow,
-    MOS:r.mos_display,Installation:r.install_display,Integration:r.integ_display,
-    ATP_Approved:r.atp_display,GAP:r.gap_val,Dismantle:r.dismantle_category,ATP_Status:r.milestone_status
-  })));
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,ws,'Site Progress');
-  XLSX.writeFile(wb,'Dashboard_Progress_Sumatera.xlsx');
-}
-
-function exportPdf(){
-  if(!detailMatchedRows.length)return alert('No records to export.');
-  const {jsPDF}=window.jspdf;
-  const doc=new jsPDF({orientation:'landscape'});
-  doc.setFontSize(13);
-  doc.text('DASHBOARD PROGRESS — SUMATERA',14,14);
-  doc.autoTable({
-    startY:20,
-    head:[['Operator','Region','Site ID','DU Name','SOW','MOS','Install','Integ','ATP','GAP','Dismantle','Status']],
-    body:detailMatchedRows.slice(0,500).map(r=>[r.operator,r.region,r.site_id,r.du_name,r.sow,r.mos_display,r.install_display,r.integ_display,r.atp_display,r.gap_val,r.dismantle_category,r.milestone_status]),
-    styles:{fontSize:8}
-  });
-  doc.save('Dashboard_Progress_Sumatera.pdf');
-}
-
-$('connectBtn').addEventListener('click',connect);
-$('refreshBtn').addEventListener('click',loadData);
-$('loginBtn').addEventListener('click',login);
-$('signOutBtn').addEventListener('click',signout);
-['operatorFilter','regionFilter','sowFilter','dateFrom','dateTo'].forEach(id=>$(id).addEventListener('change',applyFilters));
+$('refreshBtn').addEventListener('click',()=>loadData());
 $('resetFilters').addEventListener('click',()=>{
-  ['operatorFilter','regionFilter','sowFilter','dateFrom','dateTo'].forEach(id=>$(id).value='');
+  $('operatorFilter').value='';$('regionFilter').value='';$('sowFilter').value='';
+  $('dateFrom').value='';$('dateTo').value='';
   applyFilters();
 });
-['dtSearch','dtGap','dtDismantle','dtAtpStatus'].forEach(id=>$(id).addEventListener('input',renderTable));
+['operatorFilter','regionFilter','sowFilter','dateFrom','dateTo'].forEach(id=>$(id).addEventListener('change',applyFilters));
+['dtSearch','dtGap','dtDismantle','dtAtpStatus'].forEach(id=>$(id).addEventListener('input',renderDetailTable));
 $('dtReset').addEventListener('click',()=>{
   $('dtSearch').value='';$('dtGap').value='';$('dtDismantle').value='';$('dtAtpStatus').value='';
-  renderTable();
+  renderDetailTable();
+});
+$('siteRows').addEventListener('click',e=>{
+  const tr=e.target.closest('tr[data-idx]');
+  if(tr)openDetail(Number(tr.dataset.idx));
 });
 $('closeModal').addEventListener('click',()=>$('detailModal').classList.remove('show'));
 $('detailModal').addEventListener('click',e=>{if(e.target===$('detailModal'))$('detailModal').classList.remove('show')});
-$('exportXlsx').addEventListener('click',exportExcel);
-$('exportPdf').addEventListener('click',exportPdf);
-$('copySqlBtn').addEventListener('click',()=>{
-  const sql=`ALTER TABLE public.tracker_xl_ss ENABLE ROW LEVEL SECURITY;\nDROP POLICY IF EXISTS "Allow read for all" ON public.tracker_xl_ss;\nCREATE POLICY "Allow read for all" ON public.tracker_xl_ss FOR SELECT TO authenticated, anon USING (true);\nGRANT USAGE ON SCHEMA public TO authenticated, anon;\nGRANT SELECT ON TABLE public.tracker_xl_ss, public.dashboard_sites TO authenticated, anon;`;
-  navigator.clipboard?.writeText(sql);
-  setStatus('Setup SQL copied to clipboard.');
+$('excelFile').addEventListener('change',handleExcelUpload);
+$('exportXlsx').addEventListener('click',()=>{
+  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
+  const ws=XLSX.utils.json_to_sheet(detailMatchedRows.map(r=>({
+    Operator:r.operator,Region:r.region,Site_ID:r.site_id,DU_Name:r.du_name,SOW:r.sow,Category:r.category||'—',
+    MOS:r.mos_display,Installation:r.install_display,Integration:r.integ_display,
+    ATP_Approved:r.atp_display,GAP:r.gap_val,
+    [isTselFilter?'M09_SIR_Approved':'Dismantle']:isTselFilter?r.m09_date_display:r.dismantle_category,
+    ATP_Status:r.milestone_status
+  })));
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,ws,'Sites');
+  XLSX.writeFile(wb,'dashboard-progress-sumatera.xlsx');
 });
-$('logoFile').addEventListener('change',e=>{
-  const f=e.target.files?.[0];if(!f)return;
-  const reader=new FileReader();
-  reader.onload=()=>{
-    $('brandLogo').innerHTML=`<img src="${reader.result}" alt="Custom Logo">`;
-  };
-  reader.readAsDataURL(f);
+$('exportPdf').addEventListener('click',()=>{
+  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'landscape'});
+  doc.text('Dashboard Progress - Sumatera',14,14);
+  doc.autoTable({
+    startY:20,
+    head:[['Operator','Region','Site ID','DU Name','SOW','MOS','Install','Integ','ATP','GAP',isTselFilter?'M-09 SIR':'Dismantle','ATP Status']],
+    body:detailMatchedRows.slice(0,200).map(r=>[
+      r.operator,r.region,r.site_id,r.du_name,r.sow,r.mos_display,r.install_display,
+      r.integ_display,r.atp_display,r.gap_val,isTselFilter?r.m09_date_display:r.dismantle_category,r.milestone_status
+    ])
+  });
+  doc.save('dashboard-progress-sumatera.pdf');
 });
 
 window.addEventListener('DOMContentLoaded',()=>{
-  const u=localStorage.getItem('sum_sb_url')||'';
-  const k=localStorage.getItem('sum_sb_key')||'';
-  if(u)$('supabaseUrl').value=u;
-  if(k)$('supabaseKey').value=k;
-  if(u&&k)connect();
+  if($('supabaseUrl'))$('supabaseUrl').value=localStorage.getItem('sum_sb_url')||DEFAULT_SUPABASE_URL;
+  if($('supabaseKey'))$('supabaseKey').value=localStorage.getItem('sum_sb_key')||DEFAULT_SUPABASE_KEY;
+  connect();
 });
 </script>
 </body>
