@@ -326,7 +326,7 @@ tbody tr:hover{background:#f4f9ff}
     <div class="card kpi" style="--accent:#e5a52d;--tint:#fff5df"><div class="label">Remaining Backlog</div><div class="value" id="remainingBacklogCount">—</div><div class="sub">Backlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
     <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff"><div class="label">Remaining Frontlog</div><div class="value" id="remainingFrontlogCount">—</div><div class="sub">Frontlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
     <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">ATP Submitted (Open)</div><div class="value" id="atpSubmittedOpenCount">—</div><div class="sub" id="atpSubmittedOpenSub">XLS: ATP L1 · TSEL: M-09 SIR (Not Closed)</div><div class="accent"></div></div>
-    <div class="card kpi" style="--accent:#3478f6;--tint:#eaf1ff"><div class="label">Remaining</div><div class="value" id="remainingCount">—</div><div class="sub">MOS minus ATP-approved sites</div><div class="accent"></div></div>
+    <div class="card kpi" style="--accent:#df5b61;--tint:#ffecee"><div class="label">Not Submitted ATP</div><div class="value" id="notSubmittedAtpCount">—</div><div class="sub" id="notSubmittedAtpSub">MOS sites with no ATP / SIR submission yet</div><div class="accent"></div></div>
   </section>
 
   <div class="sectionhead"><h2>Smart Insights &amp; Project Attention</h2><small>Based on current filtered data</small></div>
@@ -553,6 +553,7 @@ function normalizeViewRow(r){
   const mosRaw=r.mos_status??r.mos_date??r.m_04_mos;
   const instRaw=r.installation_status??r.installation_date??r.m_05_installation_completed??r.m_05_installation_complated;
   const integRaw=r.integration_status??r.integration_date??r.m_06a_integration??r.m_06_integrated;
+  const mosDone=isDone(mosRaw);
   const atpDone=isFinalAtpApproved(r);
   const atpL1Done=isAtpL1Approved(r);
   const atpRaw=atpDone?getFinalAtpRaw(r):'';
@@ -562,13 +563,17 @@ function normalizeViewRow(r){
   const m09Done=Boolean(m09DateStr);
   const dismCat=clean(r.dismantle_category)||clean(r.dismantle_status)||(m08Done?'Dated':'—');
   const atpStat=clean(r.milestone_status)||clean(r.milestone_status_atp)||clean(r.atp_status)||(atpDone?'ATP Approved':'Pending');
-  const gapVal=(isDone(mosRaw)&&!atpDone)?1:0;
+  const gapVal=(mosDone&&!atpDone)?1:0;
   const catRaw=getCategoryValue(r);
 
   // Site yang sudah submit ATP namun belum closed:
   // XL SMART -> ATP Approved L1 sudah terisi dan ATP L4 belum approved (!atpDone)
   // TELKOMSEL -> M-09 SIR Approved sudah terisi dan M-10 ATP belum approved (!atpDone)
-  const isAtpSubmittedOpen=!atpDone&&(operatorVal==='TELKOMSEL'?m09Done:atpL1Done);
+  const hasAnyAtpSubmission=operatorVal==='TELKOMSEL'?m09Done:atpL1Done;
+  const isAtpSubmittedOpen=!atpDone&&hasAnyAtpSubmission;
+
+  // Jumlah site yang belum di submit ATP sama sekali (dari site yang sudah MOS namun belum ATP L4 & belum submit L1/M-09 SIR)
+  const isNotSubmittedAtp=mosDone&&!atpDone&&!hasAnyAtpSubmission;
 
   return {
     ...r,
@@ -579,12 +584,13 @@ function normalizeViewRow(r){
     du_name:duNameVal,
     category:catRaw,
     category_norm:catRaw.toLowerCase(),
-    mos_done:isDone(mosRaw),
+    mos_done:mosDone,
     install_done:isDone(instRaw),
     integ_done:isDone(integRaw),
     atp_done:atpDone,
     atp_l1_done:atpL1Done,
     atp_submitted_open:isAtpSubmittedOpen,
+    not_submitted_atp:isNotSubmittedAtp,
     m08_done:m08Done,
     m09_done:m09Done,
     gap_val:gapVal,
@@ -996,12 +1002,13 @@ function aggregate(rows){
   const integ=rows.filter(r=>r.integ_done).length;
   const atp=rows.filter(r=>r.atp_done).length;
   const atpSubmittedOpen=rows.filter(r=>r.atp_submitted_open).length;
+  const notSubmittedAtp=rows.filter(r=>r.not_submitted_atp).length;
   const m08=rows.filter(r=>r.m08_done).length;
   const m09=rows.filter(r=>r.m09_done).length;
   const gap=Math.max(0,mos-atp);
   const remainingBacklog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('backlog')).length;
   const remainingFrontlog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('frontlog')).length;
-  return{total:rows.length,mos,install,integ,atp,atpSubmittedOpen,gap,progress:mos?atp/mos:0,m08,m09,remainingBacklog,remainingFrontlog};
+  return{total:rows.length,mos,install,integ,atp,atpSubmittedOpen,notSubmittedAtp,gap,progress:mos?atp/mos:0,m08,m09,remainingBacklog,remainingFrontlog};
 }
 
 function renderChart(key, canvasId, config){
@@ -1112,7 +1119,12 @@ function renderDashboard(){
     else if(opVal==='XL SMART')$('atpSubmittedOpenSub').textContent='ATP Approved L1 (Not Closed)';
     else $('atpSubmittedOpenSub').textContent='XLS: ATP L1 · TSEL: M-09 SIR (Not Closed)';
   }
-  $('remainingCount').textContent=fmt(a.gap);
+  $('notSubmittedAtpCount').textContent=fmt(a.notSubmittedAtp);
+  if($('notSubmittedAtpSub')){
+    if(opVal==='TELKOMSEL')$('notSubmittedAtpSub').textContent='MOS sites with no M-09 SIR / ATP yet';
+    else if(opVal==='XL SMART')$('notSubmittedAtpSub').textContent='MOS sites with no ATP L1 / L4 yet';
+    else $('notSubmittedAtpSub').textContent='MOS sites with no ATP / SIR submission yet';
+  }
 
   const byWeek=new Map();
   const addToWeek=(isoDate,field)=>{
@@ -1333,7 +1345,7 @@ function openDetail(idx){
   const r=detailMatchedRows[idx];if(!r)return;
   $('detailTitle').textContent=r.site_id||'Site Details';
   $('detailGrid').innerHTML=Object.entries(r)
-    .filter(([k])=>!['mos_done','install_done','integ_done','atp_done','atp_l1_done','atp_submitted_open','m08_done','m09_done','gap_val','sort_date','category_norm'].includes(k))
+    .filter(([k])=>!['mos_done','install_done','integ_done','atp_done','atp_l1_done','atp_submitted_open','not_submitted_atp','m08_done','m09_done','gap_val','sort_date','category_norm'].includes(k))
     .map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><b>${esc(v??'—')}</b></div>`)
     .join('');
   $('detailModal').classList.add('show');
