@@ -55,13 +55,14 @@ body::before{
 .btn{border:0;border-radius:9px;padding:9px 13px;background:var(--blue);color:white;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .btn.secondary{background:#eaf1fc;color:#24436f}
 .btn.ghost{background:transparent;border:1px solid #ffffff55;color:white}
+.btn.danger{background:var(--red);color:white}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .setup{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .setup input,.filters input,.filters select,.login input{border:1px solid #dce3ee;border-radius:8px;padding:9px 10px;background:white;color:var(--ink);min-width:145px}
 .setup input{flex:1}
 .status{font-size:12px;color:var(--muted)}
-.status.good{color:var(--green)}
-.status.bad{color:var(--red)}
+.status.good{color:var(--green);font-weight:600}
+.status.bad{color:var(--red);font-weight:600}
 .filters{display:flex;gap:10px;align-items:end;flex-wrap:wrap;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:10px;font-weight:750;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
@@ -138,16 +139,18 @@ tbody tr:hover{background:#f4f9ff}
 .tag{padding:4px 7px;border-radius:20px;background:#edf4ff;color:#3565a9;font-size:10px}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 .footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;color:var(--muted);font-size:11px}
-.modal{position:fixed;inset:0;background:#0c1834a6;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal{position:fixed;inset:0;background:#0c1834a6;display:none;align-items:center;justify-content:center;padding:20px;z-index:25}
 .modal.show{display:flex}
-.modalbox{background:white;border-radius:16px;max-width:850px;width:100%;max-height:85vh;overflow:auto;padding:20px}
+.modalbox{background:white;border-radius:16px;max-width:850px;width:100%;max-height:85vh;overflow:auto;padding:20px;box-shadow:0 20px 50px rgba(10,20,45,.3)}
+.modalbox.sm{max-width:420px}
 .modalhead{display:flex;justify-content:space-between;align-items:center}
-.modalhead h2{font-size:17px;margin:0}
+.modalhead h2{font-size:17px;margin:0;color:var(--navy)}
 .detailgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
 .detail{padding:10px;background:#f7f9fc;border-radius:9px;overflow-wrap:anywhere}
 .detail small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase}
 .detail b{font-size:12px}
-.login{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.auth-form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.auth-form input{border:1px solid #dce3ee;border-radius:9px;padding:10px 12px;font-size:13px;width:100%}
 .hidden{display:none!important}
 .public-hide{display:none!important}
 .water{height:4px;border-radius:9px;overflow:hidden;background:#e8f6fb;margin-top:14px}
@@ -176,31 +179,10 @@ tbody tr:hover{background:#f4f9ff}
       <button class="btn ghost" id="refreshBtn">Refresh</button>
       <button class="btn" id="exportXlsx">Export Excel</button>
       <button class="btn" id="exportPdf">Export PDF</button>
+      <button class="btn ghost" id="openAuthBtn">Admin Login</button>
+      <button class="btn ghost hidden" id="logoutBtn">Logout Admin</button>
     </div>
   </header>
-
-  <section class="setup public-hide" id="setupPanel">
-    <strong>Database connection</strong>
-    <button class="btn secondary" id="copySqlBtn">Copy database setup SQL</button>
-    <input id="supabaseUrl" placeholder="Supabase Project URL">
-    <input id="supabaseKey" placeholder="Supabase anon / publishable key">
-    <button class="btn" id="connectBtn">Connect</button>
-    <span class="status" id="setupStatus">Enter your Supabase project credentials. They are saved only in this browser.</span>
-  </section>
-
-  <section class="setup public-hide" id="adminPanel">
-    <div class="login" id="loginForm">
-      <strong>User sign in</strong>
-      <input id="email" type="email" placeholder="Admin email">
-      <input id="password" type="password" placeholder="Password">
-      <button class="btn" id="loginBtn">Sign in</button>
-    </div>
-    <div class="login hidden" id="adminActions">
-      <strong id="userLabel">Signed in</strong>
-      <button class="btn secondary" id="signOutBtn">Sign out</button>
-      <span class="smallmuted" id="accessLabel">Signed-in viewer access.</span>
-    </div>
-  </section>
 
   <section class="filters">
     <div class="field"><label>Operator</label><select id="operatorFilter"><option value="">All Operators</option><option>XL SMART</option><option>TELKOMSEL</option></select></div>
@@ -209,7 +191,7 @@ tbody tr:hover{background:#f4f9ff}
     <div class="field"><label>From Date</label><input id="dateFrom" type="date"></div>
     <div class="field"><label>To Date</label><input id="dateTo" type="date"></div>
     <button class="btn secondary" id="resetFilters">Reset Filters</button>
-    <span id="uploadControl">
+    <span id="uploadControl" class="hidden">
       <label class="btn" for="excelFile">Upload Excel / CSV</label>
       <input class="hidden" id="excelFile" type="file" accept=".xlsx,.xls,.csv">
     </span>
@@ -343,7 +325,7 @@ tbody tr:hover{background:#f4f9ff}
   <section class="grid">
     <div class="card kpi" style="--accent:#e5a52d;--tint:#fff5df"><div class="label">Remaining Backlog</div><div class="value" id="remainingBacklogCount">—</div><div class="sub">Backlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
     <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff"><div class="label">Remaining Frontlog</div><div class="value" id="remainingFrontlogCount">—</div><div class="sub">Frontlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
-    <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">Completed</div><div class="value" id="completedCount">—</div><div class="sub">ATP-approved sites (L4)</div><div class="accent"></div></div>
+    <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">ATP Submitted (Open)</div><div class="value" id="atpSubmittedOpenCount">—</div><div class="sub" id="atpSubmittedOpenSub">XLS: ATP L1 · TSEL: M-09 SIR (Not Closed)</div><div class="accent"></div></div>
     <div class="card kpi" style="--accent:#3478f6;--tint:#eaf1ff"><div class="label">Remaining</div><div class="value" id="remainingCount">—</div><div class="sub">MOS minus ATP-approved sites</div><div class="accent"></div></div>
   </section>
 
@@ -409,6 +391,7 @@ tbody tr:hover{background:#f4f9ff}
   </div>
 </div>
 
+<!-- Modal Detail Site -->
 <div class="modal" id="detailModal">
   <div class="modalbox">
     <div class="modalhead">
@@ -419,8 +402,39 @@ tbody tr:hover{background:#f4f9ff}
   </div>
 </div>
 
+<!-- Modal Login Admin -->
+<div class="modal" id="authModal">
+  <div class="modalbox sm">
+    <div class="modalhead">
+      <h2>Admin Authentication</h2>
+      <button class="btn secondary" id="closeAuthModal">Close</button>
+    </div>
+    <p class="smallmuted" style="margin-top:8px">Masuk menggunakan akun Administrator untuk membuka akses Upload &amp; Replace database.</p>
+    <form class="auth-form" id="authForm">
+      <input id="adminEmail" type="email" placeholder="Admin email" required>
+      <input id="adminPassword" type="password" placeholder="Password" required>
+      <span class="status" id="authMsg"></span>
+      <button class="btn" type="submit" style="justify-content:center">Sign In as Admin</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Replace Database -->
+<div class="modal" id="confirmUploadModal">
+  <div class="modalbox sm">
+    <div class="modalhead">
+      <h2>Konfirmasi Pembaruan Database</h2>
+    </div>
+    <p id="confirmUploadText" style="margin:14px 0;color:var(--ink);line-height:1.5"></p>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+      <button class="btn secondary" id="cancelUploadBtn" type="button">Batal</button>
+      <button class="btn danger" id="proceedUploadBtn" type="button">Ya, Replace Data</button>
+    </div>
+  </div>
+</div>
+
 <script>
-const TABLE='dashboard_sites', SNAP='dashboard_snapshots';
+const TABLE='dashboard_sites';
 const DEFAULT_SUPABASE_URL='https://zqghezguaaeumseurunr.supabase.co';
 const DEFAULT_SUPABASE_KEY='sb_publishable_ld_COq336GHWR5y5qAdRow_vYlxPI_0';
 let sb=null,user=null,isAdmin=false,allRows=[],filteredRows=[],detailMatchedRows=[],charts={};
@@ -497,8 +511,17 @@ function getAtpL4DateEntries(r){
   });
 }
 
+function getAtpL1DateEntries(r){
+  return getMatchingFieldEntries(r,k=>{
+    if(k.includes('l2')||k.includes('l3')||k.includes('l4'))return false;
+    return k.includes('l1')&&(k.includes('atp')||k.includes('m10'));
+  });
+}
+
 function isFinalAtpApproved(r){return getAtpL4DateEntries(r).some(([,val])=>hasDateValue(val))}
+function isAtpL1Approved(r){return getAtpL1DateEntries(r).some(([,val])=>hasDateValue(val)||isDone(val))}
 function getFinalAtpRaw(r){for(const [,val] of getAtpL4DateEntries(r)){if(hasDateValue(val))return val}return ''}
+function getAtpL1Date(r){for(const [,val] of getAtpL1DateEntries(r)){const dt=asDateStr(val);if(dt)return dt}return ''}
 function getM08bDate(r){for(const [,val] of getMatchingFieldEntries(r,k=>k.includes('08b'))){const dt=asDateStr(val);if(dt)return dt}return ''}
 function getM09SirDate(r){for(const [,val] of getMatchingFieldEntries(r,k=>k.includes('09')||k.includes('sir'))){const dt=asDateStr(val);if(dt)return dt}return ''}
 
@@ -531,6 +554,7 @@ function normalizeViewRow(r){
   const instRaw=r.installation_status??r.installation_date??r.m_05_installation_completed??r.m_05_installation_complated;
   const integRaw=r.integration_status??r.integration_date??r.m_06a_integration??r.m_06_integrated;
   const atpDone=isFinalAtpApproved(r);
+  const atpL1Done=isAtpL1Approved(r);
   const atpRaw=atpDone?getFinalAtpRaw(r):'';
   const m08DateStr=getM08bDate(r);
   const m08Done=Boolean(m08DateStr);
@@ -540,6 +564,11 @@ function normalizeViewRow(r){
   const atpStat=clean(r.milestone_status)||clean(r.milestone_status_atp)||clean(r.atp_status)||(atpDone?'ATP Approved':'Pending');
   const gapVal=(isDone(mosRaw)&&!atpDone)?1:0;
   const catRaw=getCategoryValue(r);
+
+  // Site yang sudah submit ATP namun belum closed:
+  // XL SMART -> ATP Approved L1 sudah terisi dan ATP L4 belum approved (!atpDone)
+  // TELKOMSEL -> M-09 SIR Approved sudah terisi dan M-10 ATP belum approved (!atpDone)
+  const isAtpSubmittedOpen=!atpDone&&(operatorVal==='TELKOMSEL'?m09Done:atpL1Done);
 
   return {
     ...r,
@@ -554,9 +583,12 @@ function normalizeViewRow(r){
     install_done:isDone(instRaw),
     integ_done:isDone(integRaw),
     atp_done:atpDone,
+    atp_l1_done:atpL1Done,
+    atp_submitted_open:isAtpSubmittedOpen,
     m08_done:m08Done,
     m09_done:m09Done,
     gap_val:gapVal,
+    atp_l1_display:getAtpL1Date(r)||'—',
     m08_date_display:m08DateStr||'—',
     m09_date_display:m09DateStr||'—',
     mos_display:asDateStr(mosRaw)||clean(mosRaw)||'—',
@@ -570,60 +602,65 @@ function normalizeViewRow(r){
 }
 
 function setStatus(t,good=true){
-  const el=$('setupStatus')||$('filterCount');
-  if(el){el.textContent=t;if(el.classList)el.className='status '+(good?'good':'bad')}
+  const el=$('filterCount');
+  if(el){el.textContent=t;el.className='status '+(good?'good':'bad')}
+}
+
+function askConfirmation(message){
+  return new Promise(resolve=>{
+    $('confirmUploadText').textContent=message;
+    $('confirmUploadModal').classList.add('show');
+    const cleanup=(ans)=>{
+      $('confirmUploadModal').classList.remove('show');
+      $('proceedUploadBtn').onclick=null;
+      $('cancelUploadBtn').onclick=null;
+      resolve(ans);
+    };
+    $('proceedUploadBtn').onclick=()=>cleanup(true);
+    $('cancelUploadBtn').onclick=()=>cleanup(false);
+  });
 }
 
 async function connect(){
-  const url=($('supabaseUrl')?.value||DEFAULT_SUPABASE_URL).trim();
-  const key=($('supabaseKey')?.value||DEFAULT_SUPABASE_KEY).trim();
-  if(!url||!key)return setStatus('Enter both Project URL and anon/publishable key.',false);
   try{
-    localStorage.setItem('sum_sb_url',url);
-    localStorage.setItem('sum_sb_key',key);
-    sb=window.supabase.createClient(url,key);
+    sb=window.supabase.createClient(DEFAULT_SUPABASE_URL,DEFAULT_SUPABASE_KEY);
     const {data,error}=await sb.auth.getSession();
     if(!error)user=data.session?.user||null;
-    if(user)await checkAdmin();else updateAuth();
-    const pill=$('connectionPill');if(pill){pill.textContent='CONNECTED';pill.style.background='#16845f'}
-    setStatus('Connected to Supabase.');
-    try{await loadData();subscribe()}catch(e){console.error('Load error:',e)}
+    await checkAdmin();
+    const pill=$('connectionPill');
+    if(pill){pill.textContent='CONNECTED';pill.style.background='#16845f'}
+    await loadData();
+    subscribe();
   }catch(e){
     setStatus('Connection failed: '+e.message,false);
-    const pill=$('connectionPill');if(pill){pill.textContent='CONNECTION ERROR';pill.style.background=''}
+    const pill=$('connectionPill');
+    if(pill){pill.textContent='CONNECTION ERROR';pill.style.background=''}
   }
 }
 
-function updateAuth(){
-  if(user){
-    $('loginForm')?.classList.add('hidden');
-    $('adminActions')?.classList.remove('hidden');
-    if($('userLabel'))$('userLabel').textContent=user.email||'Signed-in user';
-    if($('accessLabel'))$('accessLabel').textContent=isAdmin?'Administrator: upload and manage tracker data.':'Viewer: read-only dashboard access.';
+function updateAuthUI(){
+  const uploadEl=$('uploadControl');
+  const loginBtn=$('openAuthBtn');
+  const logoutBtn=$('logoutBtn');
+  if(user && isAdmin){
+    uploadEl?.classList.remove('hidden');
+    loginBtn?.classList.add('hidden');
+    logoutBtn?.classList.remove('hidden');
+    logoutBtn.textContent=`Logout (${user.email})`;
   }else{
-    $('loginForm')?.classList.remove('hidden');
-    $('adminActions')?.classList.add('hidden');
+    uploadEl?.classList.add('hidden');
+    loginBtn?.classList.remove('hidden');
+    logoutBtn?.classList.add('hidden');
   }
 }
 
 async function checkAdmin(){
-  if(!sb||!user){isAdmin=false;updateAuth();return}
+  if(!sb||!user){isAdmin=false;updateAuthUI();return false}
   const {data,error}=await sb.from('dashboard_admins').select('user_id').eq('user_id',user.id).maybeSingle();
   isAdmin=!error&&!!data;
-  updateAuth();
+  updateAuthUI();
+  return isAdmin;
 }
-
-async function login(){
-  if(!sb)return alert('Connect to Supabase first.');
-  const {data,error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});
-  if(error)return alert(error.message);
-  user=data.user;
-  await checkAdmin();
-  await loadData();
-  subscribe();
-}
-
-async function signout(){if(sb)await sb.auth.signOut();user=null;isAdmin=false;updateAuth()}
 
 function pickField(rawRow, candidates){
   const entries=Object.entries(rawRow||{});
@@ -649,6 +686,18 @@ function pickCategoryField(rawRow){
     return (nk.includes('category')&&!nk.includes('dismantle'))||nk.includes('overview');
   });
   return partial&&valid(partial[1])?clean(partial[1]):'';
+}
+
+function pickAtpL1Date(rawRow){
+  const entries=Object.entries(rawRow||{});
+  for(const [k,v] of entries){
+    const nk=norm(k);
+    if(nk.includes('l1')&&!nk.includes('l2')&&!nk.includes('l3')&&!nk.includes('l4')&&valid(v)){
+      const dt=asDateStr(v);
+      if(dt)return dt;
+    }
+  }
+  return null;
 }
 
 function pickAtpL4Date(rawRow, targetTable){
@@ -677,13 +726,16 @@ async function handleExcelUpload(e){
   const file=e.target.files?.[0];
   if(!file)return;
   if(!sb)return alert('Supabase is not connected.');
+  if(!user || !isAdmin){
+    e.target.value='';
+    return alert('Akses ditolak: Anda harus login sebagai Admin untuk mengunggah data.');
+  }
 
   try{
     setStatus(`Reading ${file.name}...`,true);
     const buffer=await file.arrayBuffer();
     const wb=XLSX.read(buffer,{type:'array',cellDates:false});
 
-    // Batasi pembacaan HANYA pada 3 sheet tracker proyek
     const sheetToTable={
       'tracker xls-ss':'tracker_xl_ss',
       'tracker xls-cs':'tracker_xl_cs',
@@ -705,7 +757,6 @@ async function handleExcelUpload(e){
       const targetTable=sheetToTable[clean(sheetName).toLowerCase()];
 
       rawRows.forEach(raw=>{
-        // Validasi wajib hanya pada DU ID dan Delivery Region
         const duId=clean(pickField(raw,['du_id','du id']));
         const regionRaw=clean(pickField(raw,['delivery_region','delivery region','region_group','region']));
 
@@ -719,6 +770,7 @@ async function handleExcelUpload(e){
 
         const opRaw=clean(pickField(raw,['operator','op']));
         const defaultOperator=targetTable==='tracker_tsel'?'TELKOMSEL':'XL SMART';
+        const atpL1Date=pickAtpL1Date(raw);
         const atpL4Date=pickAtpL4Date(raw,targetTable);
 
         const record={
@@ -734,6 +786,7 @@ async function handleExcelUpload(e){
           installation_date:asDateStr(pickField(raw,['installation_date','m-05 installation complated','m-05 installation completed','m-05','m05','installation']))||null,
           integration_date:asDateStr(pickField(raw,['integration_date','m-06a integration','m-06 integrated','m-06a','m06a','m-06','m06','integration']))||null,
           m09_sir:asDateStr(pickField(raw,['m_09_sir_approved','m-09 sir approved','m09 sir approved','m-09','m09','sir approved']))||null,
+          atp_l1:atpL1Date,
           atp_l4:atpL4Date,
           m08b:asDateStr(pickField(raw,['m08b','m-08b','dismantle_date','dismantle']))||null,
           dismantle_category:clean(pickField(raw,['dismantle_category','dismantle category','dismantle_status'])),
@@ -748,16 +801,17 @@ async function handleExcelUpload(e){
     const totalValid=Object.values(grouped).reduce((acc,mp)=>acc+mp.size,0);
     if(!totalValid)return setStatus(`No valid rows found (skipped ${skipped} incomplete rows).`,false);
 
-    const confirmReplace=window.confirm(
-      `Ditemukan ${totalValid.toLocaleString()} baris valid (${skipped} baris kosong/tidak lengkap diabaikan).\n`+
-      `Data lama di database akan dihapus dan diganti seluruhnya (Replace). Lanjutkan?`
+    const confirmReplace=await askConfirmation(
+      `Ditemukan ${totalValid.toLocaleString()} baris valid (${skipped} baris kosong/tidak lengkap diabaikan). Seluruh data lama di database akan dihapus dan diganti dengan file baru ini. Lanjutkan?`
     );
-    if(!confirmReplace)return setStatus('Upload cancelled.',false);
+    if(!confirmReplace){
+      applyFilters();
+      return;
+    }
 
     setStatus(`Replacing ${totalValid.toLocaleString()} records in Supabase (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size})...`,true);
 
     for(const [tbl,mp] of Object.entries(grouped)){
-      // Hapus seluruh record lama di tabel target (Replace / Truncate)
       const {error:truncErr}=await sb.rpc('truncate_tracker_table',{target_table:tbl});
       if(truncErr)throw new Error(`Failed clearing ${tbl}: ${truncErr.message}`);
 
@@ -788,6 +842,7 @@ async function handleExcelUpload(e){
             m_04_mos:rec.mos_date||null,
             m_05_installation_complated:rec.installation_date||null,
             m_06a_integration:rec.integration_date||null,
+            m_10_atp_approved_l1:rec.atp_l1||null,
             m_10_atp_approved_l4:rec.atp_l4||null,
             dismantle_category:rec.dismantle_category||null,
             m_08b_aproved:rec.m08b||null,
@@ -804,6 +859,7 @@ async function handleExcelUpload(e){
           m_04_mos:rec.mos_date||null,
           m_05_installation_completed:rec.installation_date||null,
           m_06a_integration:rec.integration_date||null,
+          m_10_atp_approved_l1:rec.atp_l1||null,
           m_10_atp_apv_l4:rec.atp_l4||null,
           dismantle_category:rec.dismantle_category||null,
           m_08b:rec.m08b||null,
@@ -817,11 +873,12 @@ async function handleExcelUpload(e){
       for(let i=0;i<items.length;i+=chunkSize){
         let chunk=items.slice(i,i+chunkSize);
         let {error}=await sb.from(tbl).insert(chunk);
-        if(error&&(error.message.includes('m_09_sir_approved')||error.message.includes('category'))){
+        if(error&&(error.message.includes('m_09_sir_approved')||error.message.includes('category')||error.message.includes('m_10_atp_approved_l1'))){
           const fallbackChunk=chunk.map(row=>{
             const copy={...row};
             if(error.message.includes('m_09_sir_approved'))delete copy.m_09_sir_approved;
             if(error.message.includes('category'))delete copy.category;
+            if(error.message.includes('m_10_atp_approved_l1'))delete copy.m_10_atp_approved_l1;
             return copy;
           });
           const retry=await sb.from(tbl).insert(fallbackChunk);
@@ -853,16 +910,17 @@ async function loadData(){
     from+=step;
   }
 
-  // Ambil m_09_sir_approved dan category langsung dari tabel sumber sebagai cadangan jika View dashboard_sites belum mengeksposnya
   const catMap=new Map();
+  const l1Map=new Map();
   for(const srcTbl of ['tracker_xl_ss','tracker_xl_cs','tracker_tsel']){
     try{
-      const selCols=srcTbl==='tracker_tsel'?'du_id, category, m_09_sir_approved':'du_id, category';
+      const selCols=srcTbl==='tracker_tsel'?'du_id, category, m_09_sir_approved':'du_id, category, m_10_atp_approved_l1';
       const {data:srcData}=await sb.from(srcTbl).select(selCols);
       if(srcData&&srcData.length){
         const sirMap=srcTbl==='tracker_tsel'?new Map(srcData.map(x=>[clean(x.du_id),x.m_09_sir_approved])):null;
         srcData.forEach(x=>{
           if(clean(x.category))catMap.set(clean(x.du_id),clean(x.category));
+          if(clean(x.m_10_atp_approved_l1))l1Map.set(clean(x.du_id),clean(x.m_10_atp_approved_l1));
         });
         if(sirMap){
           rows=rows.map(r=>{
@@ -877,13 +935,13 @@ async function loadData(){
     }catch(_){}
   }
 
-  if(catMap.size){
+  if(catMap.size||l1Map.size){
     rows=rows.map(r=>{
       const id=clean(r.du_id);
-      if(!clean(r.category)&&catMap.has(id)){
-        return{...r,category:catMap.get(id)};
-      }
-      return r;
+      const patch={};
+      if(!clean(r.category)&&catMap.has(id))patch.category=catMap.get(id);
+      if(!clean(r.m_10_atp_approved_l1)&&l1Map.has(id))patch.m_10_atp_approved_l1=l1Map.get(id);
+      return Object.keys(patch).length?{...r,...patch}:r;
     });
   }
 
@@ -924,6 +982,7 @@ function applyFilters(){
   const sow=$('sowFilter').value,from=$('dateFrom').value,to=$('dateTo').value;
   filteredRows=allRows.filter(r=>!isExcludedUnassignedSow(r.sow)&&(!op||r.operator===op)&&(!reg||r.region===reg)&&(!sow||r.sow===sow)&&(!from||!r.sort_date||r.sort_date>=from)&&(!to||!r.sort_date||r.sort_date<=to));
   $('filterCount').textContent=filteredRows.length.toLocaleString()+' records';
+  $('filterCount').className='status';
   $('scopeLabel').textContent=[op||'All operators',reg||'All regions',sow||'All SOW'].join(' · ');
   renderDashboard();
 }
@@ -936,12 +995,13 @@ function aggregate(rows){
   const install=rows.filter(r=>r.install_done).length;
   const integ=rows.filter(r=>r.integ_done).length;
   const atp=rows.filter(r=>r.atp_done).length;
+  const atpSubmittedOpen=rows.filter(r=>r.atp_submitted_open).length;
   const m08=rows.filter(r=>r.m08_done).length;
   const m09=rows.filter(r=>r.m09_done).length;
   const gap=Math.max(0,mos-atp);
   const remainingBacklog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('backlog')).length;
   const remainingFrontlog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('frontlog')).length;
-  return{total:rows.length,mos,install,integ,atp,gap,progress:mos?atp/mos:0,m08,m09,remainingBacklog,remainingFrontlog};
+  return{total:rows.length,mos,install,integ,atp,atpSubmittedOpen,gap,progress:mos?atp/mos:0,m08,m09,remainingBacklog,remainingFrontlog};
 }
 
 function renderChart(key, canvasId, config){
@@ -1021,7 +1081,8 @@ function renderApprovalAndSowProgress(a){
 }
 
 function renderDashboard(){
-  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
+  const opVal=$('operatorFilter').value;
+  const isTselFilter=opVal==='TELKOMSEL';
   const a=aggregate(filteredRows);
   $('kTotal').textContent=fmt(a.total);
   $('kMos').textContent=fmt(a.mos);
@@ -1045,7 +1106,12 @@ function renderDashboard(){
 
   $('remainingBacklogCount').textContent=fmt(a.remainingBacklog);
   $('remainingFrontlogCount').textContent=fmt(a.remainingFrontlog);
-  $('completedCount').textContent=fmt(a.atp);
+  $('atpSubmittedOpenCount').textContent=fmt(a.atpSubmittedOpen);
+  if($('atpSubmittedOpenSub')){
+    if(opVal==='TELKOMSEL')$('atpSubmittedOpenSub').textContent='M-09 SIR Approved (Not Closed)';
+    else if(opVal==='XL SMART')$('atpSubmittedOpenSub').textContent='ATP Approved L1 (Not Closed)';
+    else $('atpSubmittedOpenSub').textContent='XLS: ATP L1 · TSEL: M-09 SIR (Not Closed)';
+  }
   $('remainingCount').textContent=fmt(a.gap);
 
   const byWeek=new Map();
@@ -1267,11 +1333,51 @@ function openDetail(idx){
   const r=detailMatchedRows[idx];if(!r)return;
   $('detailTitle').textContent=r.site_id||'Site Details';
   $('detailGrid').innerHTML=Object.entries(r)
-    .filter(([k])=>!['mos_done','install_done','integ_done','atp_done','m08_done','m09_done','gap_val','sort_date','category_norm'].includes(k))
+    .filter(([k])=>!['mos_done','install_done','integ_done','atp_done','atp_l1_done','atp_submitted_open','m08_done','m09_done','gap_val','sort_date','category_norm'].includes(k))
     .map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><b>${esc(v??'—')}</b></div>`)
     .join('');
   $('detailModal').classList.add('show');
 }
+
+// Event Listeners Auth Admin
+$('openAuthBtn').addEventListener('click',()=>{
+  $('authMsg').textContent='';
+  $('authModal').classList.add('show');
+});
+$('closeAuthModal').addEventListener('click',()=>$('authModal').classList.remove('show'));
+$('authForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!sb)return;
+  $('authMsg').textContent='Memverifikasi akun...';
+  $('authMsg').className='status';
+  const {data,error}=await sb.auth.signInWithPassword({
+    email:$('adminEmail').value.trim(),
+    password:$('adminPassword').value
+  });
+  if(error){
+    $('authMsg').textContent='Login gagal: '+error.message;
+    $('authMsg').className='status bad';
+    return;
+  }
+  user=data.user;
+  const okAdmin=await checkAdmin();
+  if(!okAdmin){
+    await sb.auth.signOut();
+    user=null;
+    updateAuthUI();
+    $('authMsg').textContent='Akun ini tidak terdaftar sebagai Administrator.';
+    $('authMsg').className='status bad';
+    return;
+  }
+  $('authModal').classList.remove('show');
+  $('adminPassword').value='';
+});
+$('logoutBtn').addEventListener('click',async()=>{
+  if(sb)await sb.auth.signOut();
+  user=null;
+  isAdmin=false;
+  updateAuthUI();
+});
 
 $('refreshBtn').addEventListener('click',()=>loadData());
 $('resetFilters').addEventListener('click',()=>{
@@ -1337,11 +1443,7 @@ $('exportPdf').addEventListener('click',()=>{
   doc.save('dashboard-progress-sumatera.pdf');
 });
 
-window.addEventListener('DOMContentLoaded',()=>{
-  if($('supabaseUrl'))$('supabaseUrl').value=localStorage.getItem('sum_sb_url')||DEFAULT_SUPABASE_URL;
-  if($('supabaseKey'))$('supabaseKey').value=localStorage.getItem('sum_sb_key')||DEFAULT_SUPABASE_KEY;
-  connect();
-});
+window.addEventListener('DOMContentLoaded',()=>connect());
 </script>
 </body>
 </html>
