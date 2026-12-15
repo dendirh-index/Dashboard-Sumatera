@@ -673,19 +673,6 @@ function pickAtpL4Date(rawRow, targetTable){
   return null;
 }
 
-function resolveTrackerTable(operatorVal, regionVal, sourceTableRaw){
-  const src=clean(sourceTableRaw).toLowerCase();
-  if(src.includes('tracker_tsel')||src.includes('tsel'))return 'tracker_tsel';
-  if(src.includes('tracker_xl_cs')||src.includes('xl_cs'))return 'tracker_xl_cs';
-  if(src.includes('tracker_xl_ss')||src.includes('xl_ss'))return 'tracker_xl_ss';
-
-  const op=clean(operatorVal).toUpperCase();
-  const reg=clean(regionVal).toLowerCase();
-  if(op.includes('TELKOMSEL')||op.includes('TSEL'))return 'tracker_tsel';
-  if(reg.includes('central')||op.includes('CS'))return 'tracker_xl_cs';
-  return 'tracker_xl_ss';
-}
-
 async function handleExcelUpload(e){
   const file=e.target.files?.[0];
   if(!file)return;
@@ -696,17 +683,18 @@ async function handleExcelUpload(e){
     const buffer=await file.arrayBuffer();
     const wb=XLSX.read(buffer,{type:'array',cellDates:false});
 
+    // Batasi pembacaan HANYA pada 3 sheet tracker proyek
     const sheetToTable={
       'tracker xls-ss':'tracker_xl_ss',
-      'tracker_xl_ss':'tracker_xl_ss',
       'tracker xls-cs':'tracker_xl_cs',
-      'tracker_xl_cs':'tracker_xl_cs',
-      'tracker tsel':'tracker_tsel',
-      'tracker_tsel':'tracker_tsel'
+      'tracker tsel':'tracker_tsel'
     };
 
-    const matchedSheets=wb.SheetNames.filter(name=>sheetToTable[clean(name).toLowerCase()]);
-    const sheetsToProcess=matchedSheets.length?matchedSheets:[wb.SheetNames[0]];
+    const sheetsToProcess=wb.SheetNames.filter(name=>Boolean(sheetToTable[clean(name).toLowerCase()]));
+    if(!sheetsToProcess.length){
+      setStatus('Error: Tidak ditemukan sheet "Tracker XLS-SS", "TRACKER XLS-CS", atau "Tracker TSEL".',false);
+      return;
+    }
 
     const grouped={tracker_tsel:new Map(),tracker_xl_cs:new Map(),tracker_xl_ss:new Map()};
     let skipped=0;
@@ -714,35 +702,31 @@ async function handleExcelUpload(e){
     for(const sheetName of sheetsToProcess){
       const ws=wb.Sheets[sheetName];
       const rawRows=XLSX.utils.sheet_to_json(ws,{defval:''});
-      const forcedTable=sheetToTable[clean(sheetName).toLowerCase()]||
-        (sheetName===wb.SheetNames[0]?'tracker_xl_ss':'');
+      const targetTable=sheetToTable[clean(sheetName).toLowerCase()];
 
       rawRows.forEach(raw=>{
+        // Validasi wajib hanya pada DU ID dan Delivery Region
         const duId=clean(pickField(raw,['du_id','du id']));
-        if(!duId){skipped++;return;}
+        const regionRaw=clean(pickField(raw,['delivery_region','delivery region','region_group','region']));
+
+        if(!valid(duId) || !valid(regionRaw)){
+          skipped++;
+          return;
+        }
 
         const sowRaw=clean(pickField(raw,['sow','detail_sow','detail sow']));
         if(isExcludedUnassignedSow(sowRaw)){skipped++;return;}
 
         const opRaw=clean(pickField(raw,['operator','op']));
-        const regionRaw=clean(pickField(raw,['delivery_region','delivery region','region_group','region']));
-        const sourceTableRaw=clean(pickField(raw,['source_table','source table','table']));
-        const targetTable=forcedTable||resolveTrackerTable(opRaw,regionRaw,sourceTableRaw);
-
         const defaultOperator=targetTable==='tracker_tsel'?'TELKOMSEL':'XL SMART';
-        const defaultRegion=targetTable==='tracker_tsel'
-          ?'South Sumatera'
-          :(targetTable==='tracker_xl_cs'?'Central Sumatera':'South Sumatera');
-
-        const finalRegion=regionRaw||defaultRegion;
         const atpL4Date=pickAtpL4Date(raw,targetTable);
 
         const record={
           du_id:duId,
           customer_site_id:clean(pickField(raw,['customer_site_id','customer site id','site_id','site id'])),
           operator:opRaw||defaultOperator,
-          delivery_region:finalRegion,
-          region_group:finalRegion,
+          delivery_region:regionRaw,
+          region_group:regionRaw,
           sow:sowRaw,
           du_name:clean(pickField(raw,['du_name','du name','project_name','project name'])),
           category:pickCategoryField(raw),
@@ -762,11 +746,21 @@ async function handleExcelUpload(e){
     }
 
     const totalValid=Object.values(grouped).reduce((acc,mp)=>acc+mp.size,0);
-    if(!totalValid)return setStatus('No valid rows found (missing DU ID or SOW).',false);
+    if(!totalValid)return setStatus(`No valid rows found (skipped ${skipped} incomplete rows).`,false);
 
-    setStatus(`Updating ${totalValid.toLocaleString()} records in Supabase (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size})...`,true);
+    const confirmReplace=window.confirm(
+      `Ditemukan ${totalValid.toLocaleString()} baris valid (${skipped} baris kosong/tidak lengkap diabaikan).\n`+
+      `Data lama di database akan dihapus dan diganti seluruhnya (Replace). Lanjutkan?`
+    );
+    if(!confirmReplace)return setStatus('Upload cancelled.',false);
+
+    setStatus(`Replacing ${totalValid.toLocaleString()} records in Supabase (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size})...`,true);
 
     for(const [tbl,mp] of Object.entries(grouped)){
+      // Hapus seluruh record lama di tabel target (Replace / Truncate)
+      const {error:truncErr}=await sb.rpc('truncate_tracker_table',{target_table:tbl});
+      if(truncErr)throw new Error(`Failed clearing ${tbl}: ${truncErr.message}`);
+
       const items=[...mp.values()].map(rec=>{
         if(tbl==='tracker_tsel'){
           return{
@@ -774,7 +768,7 @@ async function handleExcelUpload(e){
             du_name:rec.du_name||null,
             sow:rec.sow||null,
             category:rec.category||null,
-            delivery_region:rec.delivery_region||'South Sumatera',
+            delivery_region:rec.delivery_region,
             m_04_mos:rec.mos_date||null,
             m_05_installation_complated:rec.installation_date||null,
             m_06_integrated:rec.integration_date||null,
@@ -790,7 +784,7 @@ async function handleExcelUpload(e){
             du_name:rec.du_name||null,
             sow:rec.sow||null,
             category:rec.category||null,
-            delivery_region:rec.delivery_region||'South Sumatera',
+            delivery_region:rec.delivery_region,
             m_04_mos:rec.mos_date||null,
             m_05_installation_complated:rec.installation_date||null,
             m_06a_integration:rec.integration_date||null,
@@ -806,7 +800,7 @@ async function handleExcelUpload(e){
           du_name:rec.du_name||null,
           sow:rec.sow||null,
           category:rec.category||null,
-          delivery_region:rec.delivery_region||'Central Sumatera',
+          delivery_region:rec.delivery_region,
           m_04_mos:rec.mos_date||null,
           m_05_installation_completed:rec.installation_date||null,
           m_06a_integration:rec.integration_date||null,
@@ -818,10 +812,11 @@ async function handleExcelUpload(e){
         };
       });
       if(!items.length)continue;
+
       const chunkSize=500;
       for(let i=0;i<items.length;i+=chunkSize){
         let chunk=items.slice(i,i+chunkSize);
-        let {error}=await sb.from(tbl).upsert(chunk,{onConflict:'du_id'});
+        let {error}=await sb.from(tbl).insert(chunk);
         if(error&&(error.message.includes('m_09_sir_approved')||error.message.includes('category'))){
           const fallbackChunk=chunk.map(row=>{
             const copy={...row};
@@ -829,7 +824,7 @@ async function handleExcelUpload(e){
             if(error.message.includes('category'))delete copy.category;
             return copy;
           });
-          const retry=await sb.from(tbl).upsert(fallbackChunk,{onConflict:'du_id'});
+          const retry=await sb.from(tbl).insert(fallbackChunk);
           error=retry.error;
         }
         if(error)throw new Error(`${tbl}: ${error.message}`);
@@ -837,7 +832,7 @@ async function handleExcelUpload(e){
     }
 
     await loadData();
-    setStatus(`Updated ${totalValid.toLocaleString()} records (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size}).`,true);
+    setStatus(`Replaced with ${totalValid.toLocaleString()} records (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size}; skipped: ${skipped}).`,true);
   }catch(err){
     console.error('Upload failed:',err);
     setStatus('Upload failed: '+err.message,false);
