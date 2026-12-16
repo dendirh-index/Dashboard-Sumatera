@@ -197,50 +197,184 @@ body::before{
 .sow-bar-bg{width:100%;height:9px;background:#e6ebf2;border-radius:999px;overflow:hidden}
 .sow-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
 
-/* Smart Insights & Project Attention */
-.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.insight{
-  padding:15px 16px;
-  border:1px solid #dce5f2;
-  border-radius:12px;
+/* Smart Insights & Project Attention — Proportional Step-by-Step Layout */
+.insights-steps{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  align-items:stretch;
+}
+.step-card{
+  position:relative;
   background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  border:1px solid #d6e2f2;
+  border-top:4px solid var(--step-accent,var(--blue));
+  border-radius:14px;
+  padding:18px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
+  gap:14px;
+  box-shadow:0 6px 20px rgba(16,29,56,.05);
+}
+.step-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid #e6eef8;
+}
+.step-title-group{display:flex;flex-direction:column;gap:4px}
+.step-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.9px;
+  text-transform:uppercase;
+  color:var(--step-accent,var(--blue));
+}
+.step-title{
+  margin:0;
+  font-size:14px;
+  font-weight:800;
+  color:var(--navy);
+  line-height:1.3;
+}
+.step-pill{
+  font-size:10.5px;
+  font-weight:800;
+  padding:4px 9px;
+  border-radius:20px;
+  white-space:nowrap;
+  background:#fee2e2;
+  color:#b91c1c;
+  flex-shrink:0;
+}
+.step-pill.warn{background:#fef3c7;color:#b45309}
+.step-pill.navy{background:#e0e7ff;color:#1e3a8a}
+
+.step-hero{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
   gap:8px;
 }
-.insight-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.insight b{font-size:11px;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;font-weight:800}
-.insight-badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px;background:#eaf1ff;color:var(--blue)}
-.insight-badge.warn{background:#fff3db;color:#b4690e}
-.insight-badge.danger{background:#fee2e2;color:#b91c1c}
-.insight strong{display:block;color:var(--navy);font-size:18px;font-weight:850;letter-spacing:-0.4px}
-.insight-detail{font-size:12px;color:#334155;line-height:1.45}
-.insight-suggestion{
-  margin-top:4px;
-  padding:8px 10px;
-  border-radius:8px;
-  background:#eef5ff;
-  border-left:3px solid var(--blue);
-  font-size:11.5px;
-  color:#1e3a6e;
-  font-weight:600;
-  line-height:1.4;
+.step-hero-num{
+  font-size:28px;
+  font-weight:900;
+  color:var(--navy);
+  letter-spacing:-0.8px;
+  line-height:1.1;
 }
-.top-sow-list{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.step-hero-sub{
+  font-size:11.5px;
+  font-weight:650;
+  color:#64748b;
+}
+
+.step-metrics{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
+.step-metrics.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini-stat{
+  background:#ffffff;
+  border:1px solid #e2eaf5;
+  border-radius:9px;
+  padding:8px 9px;
+}
+.mini-stat small{
+  display:block;
+  font-size:9.5px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  color:#64748b;
+  margin-bottom:2px;
+}
+.mini-stat b{
+  display:block;
+  font-size:13.5px;
+  font-weight:850;
+  color:var(--navy);
+}
+
+.step-analysis{
+  font-size:12px;
+  color:#334155;
+  line-height:1.52;
+  margin:0;
+}
+.step-analysis b{color:var(--navy);font-weight:750}
+
+.top-sow-list{display:flex;flex-direction:column;gap:8px}
 .top-sow-row{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:7px 9px;border-radius:8px;background:#fff;border:1px solid #e4ecf7;font-size:11.5px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 11px;border-radius:10px;background:#ffffff;border:1px solid #dfe8f5;
 }
 .top-sow-rank{
-  width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
-  font-weight:850;font-size:10.5px;color:#fff;flex-shrink:0;
+  width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  font-weight:900;font-size:11px;color:#fff;flex-shrink:0;
 }
 .rank-1{background:#dc2626}
 .rank-2{background:#ea580c}
 .rank-3{background:#d97706}
-.top-sow-name{font-weight:750;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.top-sow-meta{font-weight:700;color:#475569;white-space:nowrap;font-size:11px}
+.top-sow-info{flex:1;min-width:0}
+.top-sow-name{
+  display:block;
+  font-weight:800;
+  font-size:12px;
+  color:var(--navy);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.top-sow-sub{
+  display:block;
+  font-size:10.5px;
+  color:#64748b;
+  font-weight:600;
+  margin-top:1px;
+}
+.top-sow-badge{
+  text-align:right;
+  flex-shrink:0;
+}
+.top-sow-gap{
+  display:block;
+  font-size:12px;
+  font-weight:850;
+  color:#b91c1c;
+}
+.top-sow-pct{
+  display:block;
+  font-size:10.5px;
+  font-weight:700;
+  color:#475569;
+}
+
+.step-suggestion{
+  padding:10px 12px;
+  border-radius:10px;
+  background:#0f1d38;
+  color:#f1f5f9;
+  font-size:11.5px;
+  line-height:1.45;
+  font-weight:500;
+  border-left:3.5px solid var(--gold);
+}
+.step-suggestion strong{
+  color:#fbbf24;
+  font-weight:800;
+  text-transform:uppercase;
+  font-size:10.5px;
+  letter-spacing:.5px;
+  margin-right:4px;
+}
 
 .tablewrap{overflow:auto;border-bottom:1px solid var(--line);min-height:260px}
 table{width:100%;border-collapse:collapse;min-width:1050px;background:white}
@@ -287,12 +421,13 @@ tbody tr:hover{background:#f4f9ff}
 .auth-form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
 .auth-form input{border:1px solid #dce3ee;border-radius:9px;padding:10px 12px;font-size:13px;width:100%}
 .hidden{display:none!important}
-.water{height:4px;border-radius:9px;overflow:hidden;background:#e8f6fb;margin-top:14px}
+.water{height:4px;border-radius:9px;overflow:hidden;background:#e8f6fb;margin-top:16px}
 .water:after{content:"";display:block;height:100%;width:45%;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);animation:flow 2.7s linear infinite}
 @keyframes flow{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
 .smallmuted{font-size:10px;color:var(--muted)}
 @media(max-width:1280px){.exec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:1000px){.grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.insights{grid-template-columns:1fr}}
+@media(max-width:1100px){.insights-steps{grid-template-columns:1fr}}
+@media(max-width:1000px){.grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 @media(max-width:600px){.app{padding:12px}.top{align-items:flex-start;flex-direction:column;padding:17px}.brandmark{width:64px;height:64px}.grid,.exec-grid{grid-template-columns:1fr 1fr;gap:8px}.kpi,.kpi.navy-exec{padding:12px;min-height:126px}.kpi .value,.kpi.navy-exec .value{font-size:22px}.filters .field{flex:1;min-width:42%}.brand h1{font-size:17px}.detailgrid{grid-template-columns:1fr}.donut-top{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
@@ -462,7 +597,7 @@ tbody tr:hover{background:#f4f9ff}
       </div>
       <div class="value" id="kDismantleDrop">—</div>
       <div class="sub" id="kDismantleDropSub">Closed M-08b: 0</div>
-      <div id="kDismantleGapBadge" class="sub-badge">GAP Belum Closed M-08b: 0</div>
+      <div id="kDismantleGapBadge" class="sub-badge">GAP Unclosed M-08b: 0</div>
       <div class="accent"></div>
     </div>
   </section>
@@ -512,48 +647,110 @@ tbody tr:hover{background:#f4f9ff}
     <div class="card kpi" style="--accent:#df5b61;--tint:#ffecee"><div class="label">Not Submitted ATP</div><div class="value" id="notSubmittedAtpCount">—</div><div class="sub" id="notSubmittedAtpSub">MOS sites with no ATP / SIR submission yet</div><div class="accent"></div></div>
   </section>
 
-  <div class="sectionhead"><h2>Smart Insights &amp; Project Attention</h2><small>Deep analysis of unsubmitted ATP/M-08b &amp; Top 3 priority SOW</small></div>
+  <div class="sectionhead">
+    <h2>Smart Insights &amp; Project Attention</h2>
+    <small>Step-by-step bottleneck analysis &amp; Top 3 priority SOW</small>
+  </div>
   <section class="card">
-    <div class="insights">
-      <!-- Insight 1: Deep Analysis Belum Submit ATP -->
-      <div class="insight">
+    <div class="insights-steps">
+      <!-- STEP 1: Unsubmitted ATP (M-10 ATP Approved L1 / M-09 SIR Approved) -->
+      <article class="step-card" style="--step-accent:#dc2626">
         <div>
-          <div class="insight-head">
-            <b>1. Belum Submit ATP (MOS Open)</b>
-            <span class="insight-badge danger" id="insightAtpPct">0%</span>
+          <div class="step-header">
+            <div class="step-title-group">
+              <span class="step-eyebrow">Step 1 · ATP Bottleneck</span>
+              <h3 class="step-title">Unsubmitted ATP (L1 / M-09 SIR)</h3>
+            </div>
+            <span class="step-pill" id="insightAtpPct">0% of MOS</span>
           </div>
-          <strong id="insightUnsubAtp">—</strong>
-          <div class="insight-detail" id="insightUnsubAtpDetail">Awaiting data...</div>
-        </div>
-        <div class="insight-suggestion" id="insightUnsubAtpSug">Suggestion: —</div>
-      </div>
 
-      <!-- Insight 2: Deep Analysis Belum Submit M-08b Dismantle -->
-      <div class="insight">
-        <div>
-          <div class="insight-head">
-            <b>2. Belum Submit M-08b Dismantle</b>
-            <span class="insight-badge warn" id="insightM08Pct">0%</span>
+          <div class="step-hero" style="margin-top:12px">
+            <span class="step-hero-num" id="insightUnsubAtp">—</span>
+            <span class="step-hero-sub" id="insightUnsubAtpSubLabel">MOS sites unsubmitted</span>
           </div>
-          <strong id="insightUnsubM08">—</strong>
-          <div class="insight-detail" id="insightUnsubM08Detail">Awaiting data...</div>
-        </div>
-        <div class="insight-suggestion" id="insightUnsubM08Sug">Suggestion: —</div>
-      </div>
 
-      <!-- Insight 3: Top 3 SOW Harus Jadi Perhatian -->
-      <div class="insight">
-        <div>
-          <div class="insight-head">
-            <b>3. Top 3 SOW Prioritas Perhatian</b>
-            <span class="insight-badge">Action Required</span>
+          <div class="step-metrics" style="margin-top:11px">
+            <div class="mini-stat">
+              <small>Integrated</small>
+              <b id="statAtpReady">0</b>
+            </div>
+            <div class="mini-stat">
+              <small>Installed Only</small>
+              <b id="statAtpInstalled">0</b>
+            </div>
+            <div class="mini-stat">
+              <small>MOS Only</small>
+              <b id="statAtpMosOnly">0</b>
+            </div>
           </div>
-          <div class="top-sow-list" id="top3SowList">
+
+          <p class="step-analysis" id="insightUnsubAtpDetail" style="margin-top:11px">Awaiting data...</p>
+        </div>
+
+        <div class="step-suggestion" id="insightUnsubAtpSug">
+          <strong>Suggestion:</strong> —
+        </div>
+      </article>
+
+      <!-- STEP 2: Unsubmitted M-08b Dismantle -->
+      <article class="step-card" style="--step-accent:#d97706">
+        <div>
+          <div class="step-header">
+            <div class="step-title-group">
+              <span class="step-eyebrow">Step 2 · Dismantle Bottleneck</span>
+              <h3 class="step-title">Unsubmitted M-08b Dismantle</h3>
+            </div>
+            <span class="step-pill warn" id="insightM08Pct">0% Open GAP</span>
+          </div>
+
+          <div class="step-hero" style="margin-top:12px">
+            <span class="step-hero-num" id="insightUnsubM08">—</span>
+            <span class="step-hero-sub" id="insightUnsubM08SubLabel">Pending M-08b approval</span>
+          </div>
+
+          <div class="step-metrics" style="margin-top:11px">
+            <div class="mini-stat">
+              <small>Keep Open</small>
+              <b id="statM08KeepOpen">0</b>
+            </div>
+            <div class="mini-stat">
+              <small>Drop Open</small>
+              <b id="statM08DropOpen">0</b>
+            </div>
+            <div class="mini-stat">
+              <small>Closed M-08b</small>
+              <b id="statM08Closed">0</b>
+            </div>
+          </div>
+
+          <p class="step-analysis" id="insightUnsubM08Detail" style="margin-top:11px">Awaiting data...</p>
+        </div>
+
+        <div class="step-suggestion" id="insightUnsubM08Sug">
+          <strong>Suggestion:</strong> —
+        </div>
+      </article>
+
+      <!-- STEP 3: Top 3 Priority SOW Requiring Immediate Attention -->
+      <article class="step-card" style="--step-accent:#1d4ed8">
+        <div>
+          <div class="step-header">
+            <div class="step-title-group">
+              <span class="step-eyebrow">Step 3 · Priority Ranking</span>
+              <h3 class="step-title">Top 3 SOW Requiring Attention</h3>
+            </div>
+            <span class="step-pill navy">Action Plan</span>
+          </div>
+
+          <div class="top-sow-list" id="top3SowList" style="margin-top:12px">
             <div class="smallmuted">Awaiting data...</div>
           </div>
         </div>
-        <div class="insight-suggestion" id="insightTopSowSug">Suggestion: —</div>
-      </div>
+
+        <div class="step-suggestion" id="insightTopSowSug">
+          <strong>Suggestion:</strong> —
+        </div>
+      </article>
     </div>
     <div class="water"></div>
   </section>
@@ -628,7 +825,7 @@ tbody tr:hover{background:#f4f9ff}
       <h2>Admin Authentication</h2>
       <button class="btn secondary" id="closeAuthModal">Close</button>
     </div>
-    <p class="smallmuted" style="margin-top:8px">Masuk menggunakan akun Administrator untuk membuka akses Upload &amp; Replace database.</p>
+    <p class="smallmuted" style="margin-top:8px">Sign in with an Administrator account to unlock database Upload &amp; Replace access.</p>
     <form class="auth-form" id="authForm">
       <input id="adminEmail" type="email" placeholder="Admin email" required>
       <input id="adminPassword" type="password" placeholder="Password" required>
@@ -642,12 +839,12 @@ tbody tr:hover{background:#f4f9ff}
 <div class="modal" id="confirmUploadModal">
   <div class="modalbox sm">
     <div class="modalhead">
-      <h2>Konfirmasi Pembaruan Database</h2>
+      <h2>Confirm Database Update</h2>
     </div>
     <p id="confirmUploadText" style="margin:14px 0;color:var(--ink);line-height:1.5"></p>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
-      <button class="btn secondary" id="cancelUploadBtn" type="button">Batal</button>
-      <button class="btn danger" id="proceedUploadBtn" type="button">Ya, Replace Data</button>
+      <button class="btn secondary" id="cancelUploadBtn" type="button">Cancel</button>
+      <button class="btn danger" id="proceedUploadBtn" type="button">Yes, Replace Data</button>
     </div>
   </div>
 </div>
@@ -958,7 +1155,7 @@ async function handleExcelUpload(e){
   if(!sb)return alert('Supabase is not connected.');
   if(!user || !isAdmin){
     e.target.value='';
-    return alert('Akses ditolak: Anda harus login sebagai Admin untuk mengunggah data.');
+    return alert('Access denied: Please sign in as Admin to upload data.');
   }
 
   try{
@@ -974,7 +1171,7 @@ async function handleExcelUpload(e){
 
     const sheetsToProcess=wb.SheetNames.filter(name=>Boolean(sheetToTable[clean(name).toLowerCase()]));
     if(!sheetsToProcess.length){
-      setStatus('Error: Tidak ditemukan sheet "Tracker XLS-SS", "TRACKER XLS-CS", atau "Tracker TSEL".',false);
+      setStatus('Error: Sheets "Tracker XLS-SS", "TRACKER XLS-CS", or "Tracker TSEL" not found.',false);
       return;
     }
 
@@ -1032,7 +1229,7 @@ async function handleExcelUpload(e){
     if(!totalValid)return setStatus(`No valid rows found (skipped ${skipped} incomplete rows).`,false);
 
     const confirmReplace=await askConfirmation(
-      `Ditemukan ${totalValid.toLocaleString()} baris valid (${skipped} baris kosong/tidak lengkap diabaikan). Seluruh data lama di database akan dihapus dan diganti dengan file baru ini. Lanjutkan?`
+      `Found ${totalValid.toLocaleString()} valid rows (${skipped} empty/incomplete rows skipped). Existing database records will be cleared and replaced with this file. Proceed?`
     );
     if(!confirmReplace){
       applyFilters();
@@ -1236,7 +1433,6 @@ function aggregate(rows){
   const m08=rows.filter(r=>r.m08_done).length;
   const m09=rows.filter(r=>r.m09_done).length;
 
-  // Dismantle Keep & Drop + GAP M-08b Approved
   const dismKeepRows=rows.filter(r=>r.dism_keep);
   const dismDropRows=rows.filter(r=>r.dism_drop);
   const dismScopeRows=rows.filter(r=>r.dism_scope);
@@ -1392,64 +1588,102 @@ function renderApprovalAndSowProgress(a){
 
 function renderSmartInsights(a){
   const opVal=$('operatorFilter').value;
+  const milestoneLabel=opVal==='TELKOMSEL'
+    ?'M-09 SIR Approved'
+    :(opVal==='XL SMART'?'M-10 ATP Approved L1':'M-10 ATP L1 / M-09 SIR');
 
-  // 1. Deep Analysis: Site Belum Submit ATP
+  // =========================================================================
+  // STEP 1: Deep Analysis — Unsubmitted ATP (M-10 ATP Approved L1 / M-09 SIR)
+  // =========================================================================
   const unsubAtpRows=filteredRows.filter(r=>r.not_submitted_atp);
   const unsubAtpPct=a.mos?((a.not_submitted_atp/a.mos)*100).toFixed(1):'0.0';
-  $('insightAtpPct').textContent=`${unsubAtpPct}% dari MOS`;
-  $('insightUnsubAtp').textContent=`${fmt(a.not_submitted_atp)} Sites Belum Submit ATP`;
+  $('insightAtpPct').textContent=`${unsubAtpPct}% of MOS`;
+  $('insightUnsubAtp').textContent=`${fmt(a.not_submitted_atp)} Sites`;
+  $('insightUnsubAtpSubLabel').textContent=`Pending ${milestoneLabel}`;
+
+  const readyInteg=unsubAtpRows.filter(r=>r.integ_done).length;
+  const installedOnly=unsubAtpRows.filter(r=>!r.integ_done&&r.install_done).length;
+  const mosOnly=unsubAtpRows.filter(r=>!r.integ_done&&!r.install_done).length;
+
+  $('statAtpReady').textContent=fmt(readyInteg);
+  $('statAtpInstalled').textContent=fmt(installedOnly);
+  $('statAtpMosOnly').textContent=fmt(mosOnly);
 
   if(unsubAtpRows.length){
     const bySowAtp={};
-    unsubAtpRows.forEach(r=>{bySowAtp[r.sow]=(bySowAtp[r.sow]||0)+1});
-    const topAtpSows=Object.entries(bySowAtp).sort((x,y)=>y[1]-x[1]);
-    const top1=topAtpSows[0];
-    const readyInteg=unsubAtpRows.filter(r=>r.integ_done).length;
-    const notInteg=unsubAtpRows.length-readyInteg;
+    const byRegAtp={};
+    unsubAtpRows.forEach(r=>{
+      bySowAtp[r.sow]=(bySowAtp[r.sow]||0)+1;
+      byRegAtp[r.region]=(byRegAtp[r.region]||0)+1;
+    });
+    const topSow=Object.entries(bySowAtp).sort((x,y)=>y[1]-x[1])[0];
+    const topReg=Object.entries(byRegAtp).sort((x,y)=>y[1]-x[1])[0];
 
     $('insightUnsubAtpDetail').innerHTML=
-      `Dari <b>${fmt(a.mos)}</b> site MOS, <b>${fmt(unsubAtpRows.length)}</b> site belum masuk tahap submit (${opVal==='TELKOMSEL'?'M-09 SIR':'ATP L1'}). ` +
-      `<b>${fmt(readyInteg)}</b> site sudah Integrated (siap submit) &amp; <b>${fmt(notInteg)}</b> belum Integrated. Konsentrasi tertinggi di <b>${esc(top1[0])}</b> (${fmt(top1[1])} sites).`;
+      `Out of <b>${fmt(a.mos)}</b> MOS sites, <b>${fmt(unsubAtpRows.length)}</b> sites have zero submission on <b>${milestoneLabel}</b>. ` +
+      `<b>${fmt(readyInteg)}</b> sites are already Integrated (ready for immediate submission), while <b>${fmt(installedOnly + mosOnly)}</b> are still in field execution. ` +
+      `Primary bottleneck: <b>${esc(topSow[0])}</b> (${fmt(topSow[1])} sites) in <b>${esc(topReg[0])}</b>.`;
 
-    $('insightUnsubAtpSug').textContent=
-      `Suggestion: Prioritaskan verifikasi dokumen & submit ${opVal==='TELKOMSEL'?'M-09 SIR':'ATP L1'} untuk ${fmt(readyInteg)} site yang sudah Integrated, dimulai dari SOW ${top1[0]}.`;
+    $('insightUnsubAtpSug').innerHTML=
+      `<strong>Suggestion:</strong> Immediately batch-submit ${milestoneLabel} documents for the <b>${fmt(readyInteg)}</b> Integrated sites, prioritizing <b>${esc(topSow[0])}</b> in <b>${esc(topReg[0])}</b>.`;
   }else{
-    $('insightUnsubAtpDetail').textContent='Seluruh site yang sudah MOS telah melakukan submission ATP atau telah closed.';
-    $('insightUnsubAtpSug').textContent='Suggestion: Fokuskan tim pada percepatan approval L4 / closing sisa ATP yang masih open.';
+    $('insightUnsubAtpDetail').innerHTML=
+      `All <b>${fmt(a.mos)}</b> MOS sites have completed initial submission (<b>${milestoneLabel}</b>) or achieved final ATP closure.`;
+    $('insightUnsubAtpSug').innerHTML=
+      `<strong>Suggestion:</strong> Shift team focus to closing the remaining <b>${fmt(a.atpSubmittedOpen)}</b> open ATP submissions toward L4 / M-10 sign-off.`;
   }
 
-  // 2. Deep Analysis: Site Belum Submit M-08b Dismantle
+  // =========================================================================
+  // STEP 2: Deep Analysis — Unsubmitted M-08b Dismantle
+  // =========================================================================
+  const unsubM08Rows=filteredRows.filter(r=>r.dism_scope&&!r.m08_done);
   const m08GapPct=a.dismScopeTotal?((a.dismGapOpen/a.dismScopeTotal)*100).toFixed(1):'0.0';
   $('insightM08Pct').textContent=`${m08GapPct}% Open GAP`;
-  $('insightUnsubM08').textContent=`${fmt(a.dismGapOpen)} Sites Belum Closed M-08b`;
+  $('insightUnsubM08').textContent=`${fmt(a.dismGapOpen)} Sites`;
+  $('insightUnsubM08SubLabel').textContent='Pending M-08b submission/approval';
+
+  $('statM08KeepOpen').textContent=fmt(a.dismKeepOpen);
+  $('statM08DropOpen').textContent=fmt(a.dismDropOpen);
+  $('statM08Closed').textContent=fmt(a.dismScopeClosed);
 
   if(a.dismScopeTotal>0){
-    $('insightUnsubM08Detail').innerHTML=
-      `Total scope Dismantle <b>${fmt(a.dismScopeTotal)}</b> sites (Keep: <b>${fmt(a.dismKeepTotal)}</b>, Drop: <b>${fmt(a.dismDropTotal)}</b>). ` +
-      `Baru <b>${fmt(a.dismScopeClosed)}</b> closed M-08b; sisa GAP <b>${fmt(a.dismGapOpen)}</b> sites (Keep Open: <b>${fmt(a.dismKeepOpen)}</b>, Drop Open: <b>${fmt(a.dismDropOpen)}</b>).`;
+    const byRegM08={};
+    unsubM08Rows.forEach(r=>{byRegM08[r.region]=(byRegM08[r.region]||0)+1});
+    const topM08Reg=Object.entries(byRegM08).sort((x,y)=>y[1]-x[1])[0];
+    const regNote=topM08Reg?` Highest backlog in <b>${esc(topM08Reg[0])}</b> (${fmt(topM08Reg[1])} sites).`:'';
 
-    const dominantDism=a.dismDropOpen>=a.dismKeepOpen?`Dismantle Drop (${fmt(a.dismDropOpen)} open)`:`Dismantle Keep (${fmt(a.dismKeepOpen)} open)`;
-    $('insightUnsubM08Sug').textContent=
+    $('insightUnsubM08Detail').innerHTML=
+      `Across <b>${fmt(a.dismScopeTotal)}</b> total dismantle scope sites (Keep: <b>${fmt(a.dismKeepTotal)}</b>, Drop: <b>${fmt(a.dismDropTotal)}</b>), ` +
+      `<b>${fmt(a.dismGapOpen)}</b> sites remain unclosed for <b>M-08b</b> (Keep Open: <b>${fmt(a.dismKeepOpen)}</b>, Drop Open: <b>${fmt(a.dismDropOpen)}</b>).${regNote}`;
+
+    const dominantCat=a.dismDropOpen>=a.dismKeepOpen
+      ?`Dismantle Drop (${fmt(a.dismDropOpen)} sites)`
+      :`Dismantle Keep (${fmt(a.dismKeepOpen)} sites)`;
+
+    $('insightUnsubM08Sug').innerHTML=
       a.dismGapOpen>0
-        ?`Suggestion: Kejar kelengkapan Berita Acara & eviden foto lapangan untuk ${dominantDism} agar M-08b segera terbit.`
-        :`Suggestion: Seluruh target Dismantle Keep & Drop sudah closed M-08b. Pertahankan SLA dokumentasi.`;
+        ?`<strong>Suggestion:</strong> Accelerate field handover BA &amp; warehouse return evidence for <b>${dominantCat}</b> to trigger M-08b approval.`
+        :`<strong>Suggestion:</strong> 100% of Dismantle Keep &amp; Drop sites have closed M-08b. Maintain documentation SLA.`;
   }else{
-    $('insightUnsubM08Detail').textContent='Tidak ada record kategori Dismantle Keep/Drop pada filter yang dipilih.';
-    $('insightUnsubM08Sug').textContent='Suggestion: Pastikan kolom Dismantle Category di Excel terisi jika terdapat lingkup dismantle.';
+    $('insightUnsubM08Detail').textContent='No Dismantle Keep/Drop records found within the current filter selection.';
+    $('insightUnsubM08Sug').innerHTML='<strong>Suggestion:</strong> Verify the Dismantle Category column in source tracker sheets if dismantle scope applies.';
   }
 
-  // 3. Peringkat 3 Teratas SOW yang Harus Jadi Perhatian
+  // =========================================================================
+  // STEP 3: Top 3 SOW Requiring Immediate Attention
+  // =========================================================================
   const sowStats=[...new Set(filteredRows.map(r=>r.sow).filter(s=>!isExcludedUnassignedSow(s)))].map(sowName=>{
     const sub=filteredRows.filter(r=>r.sow===sowName);
     const ag=aggregate(sub);
     const isDism=norm(sowName).includes('dismantle');
     const pendingCount=isDism?ag.dismGapOpen:ag.gap;
+    const unsubCount=isDism?ag.dismGapOpen:ag.notSubmittedAtp;
     const denom=isDism?ag.dismScopeTotal:ag.mos;
     const done=isDism?ag.dismScopeClosed:ag.atp;
     const progPct=denom?(done/denom)*100:100;
-    // Skor prioritas: bobot jumlah GAP tinggi + penalti rendahnya persentase progres
-    const priorityScore=(pendingCount*2)+(100-progPct);
-    return{sow:sowName,pendingCount,progPct,denom,done,priorityScore,isDism};
+    // Weighted priority score: high pending GAP + unsubmitted volume + low completion %
+    const priorityScore=(pendingCount*2.5)+(unsubCount*1.5)+(100-progPct);
+    return{sow:sowName,pendingCount,unsubCount,progPct,denom,done,priorityScore,isDism};
   }).filter(x=>x.pendingCount>0||x.progPct<100);
 
   const top3=[...sowStats].sort((x,y)=>y.priorityScore-x.priorityScore).slice(0,3);
@@ -1459,16 +1693,22 @@ function renderSmartInsights(a){
     top3El.innerHTML=top3.map((item,idx)=>`
       <div class="top-sow-row">
         <span class="top-sow-rank rank-${idx+1}">#${idx+1}</span>
-        <span class="top-sow-name" title="${esc(item.sow)}">${esc(item.sow)}</span>
-        <span class="top-sow-meta">GAP: ${fmt(item.pendingCount)} · ${item.progPct.toFixed(1)}%</span>
+        <div class="top-sow-info">
+          <span class="top-sow-name" title="${esc(item.sow)}">${esc(item.sow)}</span>
+          <span class="top-sow-sub">Unsubmitted: ${fmt(item.unsubCount)} · Done: ${fmt(item.done)}/${fmt(item.denom)}</span>
+        </div>
+        <div class="top-sow-badge">
+          <span class="top-sow-gap">GAP ${fmt(item.pendingCount)}</span>
+          <span class="top-sow-pct">${item.progPct.toFixed(1)}%</span>
+        </div>
       </div>
     `).join('');
 
-    $('insightTopSowSug').textContent=
-      `Suggestion: Alokasikan task-force harian pada peringkat #1 (${top3[0].sow}, GAP ${fmt(top3[0].pendingCount)} sites) untuk menutup bottleneck approval minggu ini.`;
+    $('insightTopSowSug').innerHTML=
+      `<strong>Suggestion:</strong> Deploy a dedicated task force on Rank #1 <b>${esc(top3[0].sow)}</b> (GAP: <b>${fmt(top3[0].pendingCount)}</b>, Progress: <b>${top3[0].progPct.toFixed(1)}%</b>) for daily milestone clearance.`;
   }else{
-    top3El.innerHTML='<div class="smallmuted">Seluruh SOW aktif telah mencapai 100% completion.</div>';
-    $('insightTopSowSug').textContent='Suggestion: Semua SOW pada cakupan ini sudah selesai; lakukan final audit dokumen.';
+    top3El.innerHTML='<div class="smallmuted" style="padding:12px 0">All active SOWs have achieved 100% milestone completion.</div>';
+    $('insightTopSowSug').innerHTML='<strong>Suggestion:</strong> All SOWs in this scope are complete; proceed with final project handover audit.';
   }
 }
 
@@ -1497,15 +1737,15 @@ function renderDashboard(){
     $('thDismantleOrSir').textContent='Dismantle';
   }
 
-  // Kartu Dismantle Keep & Dismantle Drop + GAP M-08b
+  // Dismantle Keep & Dismantle Drop + GAP M-08b
   $('kDismantleKeep').textContent=fmt(a.dismKeepTotal);
   $('kDismantleKeepSub').textContent=`Closed M-08b: ${fmt(a.dismKeepClosed)} · Open GAP: ${fmt(a.dismKeepOpen)}`;
 
   $('kDismantleDrop').textContent=fmt(a.dismDropTotal);
   $('kDismantleDropSub').textContent=`Closed M-08b: ${fmt(a.dismDropClosed)} · Open GAP: ${fmt(a.dismDropOpen)}`;
-  $('kDismantleGapBadge').textContent=`Total GAP Belum Closed M-08b: ${fmt(a.dismGapOpen)}`;
+  $('kDismantleGapBadge').textContent=`GAP Unclosed M-08b: ${fmt(a.dismGapOpen)}`;
 
-  // Kartu Project Monitoring
+  // Project Monitoring
   $('remainingBacklogCount').textContent=fmt(a.remainingBacklog);
   $('remainingFrontlogCount').textContent=fmt(a.remainingFrontlog);
   $('atpSubmittedOpenCount').textContent=fmt(a.atpSubmittedOpen);
@@ -1735,14 +1975,14 @@ $('closeAuthModal').addEventListener('click',()=>$('authModal').classList.remove
 $('authForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if(!sb)return;
-  $('authMsg').textContent='Memverifikasi akun...';
+  $('authMsg').textContent='Verifying account...';
   $('authMsg').className='status';
   const {data,error}=await sb.auth.signInWithPassword({
     email:$('adminEmail').value.trim(),
     password:$('adminPassword').value
   });
   if(error){
-    $('authMsg').textContent='Login gagal: '+error.message;
+    $('authMsg').textContent='Login failed: '+error.message;
     $('authMsg').className='status bad';
     return;
   }
@@ -1752,7 +1992,7 @@ $('authForm').addEventListener('submit',async e=>{
     await sb.auth.signOut();
     user=null;
     updateAuthUI();
-    $('authMsg').textContent='Akun ini tidak terdaftar sebagai Administrator.';
+    $('authMsg').textContent='This account is not registered as an Administrator.';
     $('authMsg').className='status bad';
     return;
   }
