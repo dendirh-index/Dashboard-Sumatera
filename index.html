@@ -57,9 +57,7 @@ body::before{
 .btn.ghost{background:transparent;border:1px solid #ffffff55;color:white}
 .btn.danger{background:var(--red);color:white}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.setup{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .setup input,.filters input,.filters select,.login input{border:1px solid #dce3ee;border-radius:8px;padding:9px 10px;background:white;color:var(--ink);min-width:145px}
-.setup input{flex:1}
 .status{font-size:12px;color:var(--muted)}
 .status.good{color:var(--green);font-weight:600}
 .status.bad{color:var(--red);font-weight:600}
@@ -71,8 +69,9 @@ body::before{
 .sectionhead h2{font-size:15px;margin:0;color:var(--navy)}
 .sectionhead small{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.exec-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
 .card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
-.kpi{position:relative;overflow:hidden}
+.kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
 .kpi:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;right:-25px;top:-28px;background:var(--tint,#eaf4ff)}
 .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
 .kpi .label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.7px;text-transform:uppercase}
@@ -81,32 +80,168 @@ body::before{
 .kpi .value{font-size:29px;font-weight:800;letter-spacing:-1px;margin:8px 0 2px;color:var(--navy);position:relative;z-index:1}
 .kpi .sub{font-size:11px;color:var(--muted);position:relative;z-index:1}
 .kpi .accent{height:3px;width:36px;border-radius:5px;background:var(--accent,var(--blue));margin-top:12px}
+
+/* Executive Summary Exclusive Navy Cards */
+.kpi.navy-exec{
+  background:linear-gradient(145deg,#0e1b34 0%,#172a4f 65%,#1d3461 100%);
+  border:1px solid rgba(230,138,30,.38);
+  box-shadow:0 12px 28px rgba(11,22,44,.22);
+  color:#ffffff;
+  min-height:142px;
+  padding:17px 18px;
+}
+.kpi.navy-exec:after{
+  background:radial-gradient(circle,rgba(255,255,255,.11) 0%,rgba(255,255,255,0) 72%);
+  width:110px;height:110px;right:-28px;top:-32px;
+}
+.kpi.navy-exec .label{
+  color:#cbd9f0;
+  font-weight:800;
+  font-size:11px;
+  letter-spacing:.85px;
+}
+.kpi.navy-exec .kpi-icon{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.16);
+  color:var(--accent,#38bdf8);
+}
+.kpi.navy-exec .value{
+  color:#ffffff;
+  font-size:30px;
+  font-weight:900;
+  letter-spacing:-0.8px;
+  text-shadow:0 2px 10px rgba(0,0,0,.28);
+  margin:9px 0 4px;
+}
+.kpi.navy-exec .sub{
+  color:#b6c7e3;
+  font-weight:600;
+  font-size:11.5px;
+  line-height:1.35;
+}
+.kpi.navy-exec .sub-badge{
+  display:inline-block;
+  margin-top:4px;
+  padding:2px 7px;
+  border-radius:6px;
+  background:rgba(239,68,68,.2);
+  border:1px solid rgba(248,113,113,.45);
+  color:#fecaca;
+  font-weight:750;
+  font-size:10.5px;
+}
+.kpi.navy-exec .accent{
+  width:42px;
+  height:3.5px;
+  background:var(--accent,#e68a1e);
+  margin-top:12px;
+}
+
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:13px}
 .card h3{font-size:13px;margin:0 0 13px;color:var(--navy)}
 .chartbox{height:300px;position:relative}
 .legendnote{font-size:11px;color:var(--muted);margin-top:8px}
 
-/* Approval Percentage (Donut) + SOW Progress Monitoring */
-.donut-top{display:flex;align-items:center;gap:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.donut-box{position:relative;width:116px;height:116px;flex-shrink:0}
-.donut-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:var(--navy);pointer-events:none}
-.donut-stats{display:flex;flex-direction:column;gap:6px;font-size:13px}
-.donut-stat-green{color:#10b981;font-weight:700}
-.donut-stat-green span{color:var(--ink);font-weight:600}
-.donut-stat-muted{color:#64748b;font-weight:700}
-.donut-stat-muted span{color:var(--ink);font-weight:600}
+/* Approval Percentage (3D Donut) + SOW Progress Monitoring */
+.donut-top{
+  display:flex;align-items:center;gap:24px;
+  padding:14px 16px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#f8fbff 0%,#eef4fc 100%);
+  border:1px solid #dde6f3;
+}
+.donut-box{
+  position:relative;
+  width:154px;
+  height:154px;
+  flex-shrink:0;
+  filter:drop-shadow(0 12px 16px rgba(16,29,56,.18));
+}
+.donut-center{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  transform:translateY(-2px);
+}
+.donut-center-val{
+  font-size:25px;
+  font-weight:900;
+  color:var(--navy);
+  line-height:1.05;
+  letter-spacing:-0.6px;
+}
+.donut-center-lbl{
+  font-size:9.5px;
+  font-weight:800;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.7px;
+  margin-top:2px;
+}
+.donut-stats{display:flex;flex-direction:column;gap:9px;font-size:13px;flex:1}
+.donut-stat-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:8px 11px;border-radius:9px;background:#fff;border:1px solid #e3ebf6;
+}
+.donut-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
+.donut-stat-label{font-weight:700;color:#475569;font-size:12px}
+.donut-stat-num{font-weight:850;color:var(--navy);font-size:14px}
 .sow-progress-wrap{margin-top:14px}
 .sow-progress-wrap h4{font-size:13px;margin:0 0 11px;color:var(--navy);font-weight:750}
-.sow-list{display:flex;flex-direction:column;gap:10px;max-height:245px;overflow-y:auto;padding-right:4px}
+.sow-list{display:flex;flex-direction:column;gap:10px;max-height:220px;overflow-y:auto;padding-right:4px}
 .sow-item-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px}
 .sow-bar-bg{width:100%;height:9px;background:#e6ebf2;border-radius:999px;overflow:hidden}
 .sow-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
 
-.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.insight{padding:13px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe}
-.insight b{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.insight strong{display:block;margin:7px 0 2px;color:var(--navy);font-size:15px}
-.insight span{font-size:11px;color:var(--muted)}
+/* Smart Insights & Project Attention */
+.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.insight{
+  padding:15px 16px;
+  border:1px solid #dce5f2;
+  border-radius:12px;
+  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.insight-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.insight b{font-size:11px;color:var(--navy);text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.insight-badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px;background:#eaf1ff;color:var(--blue)}
+.insight-badge.warn{background:#fff3db;color:#b4690e}
+.insight-badge.danger{background:#fee2e2;color:#b91c1c}
+.insight strong{display:block;color:var(--navy);font-size:18px;font-weight:850;letter-spacing:-0.4px}
+.insight-detail{font-size:12px;color:#334155;line-height:1.45}
+.insight-suggestion{
+  margin-top:4px;
+  padding:8px 10px;
+  border-radius:8px;
+  background:#eef5ff;
+  border-left:3px solid var(--blue);
+  font-size:11.5px;
+  color:#1e3a6e;
+  font-weight:600;
+  line-height:1.4;
+}
+.top-sow-list{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.top-sow-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 9px;border-radius:8px;background:#fff;border:1px solid #e4ecf7;font-size:11.5px;
+}
+.top-sow-rank{
+  width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  font-weight:850;font-size:10.5px;color:#fff;flex-shrink:0;
+}
+.rank-1{background:#dc2626}
+.rank-2{background:#ea580c}
+.rank-3{background:#d97706}
+.top-sow-name{font-weight:750;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.top-sow-meta{font-weight:700;color:#475569;white-space:nowrap;font-size:11px}
+
 .tablewrap{overflow:auto;border-bottom:1px solid var(--line);min-height:260px}
 table{width:100%;border-collapse:collapse;min-width:1050px;background:white}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #edf0f5;font-size:12px;white-space:nowrap}
@@ -152,13 +287,13 @@ tbody tr:hover{background:#f4f9ff}
 .auth-form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
 .auth-form input{border:1px solid #dce3ee;border-radius:9px;padding:10px 12px;font-size:13px;width:100%}
 .hidden{display:none!important}
-.public-hide{display:none!important}
 .water{height:4px;border-radius:9px;overflow:hidden;background:#e8f6fb;margin-top:14px}
 .water:after{content:"";display:block;height:100%;width:45%;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);animation:flow 2.7s linear infinite}
 @keyframes flow{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
 .smallmuted{font-size:10px;color:var(--muted)}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.insights{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.app{padding:12px}.top{align-items:flex-start;flex-direction:column;padding:17px}.brandmark{width:64px;height:64px}.grid{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:12px}.kpi .value{font-size:23px}.insights{grid-template-columns:1fr}.filters .field{flex:1;min-width:42%}.brand h1{font-size:17px}.detailgrid{grid-template-columns:1fr}}
+@media(max-width:1280px){.exec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1000px){.grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.insights{grid-template-columns:1fr}}
+@media(max-width:600px){.app{padding:12px}.top{align-items:flex-start;flex-direction:column;padding:17px}.brandmark{width:64px;height:64px}.grid,.exec-grid{grid-template-columns:1fr 1fr;gap:8px}.kpi,.kpi.navy-exec{padding:12px;min-height:126px}.kpi .value,.kpi.navy-exec .value{font-size:22px}.filters .field{flex:1;min-width:42%}.brand h1{font-size:17px}.detailgrid{grid-template-columns:1fr}.donut-top{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -199,8 +334,9 @@ tbody tr:hover{background:#f4f9ff}
   </section>
 
   <div class="sectionhead"><h2>Executive Summary</h2><small id="scopeLabel">All operators · All regions</small></div>
-  <section class="grid">
-    <div class="card kpi" style="--accent:#3478f6;--tint:#eaf1ff">
+  <section class="exec-grid">
+    <!-- 1. Total Sites -->
+    <div class="card kpi navy-exec" style="--accent:#60a5fa">
       <div class="kpi-top">
         <div class="label">Total Sites</div>
         <div class="kpi-icon" aria-hidden="true">
@@ -212,7 +348,8 @@ tbody tr:hover{background:#f4f9ff}
       <div class="accent"></div>
     </div>
 
-    <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff">
+    <!-- 2. MOS Completed -->
+    <div class="card kpi navy-exec" style="--accent:#22d3ee">
       <div class="kpi-top">
         <div class="label">MOS Completed</div>
         <div class="kpi-icon" aria-hidden="true">
@@ -224,7 +361,8 @@ tbody tr:hover{background:#f4f9ff}
       <div class="accent"></div>
     </div>
 
-    <div class="card kpi" style="--accent:#3478f6;--tint:#eaf1ff">
+    <!-- 3. Installation Completed -->
+    <div class="card kpi navy-exec" style="--accent:#60a5fa">
       <div class="kpi-top">
         <div class="label">Installation Completed</div>
         <div class="kpi-icon" aria-hidden="true">
@@ -236,7 +374,8 @@ tbody tr:hover{background:#f4f9ff}
       <div class="accent"></div>
     </div>
 
-    <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1">
+    <!-- 4. Integration -->
+    <div class="card kpi navy-exec" style="--accent:#34d399">
       <div class="kpi-top">
         <div class="label">Integration</div>
         <div class="kpi-icon" aria-hidden="true">
@@ -248,7 +387,8 @@ tbody tr:hover{background:#f4f9ff}
       <div class="accent"></div>
     </div>
 
-    <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1">
+    <!-- 5. ATP Approved -->
+    <div class="card kpi navy-exec" style="--accent:#10b981">
       <div class="kpi-top">
         <div class="label">ATP Approved</div>
         <div class="kpi-icon" aria-hidden="true">
@@ -260,7 +400,8 @@ tbody tr:hover{background:#f4f9ff}
       <div class="accent"></div>
     </div>
 
-    <div class="card kpi" style="--accent:#e5a52d;--tint:#fff5df">
+    <!-- 6. GAP MOS - ATP -->
+    <div class="card kpi navy-exec" style="--accent:#fbbf24">
       <div class="kpi-top">
         <div class="label">GAP MOS – ATP</div>
         <div class="kpi-icon" aria-hidden="true">
@@ -272,7 +413,8 @@ tbody tr:hover{background:#f4f9ff}
       <div class="accent"></div>
     </div>
 
-    <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1">
+    <!-- 7. Overall Progress -->
+    <div class="card kpi navy-exec" style="--accent:#34d399">
       <div class="kpi-top">
         <div class="label">Overall Progress</div>
         <div class="kpi-icon" aria-hidden="true">
@@ -284,7 +426,8 @@ tbody tr:hover{background:#f4f9ff}
       <div class="accent"></div>
     </div>
 
-    <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff">
+    <!-- 8. M-08b Dismantle Approved / M-09 SIR Approved -->
+    <div class="card kpi navy-exec" style="--accent:#38bdf8">
       <div class="kpi-top">
         <div class="label" id="kDismantleLabel">M-08b Dismantle Approved</div>
         <div class="kpi-icon" aria-hidden="true">
@@ -295,21 +438,61 @@ tbody tr:hover{background:#f4f9ff}
       <div class="sub" id="kDismantleSub">Dated M-08b milestone sites</div>
       <div class="accent"></div>
     </div>
+
+    <!-- 9. Dismantle Keep -->
+    <div class="card kpi navy-exec" style="--accent:#f59e0b">
+      <div class="kpi-top">
+        <div class="label">Dismantle Keep</div>
+        <div class="kpi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+      </div>
+      <div class="value" id="kDismantleKeep">—</div>
+      <div class="sub" id="kDismantleKeepSub">Closed M-08b: 0 · Open GAP: 0</div>
+      <div class="accent"></div>
+    </div>
+
+    <!-- 10. Dismantle Drop + GAP M-08b -->
+    <div class="card kpi navy-exec" style="--accent:#f87171">
+      <div class="kpi-top">
+        <div class="label">Dismantle Drop</div>
+        <div class="kpi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+        </div>
+      </div>
+      <div class="value" id="kDismantleDrop">—</div>
+      <div class="sub" id="kDismantleDropSub">Closed M-08b: 0</div>
+      <div id="kDismantleGapBadge" class="sub-badge">GAP Belum Closed M-08b: 0</div>
+      <div class="accent"></div>
+    </div>
   </section>
 
   <div class="sectionhead"><h2>Progress Analytics</h2><small>Calculated from the selected site records</small></div>
   <section class="two">
     <div class="card"><h3>Overall Progress Trend</h3><div class="chartbox"><canvas id="trendChart"></canvas></div><div class="legendnote" id="trendNote">2-D weekly line trend across active records.</div></div>
     <div class="card">
-      <h3>Approval Percentage (Donut)</h3>
+      <h3>Approval Percentage (3D Donut)</h3>
       <div class="donut-top">
         <div class="donut-box">
           <canvas id="approvalChart"></canvas>
-          <div class="donut-center" id="donutPct">0%</div>
+          <div class="donut-center">
+            <span class="donut-center-val" id="donutPct">0%</span>
+            <span class="donut-center-lbl">ATP Rate</span>
+          </div>
         </div>
         <div class="donut-stats">
-          <div class="donut-stat-green">Approved (ATP): <span id="donutAtpCount">0</span></div>
-          <div class="donut-stat-muted">Total Sites: <span id="donutTotalCount">0</span></div>
+          <div class="donut-stat-row">
+            <span class="donut-stat-label"><i class="donut-dot" style="background:#10b981"></i>Approved (ATP)</span>
+            <span class="donut-stat-num" id="donutAtpCount">0</span>
+          </div>
+          <div class="donut-stat-row">
+            <span class="donut-stat-label"><i class="donut-dot" style="background:#f59e0b"></i>GAP Pending ATP</span>
+            <span class="donut-stat-num" id="donutGapCount">0</span>
+          </div>
+          <div class="donut-stat-row">
+            <span class="donut-stat-label"><i class="donut-dot" style="background:#64748b"></i>Total Sites</span>
+            <span class="donut-stat-num" id="donutTotalCount">0</span>
+          </div>
         </div>
       </div>
       <div class="sow-progress-wrap">
@@ -329,12 +512,48 @@ tbody tr:hover{background:#f4f9ff}
     <div class="card kpi" style="--accent:#df5b61;--tint:#ffecee"><div class="label">Not Submitted ATP</div><div class="value" id="notSubmittedAtpCount">—</div><div class="sub" id="notSubmittedAtpSub">MOS sites with no ATP / SIR submission yet</div><div class="accent"></div></div>
   </section>
 
-  <div class="sectionhead"><h2>Smart Insights &amp; Project Attention</h2><small>Based on current filtered data</small></div>
+  <div class="sectionhead"><h2>Smart Insights &amp; Project Attention</h2><small>Deep analysis of unsubmitted ATP/M-08b &amp; Top 3 priority SOW</small></div>
   <section class="card">
     <div class="insights">
-      <div class="insight"><b>Lowest Progress SOW</b><strong id="insightLow">—</strong><span id="insightLowSub">Awaiting data</span></div>
-      <div class="insight"><b>Largest GAP</b><strong id="insightGap">—</strong><span id="insightGapSub">Awaiting data</span></div>
-      <div class="insight"><b>Needs Attention</b><strong id="insightAttention">—</strong><span id="insightAttentionSub">Awaiting data</span></div>
+      <!-- Insight 1: Deep Analysis Belum Submit ATP -->
+      <div class="insight">
+        <div>
+          <div class="insight-head">
+            <b>1. Belum Submit ATP (MOS Open)</b>
+            <span class="insight-badge danger" id="insightAtpPct">0%</span>
+          </div>
+          <strong id="insightUnsubAtp">—</strong>
+          <div class="insight-detail" id="insightUnsubAtpDetail">Awaiting data...</div>
+        </div>
+        <div class="insight-suggestion" id="insightUnsubAtpSug">Suggestion: —</div>
+      </div>
+
+      <!-- Insight 2: Deep Analysis Belum Submit M-08b Dismantle -->
+      <div class="insight">
+        <div>
+          <div class="insight-head">
+            <b>2. Belum Submit M-08b Dismantle</b>
+            <span class="insight-badge warn" id="insightM08Pct">0%</span>
+          </div>
+          <strong id="insightUnsubM08">—</strong>
+          <div class="insight-detail" id="insightUnsubM08Detail">Awaiting data...</div>
+        </div>
+        <div class="insight-suggestion" id="insightUnsubM08Sug">Suggestion: —</div>
+      </div>
+
+      <!-- Insight 3: Top 3 SOW Harus Jadi Perhatian -->
+      <div class="insight">
+        <div>
+          <div class="insight-head">
+            <b>3. Top 3 SOW Prioritas Perhatian</b>
+            <span class="insight-badge">Action Required</span>
+          </div>
+          <div class="top-sow-list" id="top3SowList">
+            <div class="smallmuted">Awaiting data...</div>
+          </div>
+        </div>
+        <div class="insight-suggestion" id="insightTopSowSug">Suggestion: —</div>
+      </div>
     </div>
     <div class="water"></div>
   </section>
@@ -561,18 +780,20 @@ function normalizeViewRow(r){
   const m08Done=Boolean(m08DateStr);
   const m09DateStr=getM09SirDate(r);
   const m09Done=Boolean(m09DateStr);
-  const dismCat=clean(r.dismantle_category)||clean(r.dismantle_status)||(m08Done?'Dated':'—');
+
+  const rawDismCat=clean(r.dismantle_category)||clean(r.dismantle_status)||'';
+  const dismNorm=rawDismCat.toLowerCase();
+  const isDismKeep=dismNorm.includes('keep');
+  const isDismDrop=dismNorm.includes('drop');
+  const isDismScope=isDismKeep||isDismDrop||norm(sowVal).includes('dismantle');
+  const dismCat=rawDismCat||(m08Done?'Dated':'—');
+
   const atpStat=clean(r.milestone_status)||clean(r.milestone_status_atp)||clean(r.atp_status)||(atpDone?'ATP Approved':'Pending');
   const gapVal=(mosDone&&!atpDone)?1:0;
   const catRaw=getCategoryValue(r);
 
-  // Site yang sudah submit ATP namun belum closed:
-  // XL SMART -> ATP Approved L1 sudah terisi dan ATP L4 belum approved (!atpDone)
-  // TELKOMSEL -> M-09 SIR Approved sudah terisi dan M-10 ATP belum approved (!atpDone)
   const hasAnyAtpSubmission=operatorVal==='TELKOMSEL'?m09Done:atpL1Done;
   const isAtpSubmittedOpen=!atpDone&&hasAnyAtpSubmission;
-
-  // Jumlah site yang belum di submit ATP sama sekali (dari site yang sudah MOS namun belum ATP L4 & belum submit L1/M-09 SIR)
   const isNotSubmittedAtp=mosDone&&!atpDone&&!hasAnyAtpSubmission;
 
   return {
@@ -593,6 +814,9 @@ function normalizeViewRow(r){
     not_submitted_atp:isNotSubmittedAtp,
     m08_done:m08Done,
     m09_done:m09Done,
+    dism_keep:isDismKeep,
+    dism_drop:isDismDrop,
+    dism_scope:isDismScope,
     gap_val:gapVal,
     atp_l1_display:getAtpL1Date(r)||'—',
     m08_date_display:m08DateStr||'—',
@@ -918,15 +1142,20 @@ async function loadData(){
 
   const catMap=new Map();
   const l1Map=new Map();
+  const dismCatMap=new Map();
   for(const srcTbl of ['tracker_xl_ss','tracker_xl_cs','tracker_tsel']){
     try{
-      const selCols=srcTbl==='tracker_tsel'?'du_id, category, m_09_sir_approved':'du_id, category, m_10_atp_approved_l1';
+      const selCols=srcTbl==='tracker_tsel'
+        ?'du_id, category, m_09_sir_approved'
+        :'du_id, category, m_10_atp_approved_l1, dismantle_category';
       const {data:srcData}=await sb.from(srcTbl).select(selCols);
       if(srcData&&srcData.length){
         const sirMap=srcTbl==='tracker_tsel'?new Map(srcData.map(x=>[clean(x.du_id),x.m_09_sir_approved])):null;
         srcData.forEach(x=>{
-          if(clean(x.category))catMap.set(clean(x.du_id),clean(x.category));
-          if(clean(x.m_10_atp_approved_l1))l1Map.set(clean(x.du_id),clean(x.m_10_atp_approved_l1));
+          const id=clean(x.du_id);
+          if(clean(x.category))catMap.set(id,clean(x.category));
+          if(clean(x.m_10_atp_approved_l1))l1Map.set(id,clean(x.m_10_atp_approved_l1));
+          if(clean(x.dismantle_category))dismCatMap.set(id,clean(x.dismantle_category));
         });
         if(sirMap){
           rows=rows.map(r=>{
@@ -941,12 +1170,13 @@ async function loadData(){
     }catch(_){}
   }
 
-  if(catMap.size||l1Map.size){
+  if(catMap.size||l1Map.size||dismCatMap.size){
     rows=rows.map(r=>{
       const id=clean(r.du_id);
       const patch={};
       if(!clean(r.category)&&catMap.has(id))patch.category=catMap.get(id);
       if(!clean(r.m_10_atp_approved_l1)&&l1Map.has(id))patch.m_10_atp_approved_l1=l1Map.get(id);
+      if(!clean(r.dismantle_category)&&dismCatMap.has(id))patch.dismantle_category=dismCatMap.get(id);
       return Object.keys(patch).length?{...r,...patch}:r;
     });
   }
@@ -1005,10 +1235,33 @@ function aggregate(rows){
   const notSubmittedAtp=rows.filter(r=>r.not_submitted_atp).length;
   const m08=rows.filter(r=>r.m08_done).length;
   const m09=rows.filter(r=>r.m09_done).length;
+
+  // Dismantle Keep & Drop + GAP M-08b Approved
+  const dismKeepRows=rows.filter(r=>r.dism_keep);
+  const dismDropRows=rows.filter(r=>r.dism_drop);
+  const dismScopeRows=rows.filter(r=>r.dism_scope);
+  const dismKeepTotal=dismKeepRows.length;
+  const dismKeepClosed=dismKeepRows.filter(r=>r.m08_done).length;
+  const dismKeepOpen=Math.max(0,dismKeepTotal-dismKeepClosed);
+  const dismDropTotal=dismDropRows.length;
+  const dismDropClosed=dismDropRows.filter(r=>r.m08_done).length;
+  const dismDropOpen=Math.max(0,dismDropTotal-dismDropClosed);
+  const dismScopeTotal=dismScopeRows.length;
+  const dismScopeClosed=dismScopeRows.filter(r=>r.m08_done).length;
+  const dismGapOpen=Math.max(0,dismScopeTotal-dismScopeClosed);
+
   const gap=Math.max(0,mos-atp);
   const remainingBacklog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('backlog')).length;
   const remainingFrontlog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('frontlog')).length;
-  return{total:rows.length,mos,install,integ,atp,atpSubmittedOpen,notSubmittedAtp,gap,progress:mos?atp/mos:0,m08,m09,remainingBacklog,remainingFrontlog};
+
+  return{
+    total:rows.length,mos,install,integ,atp,atpSubmittedOpen,notSubmittedAtp,
+    gap,progress:mos?atp/mos:0,m08,m09,
+    dismKeepTotal,dismKeepClosed,dismKeepOpen,
+    dismDropTotal,dismDropClosed,dismDropOpen,
+    dismScopeTotal,dismScopeClosed,dismGapOpen,
+    remainingBacklog,remainingFrontlog
+  };
 }
 
 function renderChart(key, canvasId, config){
@@ -1016,6 +1269,52 @@ function renderChart(key, canvasId, config){
   if(charts[key])charts[key].destroy();
   charts[key]=new Chart(ctx,config);
 }
+
+// Custom 3D Extruded Bevel & Highlight Plugin for Donut Chart
+const donut3dPlugin={
+  id:'donut3dPlugin',
+  beforeDatasetDraw(chart){
+    if(chart.config.type!=='doughnut')return;
+    const {ctx}=chart;
+    const meta=chart.getDatasetMeta(0);
+    if(!meta||!meta.data||!meta.data.length)return;
+
+    const depth=10;
+    ctx.save();
+    for(let layer=depth;layer>=1;layer--){
+      meta.data.forEach((arc,i)=>{
+        const props=arc.getProps(['x','y','startAngle','endAngle','innerRadius','outerRadius'],true);
+        ctx.beginPath();
+        ctx.arc(props.x,props.y+layer,props.outerRadius,props.startAngle,props.endAngle);
+        ctx.arc(props.x,props.y+layer,props.innerRadius,props.endAngle,props.startAngle,true);
+        ctx.closePath();
+        ctx.fillStyle=i===0?'#065f46':'#94a3b8';
+        ctx.fill();
+      });
+    }
+    ctx.restore();
+  },
+  afterDatasetDraw(chart){
+    if(chart.config.type!=='doughnut')return;
+    const {ctx}=chart;
+    const meta=chart.getDatasetMeta(0);
+    if(!meta||!meta.data||!meta.data.length)return;
+
+    const firstArc=meta.data[0].getProps(['x','y','innerRadius','outerRadius'],true);
+    const midR=(firstArc.innerRadius+firstArc.outerRadius)/2;
+    ctx.save();
+    const grad=ctx.createLinearGradient(firstArc.x,firstArc.y-firstArc.outerRadius,firstArc.x,firstArc.y+firstArc.outerRadius);
+    grad.addColorStop(0,'rgba(255,255,255,0.42)');
+    grad.addColorStop(0.5,'rgba(255,255,255,0.0)');
+    grad.addColorStop(1,'rgba(15,23,42,0.18)');
+    ctx.beginPath();
+    ctx.arc(firstArc.x,firstArc.y,midR,0,Math.PI*2);
+    ctx.lineWidth=(firstArc.outerRadius-firstArc.innerRadius)*0.92;
+    ctx.strokeStyle=grad;
+    ctx.stroke();
+    ctx.restore();
+  }
+};
 
 function renderApprovalAndSowProgress(a){
   const approved=a.atp;
@@ -1025,23 +1324,27 @@ function renderApprovalAndSowProgress(a){
 
   if($('donutPct'))$('donutPct').textContent=`${pctVal}%`;
   if($('donutAtpCount'))$('donutAtpCount').textContent=fmt(approved);
+  if($('donutGapCount'))$('donutGapCount').textContent=fmt(a.gap);
   if($('donutTotalCount'))$('donutTotalCount').textContent=fmt(total);
 
   renderChart('approval','approvalChart',{
     type:'doughnut',
+    plugins:[donut3dPlugin],
     data:{
-      labels:['Approved (ATP)','Remaining'],
+      labels:['Approved (ATP)','Remaining Sites'],
       datasets:[{
         data:total?[approved,remaining]:[0,1],
-        backgroundColor:['#10b981','#e6ebf2'],
-        borderWidth:0,
-        hoverOffset:3
+        backgroundColor:['#10b981','#dbe4f0'],
+        borderColor:['#059669','#cbd5e1'],
+        borderWidth:1.5,
+        hoverOffset:5
       }]
     },
     options:{
       responsive:true,
       maintainAspectRatio:false,
-      cutout:'74%',
+      layout:{padding:{top:4,bottom:12,left:4,right:4}},
+      cutout:'68%',
       plugins:{
         legend:{display:false},
         tooltip:{enabled:total>0}
@@ -1087,10 +1390,93 @@ function renderApprovalAndSowProgress(a){
     }).join('');
 }
 
+function renderSmartInsights(a){
+  const opVal=$('operatorFilter').value;
+
+  // 1. Deep Analysis: Site Belum Submit ATP
+  const unsubAtpRows=filteredRows.filter(r=>r.not_submitted_atp);
+  const unsubAtpPct=a.mos?((a.not_submitted_atp/a.mos)*100).toFixed(1):'0.0';
+  $('insightAtpPct').textContent=`${unsubAtpPct}% dari MOS`;
+  $('insightUnsubAtp').textContent=`${fmt(a.not_submitted_atp)} Sites Belum Submit ATP`;
+
+  if(unsubAtpRows.length){
+    const bySowAtp={};
+    unsubAtpRows.forEach(r=>{bySowAtp[r.sow]=(bySowAtp[r.sow]||0)+1});
+    const topAtpSows=Object.entries(bySowAtp).sort((x,y)=>y[1]-x[1]);
+    const top1=topAtpSows[0];
+    const readyInteg=unsubAtpRows.filter(r=>r.integ_done).length;
+    const notInteg=unsubAtpRows.length-readyInteg;
+
+    $('insightUnsubAtpDetail').innerHTML=
+      `Dari <b>${fmt(a.mos)}</b> site MOS, <b>${fmt(unsubAtpRows.length)}</b> site belum masuk tahap submit (${opVal==='TELKOMSEL'?'M-09 SIR':'ATP L1'}). ` +
+      `<b>${fmt(readyInteg)}</b> site sudah Integrated (siap submit) &amp; <b>${fmt(notInteg)}</b> belum Integrated. Konsentrasi tertinggi di <b>${esc(top1[0])}</b> (${fmt(top1[1])} sites).`;
+
+    $('insightUnsubAtpSug').textContent=
+      `Suggestion: Prioritaskan verifikasi dokumen & submit ${opVal==='TELKOMSEL'?'M-09 SIR':'ATP L1'} untuk ${fmt(readyInteg)} site yang sudah Integrated, dimulai dari SOW ${top1[0]}.`;
+  }else{
+    $('insightUnsubAtpDetail').textContent='Seluruh site yang sudah MOS telah melakukan submission ATP atau telah closed.';
+    $('insightUnsubAtpSug').textContent='Suggestion: Fokuskan tim pada percepatan approval L4 / closing sisa ATP yang masih open.';
+  }
+
+  // 2. Deep Analysis: Site Belum Submit M-08b Dismantle
+  const m08GapPct=a.dismScopeTotal?((a.dismGapOpen/a.dismScopeTotal)*100).toFixed(1):'0.0';
+  $('insightM08Pct').textContent=`${m08GapPct}% Open GAP`;
+  $('insightUnsubM08').textContent=`${fmt(a.dismGapOpen)} Sites Belum Closed M-08b`;
+
+  if(a.dismScopeTotal>0){
+    $('insightUnsubM08Detail').innerHTML=
+      `Total scope Dismantle <b>${fmt(a.dismScopeTotal)}</b> sites (Keep: <b>${fmt(a.dismKeepTotal)}</b>, Drop: <b>${fmt(a.dismDropTotal)}</b>). ` +
+      `Baru <b>${fmt(a.dismScopeClosed)}</b> closed M-08b; sisa GAP <b>${fmt(a.dismGapOpen)}</b> sites (Keep Open: <b>${fmt(a.dismKeepOpen)}</b>, Drop Open: <b>${fmt(a.dismDropOpen)}</b>).`;
+
+    const dominantDism=a.dismDropOpen>=a.dismKeepOpen?`Dismantle Drop (${fmt(a.dismDropOpen)} open)`:`Dismantle Keep (${fmt(a.dismKeepOpen)} open)`;
+    $('insightUnsubM08Sug').textContent=
+      a.dismGapOpen>0
+        ?`Suggestion: Kejar kelengkapan Berita Acara & eviden foto lapangan untuk ${dominantDism} agar M-08b segera terbit.`
+        :`Suggestion: Seluruh target Dismantle Keep & Drop sudah closed M-08b. Pertahankan SLA dokumentasi.`;
+  }else{
+    $('insightUnsubM08Detail').textContent='Tidak ada record kategori Dismantle Keep/Drop pada filter yang dipilih.';
+    $('insightUnsubM08Sug').textContent='Suggestion: Pastikan kolom Dismantle Category di Excel terisi jika terdapat lingkup dismantle.';
+  }
+
+  // 3. Peringkat 3 Teratas SOW yang Harus Jadi Perhatian
+  const sowStats=[...new Set(filteredRows.map(r=>r.sow).filter(s=>!isExcludedUnassignedSow(s)))].map(sowName=>{
+    const sub=filteredRows.filter(r=>r.sow===sowName);
+    const ag=aggregate(sub);
+    const isDism=norm(sowName).includes('dismantle');
+    const pendingCount=isDism?ag.dismGapOpen:ag.gap;
+    const denom=isDism?ag.dismScopeTotal:ag.mos;
+    const done=isDism?ag.dismScopeClosed:ag.atp;
+    const progPct=denom?(done/denom)*100:100;
+    // Skor prioritas: bobot jumlah GAP tinggi + penalti rendahnya persentase progres
+    const priorityScore=(pendingCount*2)+(100-progPct);
+    return{sow:sowName,pendingCount,progPct,denom,done,priorityScore,isDism};
+  }).filter(x=>x.pendingCount>0||x.progPct<100);
+
+  const top3=[...sowStats].sort((x,y)=>y.priorityScore-x.priorityScore).slice(0,3);
+  const top3El=$('top3SowList');
+
+  if(top3.length){
+    top3El.innerHTML=top3.map((item,idx)=>`
+      <div class="top-sow-row">
+        <span class="top-sow-rank rank-${idx+1}">#${idx+1}</span>
+        <span class="top-sow-name" title="${esc(item.sow)}">${esc(item.sow)}</span>
+        <span class="top-sow-meta">GAP: ${fmt(item.pendingCount)} · ${item.progPct.toFixed(1)}%</span>
+      </div>
+    `).join('');
+
+    $('insightTopSowSug').textContent=
+      `Suggestion: Alokasikan task-force harian pada peringkat #1 (${top3[0].sow}, GAP ${fmt(top3[0].pendingCount)} sites) untuk menutup bottleneck approval minggu ini.`;
+  }else{
+    top3El.innerHTML='<div class="smallmuted">Seluruh SOW aktif telah mencapai 100% completion.</div>';
+    $('insightTopSowSug').textContent='Suggestion: Semua SOW pada cakupan ini sudah selesai; lakukan final audit dokumen.';
+  }
+}
+
 function renderDashboard(){
   const opVal=$('operatorFilter').value;
   const isTselFilter=opVal==='TELKOMSEL';
   const a=aggregate(filteredRows);
+
   $('kTotal').textContent=fmt(a.total);
   $('kMos').textContent=fmt(a.mos);
   $('kInstall').textContent=fmt(a.install);
@@ -1111,6 +1497,15 @@ function renderDashboard(){
     $('thDismantleOrSir').textContent='Dismantle';
   }
 
+  // Kartu Dismantle Keep & Dismantle Drop + GAP M-08b
+  $('kDismantleKeep').textContent=fmt(a.dismKeepTotal);
+  $('kDismantleKeepSub').textContent=`Closed M-08b: ${fmt(a.dismKeepClosed)} · Open GAP: ${fmt(a.dismKeepOpen)}`;
+
+  $('kDismantleDrop').textContent=fmt(a.dismDropTotal);
+  $('kDismantleDropSub').textContent=`Closed M-08b: ${fmt(a.dismDropClosed)} · Open GAP: ${fmt(a.dismDropOpen)}`;
+  $('kDismantleGapBadge').textContent=`Total GAP Belum Closed M-08b: ${fmt(a.dismGapOpen)}`;
+
+  // Kartu Project Monitoring
   $('remainingBacklogCount').textContent=fmt(a.remainingBacklog);
   $('remainingFrontlogCount').textContent=fmt(a.remainingFrontlog);
   $('atpSubmittedOpenCount').textContent=fmt(a.atpSubmittedOpen);
@@ -1126,6 +1521,7 @@ function renderDashboard(){
     else $('notSubmittedAtpSub').textContent='MOS sites with no ATP / SIR submission yet';
   }
 
+  // Weekly Trend Chart
   const byWeek=new Map();
   const addToWeek=(isoDate,field)=>{
     if(!isoDate)return;
@@ -1179,28 +1575,7 @@ function renderDashboard(){
   });
 
   renderApprovalAndSowProgress(a);
-
-  const sows=[...new Set(filteredRows.map(r=>r.sow).filter(s=>!isExcludedUnassignedSow(s)))].map(s=>{
-    const sub=filteredRows.filter(r=>r.sow===s);
-    const ag=aggregate(sub);
-    return{sow:s,...ag};
-  }).filter(x=>x.mos>0);
-
-  if(sows.length){
-    const lowest=[...sows].sort((x,y)=>x.progress-y.progress)[0];
-    $('insightLow').textContent=lowest.sow;
-    $('insightLowSub').textContent=`${pct(lowest.atp,lowest.mos)} (${lowest.atp}/${lowest.mos} ATP)`;
-    const largestGap=[...sows].sort((x,y)=>y.gap-x.gap)[0];
-    $('insightGap').textContent=largestGap.sow;
-    $('insightGapSub').textContent=`${fmt(largestGap.gap)} sites pending ATP`;
-    $('insightAttention').textContent=largestGap.sow;
-    $('insightAttentionSub').textContent=`${fmt(largestGap.gap)} GAP · ${pct(largestGap.atp,largestGap.mos)} progress`;
-  }else{
-    $('insightLow').textContent='—';$('insightLowSub').textContent='No data';
-    $('insightGap').textContent='—';$('insightGapSub').textContent='No data';
-    $('insightAttention').textContent='—';$('insightAttentionSub').textContent='No data';
-  }
-
+  renderSmartInsights(a);
   renderDetailTable();
 }
 
@@ -1345,7 +1720,7 @@ function openDetail(idx){
   const r=detailMatchedRows[idx];if(!r)return;
   $('detailTitle').textContent=r.site_id||'Site Details';
   $('detailGrid').innerHTML=Object.entries(r)
-    .filter(([k])=>!['mos_done','install_done','integ_done','atp_done','atp_l1_done','atp_submitted_open','not_submitted_atp','m08_done','m09_done','gap_val','sort_date','category_norm'].includes(k))
+    .filter(([k])=>!['mos_done','install_done','integ_done','atp_done','atp_l1_done','atp_submitted_open','not_submitted_atp','m08_done','m09_done','dism_keep','dism_drop','dism_scope','gap_val','sort_date','category_norm'].includes(k))
     .map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><b>${esc(v??'—')}</b></div>`)
     .join('');
   $('detailModal').classList.add('show');
