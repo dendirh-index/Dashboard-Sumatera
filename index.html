@@ -31,60 +31,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .btn.gold{background:var(--gold);color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
-/* Main Navigation Tab Bar (One Stop Dashboard Style) */
-.main-nav{
-  display:flex;gap:6px;align-items:center;
-  background:linear-gradient(90deg,#122242 0%,#1f2f58 100%);
-  padding:8px 16px;
-  border-radius:0 0 14px 14px;
-  border-bottom:1px solid rgba(255,255,255,.1);
-  box-shadow:0 6px 18px rgba(16,29,56,.14);
-}
-.nav-tab{
-  border:1px solid rgba(255,255,255,.16);
-  background:rgba(255,255,255,.06);
-  color:#d9e4f5;
-  padding:8px 18px;
-  border-radius:8px;
-  font-size:12.5px;
-  font-weight:750;
-  cursor:pointer;
-  transition:all .18s ease;
-}
+/* Main Navigation Tab Bar */
+.main-nav{display:flex;gap:6px;align-items:center;background:linear-gradient(90deg,#122242 0%,#1f2f58 100%);padding:8px 16px;border-radius:0 0 14px 14px;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 6px 18px rgba(16,29,56,.14)}
+.nav-tab{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#d9e4f5;padding:8px 18px;border-radius:8px;font-size:12.5px;font-weight:750;cursor:pointer;transition:all .18s ease}
 .nav-tab:hover{background:rgba(255,255,255,.14);color:#fff}
-.nav-tab.active{
-  background:linear-gradient(135deg,#f59e0b 0%,#e68a1e 100%);
-  color:#0f172a;
-  border-color:#fbbf24;
-  box-shadow:0 4px 12px rgba(230,138,30,.35);
-}
+.nav-tab.active{background:linear-gradient(135deg,#f59e0b 0%,#e68a1e 100%);color:#0f172a;border-color:#fbbf24;box-shadow:0 4px 12px rgba(230,138,30,.35)}
 
 /* Sub-folder Tab Bar inside Performance */
-.sub-nav{
-  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
-  background:#192b4d;
-  padding:9px 14px;
-  border-radius:12px;
-  margin:14px 0 12px;
-  border-left:4px solid var(--gold);
-}
-.sub-tab{
-  border:1px solid rgba(255,255,255,.18);
-  background:rgba(255,255,255,.07);
-  color:#d9e4f5;
-  padding:7px 15px;
-  border-radius:8px;
-  font-size:12px;
-  font-weight:700;
-  cursor:pointer;
-  transition:all .15s ease;
-}
+.sub-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#192b4d;padding:9px 14px;border-radius:12px;margin:14px 0 12px;border-left:4px solid var(--gold)}
+.sub-tab{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#d9e4f5;padding:7px 15px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s ease}
 .sub-tab:hover{background:rgba(255,255,255,.16);color:#fff}
-.sub-tab.active{
-  background:var(--gold);
-  color:#fff;
-  border-color:#fbbf24;
-}
+.sub-tab.active{background:var(--gold);color:#fff;border-color:#fbbf24}
 
 .setup input,.filters input,.filters select,.login input{border:1px solid #dce3ee;border-radius:8px;padding:8px 10px;background:white;color:var(--ink);min-width:138px;font-size:12.5px}
 .status{font-size:12px;color:var(--muted)}
@@ -94,6 +51,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .field{display:flex;flex-direction:column;gap:4px}
 .field label{font-size:10px;font-weight:750;letter-spacing:.75px;color:var(--muted);text-transform:uppercase}
 .filters .field{min-width:132px}
+.search-select-wrap{position:relative;display:flex;align-items:center}
+.search-select-wrap input{padding-right:28px !important;min-width:195px}
+.search-clear-btn{position:absolute;right:6px;border:0;background:transparent;color:#64748b;font-weight:900;font-size:15px;cursor:pointer;padding:2px 6px}
+.search-clear-btn:hover{color:#dc2626}
 .toggle-group{display:inline-flex;border:1px solid #cfd9e8;border-radius:8px;overflow:hidden;background:#f4f7fb}
 .toggle-group button{border:0;background:transparent;padding:8px 12px;font-size:12px;font-weight:700;color:#475569;cursor:pointer}
 .toggle-group button.active{background:var(--navy);color:#fff}
@@ -111,32 +72,26 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .kpi-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--tint,#eaf4ff);color:var(--accent,var(--blue));flex-shrink:0}
 .kpi-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kpi .value{font-size:28px;font-weight:800;letter-spacing:-0.8px;margin:8px 0 2px;color:var(--navy);position:relative;z-index:1}
-.kpi .sub{font-size:11px;color:var(--muted);position:relative;z-index:1}
+.kpi .sub{font-size:12px;color:var(--muted);position:relative;z-index:1}
 .kpi .accent{height:3px;width:36px;border-radius:5px;background:var(--accent,var(--blue));margin-top:12px}
 
-.kpi.navy-exec{
-  background:linear-gradient(145deg,#0e1b34 0%,#172a4f 65%,#1d3461 100%);
-  border:1px solid rgba(230,138,30,.38);
-  box-shadow:0 12px 28px rgba(11,22,44,.22);
-  color:#ffffff;
-  min-height:138px;
-  padding:16px 17px;
-}
+.kpi.navy-exec{background:linear-gradient(145deg,#0e1b34 0%,#172a4f 65%,#1d3461 100%);border:1px solid rgba(230,138,30,.38);box-shadow:0 12px 28px rgba(11,22,44,.22);color:#ffffff;min-height:142px;padding:16px 17px}
 .kpi.navy-exec:after{background:radial-gradient(circle,rgba(255,255,255,.11) 0%,rgba(255,255,255,0) 72%);width:110px;height:110px;right:-28px;top:-32px}
-.kpi.navy-exec .label{color:#cbd9f0;font-weight:800;font-size:10.5px;letter-spacing:.8px}
+.kpi.navy-exec .label{color:#cbd9f0;font-weight:800;font-size:11px;letter-spacing:.8px}
 .kpi.navy-exec .kpi-icon{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:var(--accent,#38bdf8)}
 .kpi.navy-exec .value{color:#ffffff;font-size:27px;font-weight:900;letter-spacing:-0.6px;text-shadow:0 2px 10px rgba(0,0,0,.28);margin:8px 0 4px}
 .kpi.navy-exec .value.money{font-size:22px;letter-spacing:-0.3px}
-.kpi.navy-exec .sub{color:#b6c7e3;font-weight:600;font-size:11px;line-height:1.35}
-.kpi.navy-exec .sub-badge{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:6px;background:rgba(239,68,68,.2);border:1px solid rgba(248,113,113,.45);color:#fecaca;font-weight:750;font-size:10px}
+.kpi.navy-exec .sub{color:#dce8fc !important;font-weight:700 !important;font-size:13px !important;line-height:1.45 !important;margin-top:4px}
+.kpi.navy-exec .sub-badge{display:inline-block;margin-top:5px;padding:3px 8px;border-radius:6px;background:rgba(239,68,68,.2);border:1px solid rgba(248,113,113,.45);color:#fecaca;font-weight:750;font-size:11px}
 .kpi.navy-exec .accent{width:42px;height:3.5px;background:var(--accent,#e68a1e);margin-top:10px}
 
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:13px}
-.two-eq{display:grid;grid-template-columns:1.2fr 1fr;gap:13px}
-.card h3{font-size:13px;margin:0 0 12px;color:var(--navy)}
+.two-eq{display:grid;grid-template-columns:1.15fr 1fr;gap:13px}
+.card h3{font-size:13.5px;margin:0 0 12px;color:var(--navy);font-weight:800}
 .chartbox{height:300px;position:relative}
 .legendnote{font-size:11px;color:var(--muted);margin-top:8px}
 
+/* Executive Overview Donut */
 .donut-top{display:flex;align-items:center;gap:22px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#f8fbff 0%,#eef4fc 100%);border:1px solid #dde6f3}
 .donut-box{position:relative;width:154px;height:154px;flex-shrink:0;filter:drop-shadow(0 12px 16px rgba(16,29,56,.18))}
 .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transform:translateY(-2px)}
@@ -147,6 +102,22 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .donut-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
 .donut-stat-label{font-weight:700;color:#475569;font-size:12px}
 .donut-stat-num{font-weight:850;color:var(--navy);font-size:13.5px}
+
+/* Exclusive 3D Donut for Productivity & Revenue */
+.donut-exec-wrap{display:flex;align-items:center;gap:20px;min-height:270px}
+.donut-canvas-box{position:relative;width:230px;height:230px;flex-shrink:0;filter:drop-shadow(0 16px 22px rgba(15,23,42,.22))}
+.donut-exec-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transform:translateY(-5px);text-align:center;padding:0 18px}
+.donut-exec-center small{font-size:10px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.6px}
+.donut-exec-center b{font-size:17px;font-weight:900;color:var(--navy);line-height:1.15;margin-top:3px}
+.donut-legend-list{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.donut-legend-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:linear-gradient(180deg,#ffffff 0%,#f5f9ff 100%);border:1px solid #dce6f4;box-shadow:0 2px 6px rgba(15,23,42,.04)}
+.donut-legend-left{display:flex;align-items:center;gap:8px;min-width:0}
+.donut-legend-dot{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+.donut-legend-name{font-size:12px;font-weight:750;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.donut-legend-right{text-align:right;flex-shrink:0}
+.donut-legend-val{display:block;font-size:12.5px;font-weight:850;color:var(--navy)}
+.donut-legend-pct{display:block;font-size:11px;font-weight:750;color:#64748b}
+
 .sow-progress-wrap{margin-top:14px}
 .sow-progress-wrap h4{font-size:13px;margin:0 0 11px;color:var(--navy);font-weight:750}
 .sow-list{display:flex;flex-direction:column;gap:10px;max-height:220px;overflow-y:auto;padding-right:4px}
@@ -186,7 +157,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .step-suggestion{padding:10px 12px;border-radius:10px;background:#0f1d38;color:#f1f5f9;font-size:11.5px;line-height:1.45;font-weight:500;border-left:3.5px solid var(--gold)}
 .step-suggestion strong{color:#fbbf24;font-weight:800;text-transform:uppercase;font-size:10.5px;letter-spacing:.5px;margin-right:4px}
 
-/* Rank Badges for Productivity & Revenue Tables */
+/* Rank Badges */
 .medal{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-weight:900;font-size:11px;color:#fff}
 .medal.gold{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 2px 6px rgba(217,119,6,.4)}
 .medal.silver{background:linear-gradient(135deg,#94a3b8,#64748b);box-shadow:0 2px 6px rgba(100,116,139,.35)}
@@ -249,6 +220,7 @@ tbody tr:hover{background:#f4f9ff}
 @media(max-width:1280px){.exec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1100px){.insights-steps,.two,.two-eq{grid-template-columns:1fr}}
 @media(max-width:1000px){.grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.donut-exec-wrap{flex-direction:column;align-items:stretch}.donut-canvas-box{margin:auto}}
 @media(max-width:600px){.app{padding:10px}.top{flex-direction:column;align-items:flex-start}.grid,.exec-grid{grid-template-columns:1fr 1fr;gap:8px}.detailgrid{grid-template-columns:1fr}.donut-top{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
@@ -404,7 +376,14 @@ tbody tr:hover{background:#f4f9ff}
     <!-- Shared Filter Bar for Productivity & Revenue -->
     <section class="filters" id="perfFilters" style="margin-top:8px">
       <div class="field"><label>Company</label><select id="perfCompanyFilter"><option value="">All Companies</option></select></div>
-      <div class="field"><label>TL Account</label><select id="perfTlFilter"><option value="">All TL Accounts</option></select></div>
+      <div class="field">
+        <label>TL Account</label>
+        <div class="search-select-wrap">
+          <input id="perfTlFilter" type="text" list="perfTlList" placeholder="Ketik nama TL..." autocomplete="off">
+          <button type="button" class="search-clear-btn" id="clearTlFilter" title="Hapus pencarian">×</button>
+          <datalist id="perfTlList"></datalist>
+        </div>
+      </div>
       <div class="field"><label>PO Category</label><select id="perfPoCatFilter"><option value="">All PO Categories</option></select></div>
       <div class="field">
         <label>Period Mode</label>
@@ -435,7 +414,19 @@ tbody tr:hover{background:#f4f9ff}
 
       <section class="two-eq" style="margin-bottom:14px">
         <div class="card"><h3>Top 10 TL Accounts by Earned PO Amount (Rp)</h3><div class="chartbox"><canvas id="topTlChart"></canvas></div></div>
-        <div class="card"><h3>Milestone Earning Contribution Breakdown</h3><div class="chartbox"><canvas id="milestonePieChart"></canvas></div></div>
+        <div class="card">
+          <h3>Milestone Earning Contribution Breakdown (3D)</h3>
+          <div class="donut-exec-wrap">
+            <div class="donut-canvas-box">
+              <canvas id="milestonePieChart"></canvas>
+              <div class="donut-exec-center">
+                <small>Total Earned</small>
+                <b id="mPieCenterVal">Rp 0</b>
+              </div>
+            </div>
+            <div class="donut-legend-list" id="mPieLegendList"></div>
+          </div>
+        </div>
       </section>
 
       <div class="sectionhead"><h2>TL Account Productivity &amp; PO Earnings Ranking</h2><small>Sorted by Total Earned PO Amount (Rp)</small></div>
@@ -514,7 +505,19 @@ tbody tr:hover{background:#f4f9ff}
 
       <section class="two-eq" style="margin-bottom:14px">
         <div class="card"><h3>Revenue Trend by Period &amp; Cumulative (Rp)</h3><div class="chartbox"><canvas id="revTrendChart"></canvas></div></div>
-        <div class="card"><h3>Revenue Breakdown by PO Category (Rp)</h3><div class="chartbox"><canvas id="revCatChart"></canvas></div></div>
+        <div class="card">
+          <h3>Revenue Breakdown by PO Category (3D)</h3>
+          <div class="donut-exec-wrap">
+            <div class="donut-canvas-box">
+              <canvas id="revCatChart"></canvas>
+              <div class="donut-exec-center">
+                <small>Total Revenue</small>
+                <b id="revCatCenterVal">Rp 0</b>
+              </div>
+            </div>
+            <div class="donut-legend-list" id="revCatLegendList"></div>
+          </div>
+        </div>
       </section>
 
       <div class="sectionhead"><h2>TL Account Revenue Summary (Rupiah)</h2><small>Aggregated Earned PO Amount per TL Account</small></div>
@@ -589,7 +592,7 @@ const TABLE='dashboard_sites';
 const DEFAULT_SUPABASE_URL='https://zqghezguaaeumseurunr.supabase.co';
 const DEFAULT_SUPABASE_KEY='sb_publishable_ld_COq336GHWR5y5qAdRow_vYlxPI_0';
 let sb=null,user=null,isAdmin=false,allRows=[],filteredRows=[],detailMatchedRows=[],charts={};
-let tlMasterMap=new Map(); // key: lowercase tl_account -> {remark, company, region}
+let tlMasterMap=new Map();
 let colSelections={},activeSort={col:'',dir:1},activePopCol='';
 let periodMode='monthly',tlStatusFilter='active';
 let lastProdAgg=[];
@@ -662,7 +665,7 @@ function getPeriodLabel(isoDate, mode){
     const week=Math.ceil((((d-start)/86400000)+start.getDay()+1)/7);
     return `${d.getFullYear()}-W${String(week).padStart(2,'0')}`;
   }
-  return isoDate.slice(0,7); // YYYY-MM
+  return isoDate.slice(0,7);
 }
 
 function hasDateValue(v){return Boolean(asDateStr(v))}
@@ -728,12 +731,10 @@ function normalizeViewRow(r){
   const companyVal=clean(r.company)||(masterRec?.company)||'Unassigned';
   const poCatVal=normalizePoCat(r.po_category);
 
-  // PO Amount with fallback when TOTAL PO AMOUNT is empty
   const totalPoCol=toNum(r.total_po_amount??r.po_amount);
   const compSum=toNum(r.amount_posp_convertion)+toNum(r.amount_po_sp)+toNum(r.amount_po_sb);
   const poAmount=totalPoCol>0?totalPoCol:compSum;
 
-  // Weighted Earned PO calculation
   let eInst=0,eInteg=0,eL1=0,eL4=0,eNe=0,eFe=0,eM08=0;
   if(isDismDrop){
     if(dismNeDone)eNe=poAmount*0.30;
@@ -819,7 +820,6 @@ async function handleExcelUpload(e){
     setStatus(`Reading ${file.name}...`,true);
     const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});
 
-    // 1. Optional TL Master sheet sync
     const tlSheetName=wb.SheetNames.find(n=>norm(n)==='tlmaster');
     if(tlSheetName){
       const rawTl=XLSX.utils.sheet_to_json(wb.Sheets[tlSheetName],{defval:''});
@@ -903,7 +903,6 @@ async function handleExcelUpload(e){
 
 async function loadData(){
   if(!sb)return;
-  // Load TL Master (if table exists in Supabase)
   tlMasterMap=new Map();
   try{
     const {data:tm}=await sb.from('tl_master').select('*');
@@ -920,7 +919,6 @@ async function loadData(){
     from+=step;
   }
 
-  // Enrich extra fields from source tables safely
   const extraMap=new Map();
   for(const srcTbl of ['tracker_xl_ss','tracker_xl_cs','tracker_tsel']){
     try{
@@ -950,8 +948,13 @@ function populateFilters(){
   fill('regionFilter',allRows.map(r=>r.region),'All Regions');
   fill('sowFilter',allRows.map(r=>r.sow),'All SOW');
   fill('perfCompanyFilter',allRows.map(r=>r.company),'All Companies');
-  fill('perfTlFilter',allRows.map(r=>r.tl_account),'All TL Accounts');
   fill('perfPoCatFilter',allRows.map(r=>r.po_category),'All PO Categories');
+
+  const tlListEl=$('perfTlList');
+  if(tlListEl){
+    const uTls=[...new Set(allRows.map(r=>r.tl_account).filter(Boolean))].sort();
+    tlListEl.innerHTML=uTls.map(v=>`<option value="${esc(v)}">`).join('');
+  }
 }
 
 function applyFilters(){
@@ -983,19 +986,43 @@ function aggregate(rows){
 
 function renderChart(key,id,cfg){const c=$(id);if(!c)return;if(charts[key])charts[key].destroy();charts[key]=new Chart(c,cfg)}
 
-const donut3dPlugin={
-  id:'donut3dPlugin',
+const donut3dExecPlugin={
+  id:'donut3dExecPlugin',
   beforeDatasetDraw(chart){
     if(chart.config.type!=='doughnut')return;
     const {ctx}=chart,meta=chart.getDatasetMeta(0);if(!meta?.data?.length)return;
     ctx.save();
-    for(let l=9;l>=1;l--){
-      meta.data.forEach((arc,i)=>{
+    for(let l=14;l>=1;l--){
+      meta.data.forEach(arc=>{
         const p=arc.getProps(['x','y','startAngle','endAngle','innerRadius','outerRadius'],true);
-        ctx.beginPath();ctx.arc(p.x,p.y+l,p.outerRadius,p.startAngle,p.endAngle);ctx.arc(p.x,p.y+l,p.innerRadius,p.endAngle,p.startAngle,true);ctx.closePath();
-        ctx.fillStyle='rgba(15,23,42,0.12)';ctx.fill();
+        ctx.beginPath();
+        ctx.arc(p.x,p.y+l,p.outerRadius,p.startAngle,p.endAngle);
+        ctx.arc(p.x,p.y+l,p.innerRadius,p.endAngle,p.startAngle,true);
+        ctx.closePath();
+        ctx.fillStyle=l>11?'rgba(15,23,42,0.16)':'rgba(15,23,42,0.08)';
+        ctx.fill();
       });
     }
+    ctx.restore();
+  },
+  afterDatasetDraw(chart){
+    if(chart.config.type!=='doughnut'||!chart.config.options?.showSlicePct)return;
+    const {ctx}=chart,meta=chart.getDatasetMeta(0),data=chart.data.datasets[0].data||[];
+    const total=data.reduce((a,b)=>a+Number(b||0),0);
+    if(!total)return;
+    ctx.save();
+    ctx.font='800 11px Inter,system-ui,sans-serif';
+    ctx.fillStyle='#ffffff';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    meta.data.forEach((arc,i)=>{
+      const val=Number(data[i]||0),ratio=val/total*100;
+      if(ratio<6)return;
+      const p=arc.tooltipPosition();
+      ctx.shadowColor='rgba(15,23,42,0.6)';
+      ctx.shadowBlur=4;
+      ctx.fillText(`${ratio.toFixed(0)}%`,p.x,p.y);
+    });
     ctx.restore();
   }
 };
@@ -1037,7 +1064,7 @@ function renderTrendAndDonut(a){
 
   $('donutPct').textContent=`${a.total?Math.round(a.atp/a.total*100):0}%`;
   $('donutAtpCount').textContent=fmt(a.atp);$('donutGapCount').textContent=fmt(a.gap);$('donutTotalCount').textContent=fmt(a.total);
-  renderChart('approval','approvalChart',{type:'doughnut',plugins:[donut3dPlugin],data:{labels:['Approved (ATP)','Remaining'],datasets:[{data:a.total?[a.atp,Math.max(0,a.total-a.atp)]:[0,1],backgroundColor:['#10b981','#dbe4f0'],borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false}}}});
+  renderChart('approval','approvalChart',{type:'doughnut',plugins:[donut3dExecPlugin],data:{labels:['Approved (ATP)','Remaining'],datasets:[{data:a.total?[a.atp,Math.max(0,a.total-a.atp)]:[0,1],backgroundColor:['#10b981','#dbe4f0'],borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',showSlicePct:false,plugins:{legend:{display:false}}}});
 
   const grp={};filteredRows.forEach(r=>{const rs=clean(r.region).replace(/\s+sumatera$/i,'').trim();const k=rs&&rs!=='Unassigned'?`${r.sow} (${rs})`:r.sow;(grp[k]??=[]).push(r)});
   $('sowProgressList').innerHTML=Object.entries(grp).map(([lbl,rs])=>{
@@ -1082,10 +1109,11 @@ function renderSmartInsights(a){
 }
 
 function renderProductivityAndRevenue(){
-  const compF=$('perfCompanyFilter').value,tlF=$('perfTlFilter').value,poCatF=$('perfPoCatFilter').value;
-  let perfRows=filteredRows.filter(r=>(!compF||r.company===compF)&&(!tlF||r.tl_account===tlF)&&(!poCatF||r.po_category===poCatF));
+  const compF=$('perfCompanyFilter').value;
+  const tlF=clean($('perfTlFilter').value).toLowerCase();
+  const poCatF=$('perfPoCatFilter').value;
+  let perfRows=filteredRows.filter(r=>(!compF||r.company===compF)&&(!tlF||r.tl_account.toLowerCase().includes(tlF))&&(!poCatF||r.po_category===poCatF));
 
-  // Count Active TL Accounts accurately from tl_master (fallback to non-resign)
   const activeTlSet=new Set();
   perfRows.forEach(r=>{if(r.tl_account!=='Unassigned'&&r.tl_status==='active')activeTlSet.add(r.tl_key)});
   const totalMos=perfRows.filter(r=>r.mos_done).length;
@@ -1094,10 +1122,8 @@ function renderProductivityAndRevenue(){
   const totReg=perfRows.reduce((s,r)=>s+(r.e_inst+r.e_integ+r.e_l1+r.e_l4),0);
   const totDism=perfRows.reduce((s,r)=>s+r.e_dism_drop,0);
 
-  // Filter table display if "Active Only" selected (KPI Revenue totals still reflect full scope)
   const tableRows=tlStatusFilter==='active'?perfRows.filter(r=>r.tl_status==='active'):perfRows;
 
-  // Group for Productivity table
   const map=new Map();
   tableRows.forEach(r=>{
     const per=getPeriodLabel(r.sort_date,periodMode);
@@ -1110,7 +1136,6 @@ function renderProductivityAndRevenue(){
   });
   lastProdAgg=[...map.values()].sort((a,b)=>b.earned-a.earned);
 
-  // KPI Productivity
   $('pActiveTl').textContent=fmt(activeTlSet.size);
   $('pActiveTlSub').textContent=tlMasterMap.size?`Synced with TL Master (${tlMasterMap.size} total)`:'Derived from tracker TL Account';
   $('pTotalSites').textContent=fmt(perfRows.length);
@@ -1122,7 +1147,6 @@ function renderProductivityAndRevenue(){
   $('pTopTl').textContent=topRec?topRec.tl:'—';
   $('pTopTlSub').textContent=topRec?`${topRec.company} · ${fmtRp(topRec.earned)}`:'—';
 
-  // Render Productivity Table
   $('prodCount').textContent=`${fmt(lastProdAgg.length)} grouped rows`;
   $('prodRows').innerHTML=lastProdAgg.length?lastProdAgg.map((g,i)=>{
     const rank=i+1;
@@ -1155,7 +1179,7 @@ function renderProductivityAndRevenue(){
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmtRp(c.raw)}}},scales:{x:{ticks:{callback:v=>fmtCompactRp(v)}}}}
   });
 
-  // Milestone Contribution Doughnut
+  // 3D Donut Productivity: Milestone Earning Contribution
   const mSum=[
     perfRows.reduce((s,r)=>s+r.e_inst,0),
     perfRows.reduce((s,r)=>s+r.e_integ,0),
@@ -1163,10 +1187,18 @@ function renderProductivityAndRevenue(){
     perfRows.reduce((s,r)=>s+r.e_l4,0),
     totDism
   ];
+  const mLabels=['Install (40%)','Integ (20%)','ATP L1/SIR (20%)','M-10 ATP (20%)','Dismantle Drop'];
+  const mColors=['#2563eb','#06b6d4','#f59e0b','#10b981','#475569'];
+  const mTotal=mSum.reduce((a,b)=>a+b,0);
+  $('mPieCenterVal').textContent=fmtCompactRp(mTotal);
+  $('mPieLegendList').innerHTML=mLabels.map((lbl,i)=>{
+    const v=mSum[i]||0,p=mTotal?(v/mTotal*100).toFixed(1):'0.0';
+    return `<div class="donut-legend-item"><div class="donut-legend-left"><span class="donut-legend-dot" style="background:${mColors[i]}"></span><span class="donut-legend-name">${lbl}</span></div><div class="donut-legend-right"><span class="donut-legend-val">${fmtRp(v)}</span><span class="donut-legend-pct">${p}%</span></div></div>`;
+  }).join('');
   renderChart('mPie','milestonePieChart',{
-    type:'doughnut',
-    data:{labels:['Install (40%)','Integ (20%)','ATP L1/SIR (20%)','M-10 ATP (20%)','Dismantle Drop'],datasets:[{data:mSum,backgroundColor:['#3478f6','#12b8d5','#e68a1e','#10b981','#64748b']}]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)}`}}}}
+    type:'doughnut',plugins:[donut3dExecPlugin],
+    data:{labels:mLabels,datasets:[{data:mTotal?mSum:[1],backgroundColor:mTotal?mColors:['#e2e8f0'],borderWidth:2,borderColor:'#ffffff',hoverOffset:8}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',showSlicePct:mTotal>0,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)} (${mTotal?(c.raw/mTotal*100).toFixed(1):0}%)`}}}}
   });
 
   // ==================== REVENUE SUB-TAB ====================
@@ -1177,7 +1209,6 @@ function renderProductivityAndRevenue(){
   $('revAchieveRate').textContent=pct(totalEarned,totalPoScope);
   $('revRemainingSub').textContent=`Remaining PO: ${fmtRp(Math.max(0,totalPoScope-totalEarned))}`;
 
-  // Revenue Trend Combo Chart (Bar + Cumulative Line)
   const byPer={};
   perfRows.forEach(r=>{const k=getPeriodLabel(r.sort_date,periodMode==='all'?'monthly':periodMode);byPer[k]=(byPer[k]||0)+r.earned_po});
   const pKeys=Object.keys(byPer).filter(k=>k!=='No Date').sort();
@@ -1191,17 +1222,23 @@ function renderProductivityAndRevenue(){
     options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmtRp(c.raw)}`}}},scales:{y1:{type:'linear',position:'left',ticks:{callback:v=>fmtCompactRp(v)}},y2:{type:'linear',position:'right',ticks:{callback:v=>fmtCompactRp(v)},grid:{drawOnChartArea:false}}}}
   });
 
-  // Revenue Breakdown by PO Category (3D Donut)
+  // 3D Donut Revenue: Breakdown by PO Category
   const byCat={};
   perfRows.forEach(r=>{byCat[r.po_category]=(byCat[r.po_category]||0)+r.earned_po});
   const catEntries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const catTotal=catEntries.reduce((a,x)=>a+x[1],0);
+  const catColors=['#10b981','#f59e0b','#2563eb','#06b6d4','#64748b'];
+  $('revCatCenterVal').textContent=fmtCompactRp(catTotal);
+  $('revCatLegendList').innerHTML=catEntries.map((x,i)=>{
+    const v=x[1]||0,p=catTotal?(v/catTotal*100).toFixed(1):'0.0';
+    return `<div class="donut-legend-item"><div class="donut-legend-left"><span class="donut-legend-dot" style="background:${catColors[i%catColors.length]}"></span><span class="donut-legend-name">${esc(x[0])}</span></div><div class="donut-legend-right"><span class="donut-legend-val">${fmtRp(v)}</span><span class="donut-legend-pct">${p}%</span></div></div>`;
+  }).join('');
   renderChart('revCat','revCatChart',{
-    type:'doughnut',plugins:[donut3dPlugin],
-    data:{labels:catEntries.map(x=>x[0]),datasets:[{data:catEntries.map(x=>x[1]),backgroundColor:['#10b981','#f59e0b','#3478f6','#12b8d5','#64748b']}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)}`}}}}
+    type:'doughnut',plugins:[donut3dExecPlugin],
+    data:{labels:catEntries.map(x=>x[0]),datasets:[{data:catTotal?catEntries.map(x=>x[1]):[1],backgroundColor:catTotal?catColors:['#e2e8f0'],borderWidth:2,borderColor:'#ffffff',hoverOffset:8}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',showSlicePct:catTotal>0,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)} (${catTotal?(c.raw/catTotal*100).toFixed(1):0}%)`}}}}
   });
 
-  // Revenue Table by TL Account
   const revMap=new Map();
   perfRows.forEach(r=>{
     const k=[r.region,r.tl_account,r.company,r.po_category].join('||');
@@ -1213,7 +1250,7 @@ function renderProductivityAndRevenue(){
   $('revRows').innerHTML=revList.length?revList.map((g,i)=>{
     const rnk=i+1,b=rnk===1?`<span class="medal gold">1</span>`:rnk===2?`<span class="medal silver">2</span>`:rnk===3?`<span class="medal bronze">3</span>`:rnk;
     const chip=g.tlStatus==='resign'?`<span class="status-chip resign">RESIGN</span>`:'';
-    return `<tr><td>${rnk?b:''}</td><td>${esc(g.region)}</td><td><b>${esc(g.tl)}</b>${chip}</td><td>${esc(g.company)}</td><td><span class="tag">${esc(g.poCat)}</span></td><td class="num">${fmt(g.sites)}</td><td class="num">${fmt(g.mos)}</td><td class="num">${fmtRp(g.poTot)}</td><td class="num"><b>${fmtRp(g.earned)}</b></td><td class="num">${pct(g.earned,g.poTot)}</td></tr>`;
+    return `<tr><td>${b}</td><td>${esc(g.region)}</td><td><b>${esc(g.tl)}</b>${chip}</td><td>${esc(g.company)}</td><td><span class="tag">${esc(g.poCat)}</span></td><td class="num">${fmt(g.sites)}</td><td class="num">${fmt(g.mos)}</td><td class="num">${fmtRp(g.poTot)}</td><td class="num"><b>${fmtRp(g.earned)}</b></td><td class="num">${pct(g.earned,g.poTot)}</td></tr>`;
   }).join(''):'<tr><td colspan="10" class="empty">No revenue records available.</td></tr>';
 }
 
@@ -1254,7 +1291,7 @@ function openDetail(idx){
   $('detailModal').classList.add('show');
 }
 
-// ==================== TAB SWITCHING ====================
+// ==================== TAB SWITCHING & EVENTS ====================
 document.querySelectorAll('.nav-tab').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
   const t=btn.dataset.mainTab;
@@ -1280,8 +1317,9 @@ document.querySelectorAll('#tlStatusToggle button').forEach(b=>b.addEventListene
   tlStatusFilter=b.dataset.status;renderProductivityAndRevenue();
 }));
 
-// Event Listeners
-['perfCompanyFilter','perfTlFilter','perfPoCatFilter'].forEach(id=>$(id).addEventListener('change',renderProductivityAndRevenue));
+['perfCompanyFilter','perfPoCatFilter'].forEach(id=>$(id).addEventListener('change',renderProductivityAndRevenue));
+$('perfTlFilter').addEventListener('input',renderProductivityAndRevenue);
+$('clearTlFilter').addEventListener('click',()=>{$('perfTlFilter').value='';renderProductivityAndRevenue()});
 ['operatorFilter','regionFilter','sowFilter','dateFrom','dateTo'].forEach(id=>$(id).addEventListener('change',applyFilters));
 $('resetFilters').addEventListener('click',()=>{$('operatorFilter').value='';$('regionFilter').value='';$('sowFilter').value='';$('dateFrom').value='';$('dateTo').value='';$('perfCompanyFilter').value='';$('perfTlFilter').value='';$('perfPoCatFilter').value='';applyFilters()});
 $('refreshBtn').addEventListener('click',()=>loadData());
