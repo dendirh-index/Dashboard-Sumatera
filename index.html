@@ -11,185 +11,142 @@
 <style>
 :root{--navy:#101d38;--navy2:#182b4d;--cyan:#12b8d5;--blue:#3478f6;--gold:#e68a1e;--ink:#17233b;--muted:#71809a;--line:#e5eaf2;--bg:#f4f7fb;--green:#16a477;--yellow:#e5a52d;--red:#df5b61;--white:#fff;--shadow:0 8px 28px rgba(23,43,77,.07)}
 *{box-sizing:border-box}
-body{
-  position:relative;
-  margin:0;
-  background-color:var(--bg);
-  color:var(--ink);
-  font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif
-}
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  opacity:0.08;
-  background-image:url("songket.png?v=1");
-  background-repeat:repeat;
-  background-size:180px 180px
-}
-.app{position:relative;z-index:1;max-width:1600px;margin:auto;padding:22px}
-.top{
-  position:relative;
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
-  background:linear-gradient(110deg,rgba(11,17,30,.92),rgba(21,37,64,.9));
-  color:white;padding:20px 24px;border-radius:18px;
-  border-bottom:3px solid rgba(230,138,30,.75);
-  box-shadow:var(--shadow);overflow:hidden
-}
-.top::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:0.26;
-  background-image:url("songket.png?v=1");
-  background-repeat:repeat;
-  background-size:150px 150px
-}
+body{position:relative;margin:0;background-color:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0.08;background-image:url("songket.png?v=1");background-repeat:repeat;background-size:180px 180px}
+.app{position:relative;z-index:1;max-width:1620px;margin:auto;padding:22px}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;background:linear-gradient(110deg,rgba(11,17,30,.94),rgba(21,37,64,.92));color:white;padding:18px 24px;border-radius:18px 18px 0 0;border-bottom:3px solid rgba(230,138,30,.75);box-shadow:var(--shadow);overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0.24;background-image:url("songket.png?v=1");background-repeat:repeat;background-size:150px 150px}
 .top>*{position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:16px}
-.brandmark{width:80px;height:80px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),#3b7cff);display:grid;place-items:center;font-weight:900;font-size:15px;overflow:hidden;flex-shrink:0;border:2px solid rgba(230,138,30,.7)}
+.brandmark{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#3b7cff);display:grid;place-items:center;font-weight:900;font-size:15px;overflow:hidden;flex-shrink:0;border:2px solid rgba(230,138,30,.7)}
 .brandmark img{width:100%;height:100%;object-fit:contain;background:#fff;padding:2px}
 .brand h1{font-size:20px;margin:0;letter-spacing:.2px}
 .brand p{margin:3px 0 0;color:#d6e2f3;font-size:12px}
-.topright{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.pill{border:1px solid #ffffff40;padding:7px 11px;border-radius:30px;color:#e5efff;font-size:11px}
-.btn{border:0;border-radius:9px;padding:9px 13px;background:var(--blue);color:white;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.topright{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid #ffffff40;padding:6px 11px;border-radius:30px;color:#e5efff;font-size:11px}
+.btn{border:0;border-radius:9px;padding:8px 13px;background:var(--blue);color:white;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:12.5px}
 .btn.secondary{background:#eaf1fc;color:#24436f}
 .btn.ghost{background:transparent;border:1px solid #ffffff55;color:white}
 .btn.danger{background:var(--red);color:white}
+.btn.gold{background:var(--gold);color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
-.setup input,.filters input,.filters select,.login input{border:1px solid #dce3ee;border-radius:8px;padding:9px 10px;background:white;color:var(--ink);min-width:145px}
+
+/* Main Navigation Tab Bar (One Stop Dashboard Style) */
+.main-nav{
+  display:flex;gap:6px;align-items:center;
+  background:linear-gradient(90deg,#122242 0%,#1f2f58 100%);
+  padding:8px 16px;
+  border-radius:0 0 14px 14px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  box-shadow:0 6px 18px rgba(16,29,56,.14);
+}
+.nav-tab{
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);
+  color:#d9e4f5;
+  padding:8px 18px;
+  border-radius:8px;
+  font-size:12.5px;
+  font-weight:750;
+  cursor:pointer;
+  transition:all .18s ease;
+}
+.nav-tab:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav-tab.active{
+  background:linear-gradient(135deg,#f59e0b 0%,#e68a1e 100%);
+  color:#0f172a;
+  border-color:#fbbf24;
+  box-shadow:0 4px 12px rgba(230,138,30,.35);
+}
+
+/* Sub-folder Tab Bar inside Performance */
+.sub-nav{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  background:#192b4d;
+  padding:9px 14px;
+  border-radius:12px;
+  margin:14px 0 12px;
+  border-left:4px solid var(--gold);
+}
+.sub-tab{
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);
+  color:#d9e4f5;
+  padding:7px 15px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.sub-tab:hover{background:rgba(255,255,255,.16);color:#fff}
+.sub-tab.active{
+  background:var(--gold);
+  color:#fff;
+  border-color:#fbbf24;
+}
+
+.setup input,.filters input,.filters select,.login input{border:1px solid #dce3ee;border-radius:8px;padding:8px 10px;background:white;color:var(--ink);min-width:138px;font-size:12.5px}
 .status{font-size:12px;color:var(--muted)}
 .status.good{color:var(--green);font-weight:600}
 .status.bad{color:var(--red);font-weight:600}
-.filters{display:flex;gap:10px;align-items:end;flex-wrap:wrap;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0}
-.field{display:flex;flex-direction:column;gap:5px}
-.field label{font-size:10px;font-weight:750;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
-.filters .field{min-width:140px}
-.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 11px;padding-left:10px;border-left:3px solid var(--gold)}
+.filters{display:flex;gap:10px;align-items:end;flex-wrap:wrap;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin:14px 0}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:10px;font-weight:750;letter-spacing:.75px;color:var(--muted);text-transform:uppercase}
+.filters .field{min-width:132px}
+.toggle-group{display:inline-flex;border:1px solid #cfd9e8;border-radius:8px;overflow:hidden;background:#f4f7fb}
+.toggle-group button{border:0;background:transparent;padding:8px 12px;font-size:12px;font-weight:700;color:#475569;cursor:pointer}
+.toggle-group button.active{background:var(--navy);color:#fff}
+
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 11px;padding-left:10px;border-left:3px solid var(--gold)}
 .sectionhead h2{font-size:15px;margin:0;color:var(--navy)}
 .sectionhead small{color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .exec-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}
-.card{background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.card{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
 .kpi{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
 .kpi:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;right:-25px;top:-28px;background:var(--tint,#eaf4ff)}
 .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
 .kpi .label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.7px;text-transform:uppercase}
 .kpi-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--tint,#eaf4ff);color:var(--accent,var(--blue));flex-shrink:0}
 .kpi-icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.kpi .value{font-size:29px;font-weight:800;letter-spacing:-1px;margin:8px 0 2px;color:var(--navy);position:relative;z-index:1}
+.kpi .value{font-size:28px;font-weight:800;letter-spacing:-0.8px;margin:8px 0 2px;color:var(--navy);position:relative;z-index:1}
 .kpi .sub{font-size:11px;color:var(--muted);position:relative;z-index:1}
 .kpi .accent{height:3px;width:36px;border-radius:5px;background:var(--accent,var(--blue));margin-top:12px}
 
-/* Executive Summary Exclusive Navy Cards */
 .kpi.navy-exec{
   background:linear-gradient(145deg,#0e1b34 0%,#172a4f 65%,#1d3461 100%);
   border:1px solid rgba(230,138,30,.38);
   box-shadow:0 12px 28px rgba(11,22,44,.22);
   color:#ffffff;
-  min-height:142px;
-  padding:17px 18px;
+  min-height:138px;
+  padding:16px 17px;
 }
-.kpi.navy-exec:after{
-  background:radial-gradient(circle,rgba(255,255,255,.11) 0%,rgba(255,255,255,0) 72%);
-  width:110px;height:110px;right:-28px;top:-32px;
-}
-.kpi.navy-exec .label{
-  color:#cbd9f0;
-  font-weight:800;
-  font-size:11px;
-  letter-spacing:.85px;
-}
-.kpi.navy-exec .kpi-icon{
-  background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.16);
-  color:var(--accent,#38bdf8);
-}
-.kpi.navy-exec .value{
-  color:#ffffff;
-  font-size:30px;
-  font-weight:900;
-  letter-spacing:-0.8px;
-  text-shadow:0 2px 10px rgba(0,0,0,.28);
-  margin:9px 0 4px;
-}
-.kpi.navy-exec .sub{
-  color:#b6c7e3;
-  font-weight:600;
-  font-size:11.5px;
-  line-height:1.35;
-}
-.kpi.navy-exec .sub-badge{
-  display:inline-block;
-  margin-top:4px;
-  padding:2px 7px;
-  border-radius:6px;
-  background:rgba(239,68,68,.2);
-  border:1px solid rgba(248,113,113,.45);
-  color:#fecaca;
-  font-weight:750;
-  font-size:10.5px;
-}
-.kpi.navy-exec .accent{
-  width:42px;
-  height:3.5px;
-  background:var(--accent,#e68a1e);
-  margin-top:12px;
-}
+.kpi.navy-exec:after{background:radial-gradient(circle,rgba(255,255,255,.11) 0%,rgba(255,255,255,0) 72%);width:110px;height:110px;right:-28px;top:-32px}
+.kpi.navy-exec .label{color:#cbd9f0;font-weight:800;font-size:10.5px;letter-spacing:.8px}
+.kpi.navy-exec .kpi-icon{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:var(--accent,#38bdf8)}
+.kpi.navy-exec .value{color:#ffffff;font-size:27px;font-weight:900;letter-spacing:-0.6px;text-shadow:0 2px 10px rgba(0,0,0,.28);margin:8px 0 4px}
+.kpi.navy-exec .value.money{font-size:22px;letter-spacing:-0.3px}
+.kpi.navy-exec .sub{color:#b6c7e3;font-weight:600;font-size:11px;line-height:1.35}
+.kpi.navy-exec .sub-badge{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:6px;background:rgba(239,68,68,.2);border:1px solid rgba(248,113,113,.45);color:#fecaca;font-weight:750;font-size:10px}
+.kpi.navy-exec .accent{width:42px;height:3.5px;background:var(--accent,#e68a1e);margin-top:10px}
 
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:13px}
-.card h3{font-size:13px;margin:0 0 13px;color:var(--navy)}
+.two-eq{display:grid;grid-template-columns:1.2fr 1fr;gap:13px}
+.card h3{font-size:13px;margin:0 0 12px;color:var(--navy)}
 .chartbox{height:300px;position:relative}
 .legendnote{font-size:11px;color:var(--muted);margin-top:8px}
 
-/* Approval Percentage (3D Donut) + SOW Progress Monitoring */
-.donut-top{
-  display:flex;align-items:center;gap:24px;
-  padding:14px 16px;
-  border-radius:12px;
-  background:linear-gradient(135deg,#f8fbff 0%,#eef4fc 100%);
-  border:1px solid #dde6f3;
-}
-.donut-box{
-  position:relative;
-  width:154px;
-  height:154px;
-  flex-shrink:0;
-  filter:drop-shadow(0 12px 16px rgba(16,29,56,.18));
-}
-.donut-center{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  pointer-events:none;
-  transform:translateY(-2px);
-}
-.donut-center-val{
-  font-size:25px;
-  font-weight:900;
-  color:var(--navy);
-  line-height:1.05;
-  letter-spacing:-0.6px;
-}
-.donut-center-lbl{
-  font-size:9.5px;
-  font-weight:800;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:.7px;
-  margin-top:2px;
-}
+.donut-top{display:flex;align-items:center;gap:22px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#f8fbff 0%,#eef4fc 100%);border:1px solid #dde6f3}
+.donut-box{position:relative;width:154px;height:154px;flex-shrink:0;filter:drop-shadow(0 12px 16px rgba(16,29,56,.18))}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transform:translateY(-2px)}
+.donut-center-val{font-size:24px;font-weight:900;color:var(--navy);line-height:1.05;letter-spacing:-0.6px}
+.donut-center-lbl{font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-top:2px}
 .donut-stats{display:flex;flex-direction:column;gap:9px;font-size:13px;flex:1}
-.donut-stat-row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:8px 11px;border-radius:9px;background:#fff;border:1px solid #e3ebf6;
-}
+.donut-stat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border-radius:9px;background:#fff;border:1px solid #e3ebf6}
 .donut-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
 .donut-stat-label{font-weight:700;color:#475569;font-size:12px}
-.donut-stat-num{font-weight:850;color:var(--navy);font-size:14px}
+.donut-stat-num{font-weight:850;color:var(--navy);font-size:13.5px}
 .sow-progress-wrap{margin-top:14px}
 .sow-progress-wrap h4{font-size:13px;margin:0 0 11px;color:var(--navy);font-weight:750}
 .sow-list{display:flex;flex-direction:column;gap:10px;max-height:220px;overflow-y:auto;padding-right:4px}
@@ -197,196 +154,60 @@ body::before{
 .sow-bar-bg{width:100%;height:9px;background:#e6ebf2;border-radius:999px;overflow:hidden}
 .sow-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
 
-/* Smart Insights & Project Attention — Proportional Step-by-Step Layout */
-.insights-steps{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-  align-items:stretch;
-}
-.step-card{
-  position:relative;
-  background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);
-  border:1px solid #d6e2f2;
-  border-top:4px solid var(--step-accent,var(--blue));
-  border-radius:14px;
-  padding:18px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:14px;
-  box-shadow:0 6px 20px rgba(16,29,56,.05);
-}
-.step-header{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:10px;
-  padding-bottom:10px;
-  border-bottom:1px solid #e6eef8;
-}
+/* Smart Insights Steps */
+.insights-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.step-card{position:relative;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);border:1px solid #d6e2f2;border-top:4px solid var(--step-accent,var(--blue));border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 6px 20px rgba(16,29,56,.05)}
+.step-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #e6eef8}
 .step-title-group{display:flex;flex-direction:column;gap:4px}
-.step-eyebrow{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:.9px;
-  text-transform:uppercase;
-  color:var(--step-accent,var(--blue));
-}
-.step-title{
-  margin:0;
-  font-size:14px;
-  font-weight:800;
-  color:var(--navy);
-  line-height:1.3;
-}
-.step-pill{
-  font-size:10.5px;
-  font-weight:800;
-  padding:4px 9px;
-  border-radius:20px;
-  white-space:nowrap;
-  background:#fee2e2;
-  color:#b91c1c;
-  flex-shrink:0;
-}
+.step-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:850;letter-spacing:.9px;text-transform:uppercase;color:var(--step-accent,var(--blue))}
+.step-title{margin:0;font-size:14px;font-weight:800;color:var(--navy);line-height:1.3}
+.step-pill{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:20px;white-space:nowrap;background:#fee2e2;color:#b91c1c;flex-shrink:0}
 .step-pill.warn{background:#fef3c7;color:#b45309}
 .step-pill.navy{background:#e0e7ff;color:#1e3a8a}
-
-.step-hero{
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:8px;
-}
-.step-hero-num{
-  font-size:28px;
-  font-weight:900;
-  color:var(--navy);
-  letter-spacing:-0.8px;
-  line-height:1.1;
-}
-.step-hero-sub{
-  font-size:11.5px;
-  font-weight:650;
-  color:#64748b;
-}
-
-.step-metrics{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:7px;
-}
-.step-metrics.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mini-stat{
-  background:#ffffff;
-  border:1px solid #e2eaf5;
-  border-radius:9px;
-  padding:8px 9px;
-}
-.mini-stat small{
-  display:block;
-  font-size:9.5px;
-  font-weight:750;
-  text-transform:uppercase;
-  letter-spacing:.4px;
-  color:#64748b;
-  margin-bottom:2px;
-}
-.mini-stat b{
-  display:block;
-  font-size:13.5px;
-  font-weight:850;
-  color:var(--navy);
-}
-
-.step-analysis{
-  font-size:12px;
-  color:#334155;
-  line-height:1.52;
-  margin:0;
-}
+.step-hero{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.step-hero-num{font-size:27px;font-weight:900;color:var(--navy);letter-spacing:-0.8px;line-height:1.1}
+.step-hero-sub{font-size:11.5px;font-weight:650;color:#64748b}
+.step-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.mini-stat{background:#ffffff;border:1px solid #e2eaf5;border-radius:9px;padding:8px 9px}
+.mini-stat small{display:block;font-size:9.5px;font-weight:750;text-transform:uppercase;letter-spacing:.4px;color:#64748b;margin-bottom:2px}
+.mini-stat b{display:block;font-size:13.5px;font-weight:850;color:var(--navy)}
+.step-analysis{font-size:12px;color:#334155;line-height:1.52;margin:0}
 .step-analysis b{color:var(--navy);font-weight:750}
-
 .top-sow-list{display:flex;flex-direction:column;gap:8px}
-.top-sow-row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:9px 11px;border-radius:10px;background:#ffffff;border:1px solid #dfe8f5;
-}
-.top-sow-rank{
-  width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
-  font-weight:900;font-size:11px;color:#fff;flex-shrink:0;
-}
-.rank-1{background:#dc2626}
-.rank-2{background:#ea580c}
-.rank-3{background:#d97706}
+.top-sow-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:10px;background:#ffffff;border:1px solid #dfe8f5}
+.top-sow-rank{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:900;font-size:11px;color:#fff;flex-shrink:0}
+.rank-1{background:#dc2626}.rank-2{background:#ea580c}.rank-3{background:#d97706}
 .top-sow-info{flex:1;min-width:0}
-.top-sow-name{
-  display:block;
-  font-weight:800;
-  font-size:12px;
-  color:var(--navy);
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.top-sow-sub{
-  display:block;
-  font-size:10.5px;
-  color:#64748b;
-  font-weight:600;
-  margin-top:1px;
-}
-.top-sow-badge{
-  text-align:right;
-  flex-shrink:0;
-}
-.top-sow-gap{
-  display:block;
-  font-size:12px;
-  font-weight:850;
-  color:#b91c1c;
-}
-.top-sow-pct{
-  display:block;
-  font-size:10.5px;
-  font-weight:700;
-  color:#475569;
-}
+.top-sow-name{display:block;font-weight:800;font-size:12px;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-sow-sub{display:block;font-size:10.5px;color:#64748b;font-weight:600;margin-top:1px}
+.top-sow-badge{text-align:right;flex-shrink:0}
+.top-sow-gap{display:block;font-size:12px;font-weight:850;color:#b91c1c}
+.top-sow-pct{display:block;font-size:10.5px;font-weight:700;color:#475569}
+.step-suggestion{padding:10px 12px;border-radius:10px;background:#0f1d38;color:#f1f5f9;font-size:11.5px;line-height:1.45;font-weight:500;border-left:3.5px solid var(--gold)}
+.step-suggestion strong{color:#fbbf24;font-weight:800;text-transform:uppercase;font-size:10.5px;letter-spacing:.5px;margin-right:4px}
 
-.step-suggestion{
-  padding:10px 12px;
-  border-radius:10px;
-  background:#0f1d38;
-  color:#f1f5f9;
-  font-size:11.5px;
-  line-height:1.45;
-  font-weight:500;
-  border-left:3.5px solid var(--gold);
-}
-.step-suggestion strong{
-  color:#fbbf24;
-  font-weight:800;
-  text-transform:uppercase;
-  font-size:10.5px;
-  letter-spacing:.5px;
-  margin-right:4px;
-}
+/* Rank Badges for Productivity & Revenue Tables */
+.medal{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-weight:900;font-size:11px;color:#fff}
+.medal.gold{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 2px 6px rgba(217,119,6,.4)}
+.medal.silver{background:linear-gradient(135deg,#94a3b8,#64748b);box-shadow:0 2px 6px rgba(100,116,139,.35)}
+.medal.bronze{background:linear-gradient(135deg,#c27849,#9a5228);box-shadow:0 2px 6px rgba(154,82,40,.35)}
+.status-chip{display:inline-block;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:800;margin-left:5px;vertical-align:middle;text-transform:uppercase}
+.status-chip.active{background:#dcfce7;color:#15803d}
+.status-chip.resign{background:#e2e8f0;color:#475569}
 
-.tablewrap{overflow:auto;border-bottom:1px solid var(--line);min-height:260px}
+/* Tables */
+.tablewrap{overflow:auto;border-bottom:1px solid var(--line);min-height:220px}
 table{width:100%;border-collapse:collapse;min-width:1050px;background:white}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #edf0f5;font-size:12px;white-space:nowrap}
 th{background:#f7f9fc;color:#51607a;font-size:10px;text-transform:uppercase;letter-spacing:.6px;position:sticky;top:0;z-index:3;user-select:none}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+.navy-thead th{background:#122242;color:#e2e8f0;border-bottom:2px solid var(--gold)}
 .th-flex{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.th-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:22px;padding:0 6px;border-radius:6px;border:1px solid #d5deeb;background:#fff;color:#51607a;cursor:pointer;flex-shrink:0;transition:all .15s ease}
+.th-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:22px;padding:0 6px;border-radius:6px;border:1px solid #d5deeb;background:#fff;color:#51607a;cursor:pointer;flex-shrink:0}
 .th-btn:hover{background:#eaf1fc;border-color:#9bb8eb;color:var(--blue)}
 .th-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
 .th-btn svg{width:11px;height:11px;fill:currentColor;pointer-events:none}
 
-/* Floating Dropdown Filter Menu */
 .col-popover{position:fixed;z-index:9999;width:250px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(16,29,56,.22);padding:10px;display:none;flex-direction:column;gap:8px;font-size:12px;color:var(--ink)}
 .col-popover.show{display:flex}
 .pop-title{font-size:11px;font-weight:750;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;padding-bottom:4px;border-bottom:1px solid #edf0f5}
@@ -403,9 +224,9 @@ th{background:#f7f9fc;color:#51607a;font-size:10px;text-transform:uppercase;lett
 .pop-clear{background:#f1f5f9;color:#475569}
 .pop-apply{background:var(--blue);color:#fff}
 
-tbody tr{cursor:pointer}
 tbody tr:hover{background:#f4f9ff}
-.tag{padding:4px 7px;border-radius:20px;background:#edf4ff;color:#3565a9;font-size:10px}
+.clickable-rows tbody tr{cursor:pointer}
+.tag{padding:4px 7px;border-radius:20px;background:#edf4ff;color:#3565a9;font-size:10px;font-weight:700}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 .footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;color:var(--muted);font-size:11px}
 .modal{position:fixed;inset:0;background:#0c1834a6;display:none;align-items:center;justify-content:center;padding:20px;z-index:25}
@@ -426,13 +247,14 @@ tbody tr:hover{background:#f4f9ff}
 @keyframes flow{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
 .smallmuted{font-size:10px;color:var(--muted)}
 @media(max-width:1280px){.exec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:1100px){.insights-steps{grid-template-columns:1fr}}
-@media(max-width:1000px){.grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-@media(max-width:600px){.app{padding:12px}.top{align-items:flex-start;flex-direction:column;padding:17px}.brandmark{width:64px;height:64px}.grid,.exec-grid{grid-template-columns:1fr 1fr;gap:8px}.kpi,.kpi.navy-exec{padding:12px;min-height:126px}.kpi .value,.kpi.navy-exec .value{font-size:22px}.filters .field{flex:1;min-width:42%}.brand h1{font-size:17px}.detailgrid{grid-template-columns:1fr}.donut-top{flex-direction:column;align-items:flex-start}}
+@media(max-width:1100px){.insights-steps,.two,.two-eq{grid-template-columns:1fr}}
+@media(max-width:1000px){.grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.app{padding:10px}.top{flex-direction:column;align-items:flex-start}.grid,.exec-grid{grid-template-columns:1fr 1fr;gap:8px}.detailgrid{grid-template-columns:1fr}.donut-top{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
 <main class="app">
+  <!-- HEADER -->
   <header class="top">
     <div class="brand">
       <div class="brandmark" id="brandLogo">
@@ -454,6 +276,13 @@ tbody tr:hover{background:#f4f9ff}
     </div>
   </header>
 
+  <!-- MAIN NAVIGATION TABS -->
+  <nav class="main-nav">
+    <button type="button" class="nav-tab active" data-main-tab="overview">Overview / Executive</button>
+    <button type="button" class="nav-tab" data-main-tab="performance">Performance</button>
+  </nav>
+
+  <!-- GLOBAL FILTERS -->
   <section class="filters">
     <div class="field"><label>Operator</label><select id="operatorFilter"><option value="">All Operators</option><option>XL SMART</option><option>TELKOMSEL</option></select></div>
     <div class="field"><label>Delivery Region</label><select id="regionFilter"><option value="">All Regions</option></select></div>
@@ -468,363 +297,271 @@ tbody tr:hover{background:#f4f9ff}
     <span class="status" id="filterCount">0 records</span>
   </section>
 
-  <div class="sectionhead"><h2>Executive Summary</h2><small id="scopeLabel">All operators · All regions</small></div>
-  <section class="exec-grid">
-    <!-- 1. Total Sites -->
-    <div class="card kpi navy-exec" style="--accent:#60a5fa">
-      <div class="kpi-top">
-        <div class="label">Total Sites</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M8 6l4-4 4 4"/><path d="M5 12h14"/><path d="M7 18h10"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kTotal">—</div>
-      <div class="sub">Unique site records</div>
-      <div class="accent"></div>
-    </div>
+  <!-- ==================== TAB 1: OVERVIEW / EXECUTIVE ==================== -->
+  <div id="tab-overview">
+    <div class="sectionhead"><h2>Executive Summary</h2><small id="scopeLabel">All operators · All regions</small></div>
+    <section class="exec-grid">
+      <div class="card kpi navy-exec" style="--accent:#60a5fa"><div class="kpi-top"><div class="label">Total Sites</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20"/><path d="M8 6l4-4 4 4"/><path d="M5 12h14"/><path d="M7 18h10"/></svg></div></div><div class="value" id="kTotal">—</div><div class="sub">Unique site records</div><div class="accent"></div></div>
+      <div class="card kpi navy-exec" style="--accent:#22d3ee"><div class="kpi-top"><div class="label">MOS Completed</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div></div><div class="value" id="kMos">—</div><div class="sub">M-04 milestone</div><div class="accent"></div></div>
+      <div class="card kpi navy-exec" style="--accent:#60a5fa"><div class="kpi-top"><div class="label">Installation Completed</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div></div><div class="value" id="kInstall">—</div><div class="sub">M-05 milestone</div><div class="accent"></div></div>
+      <div class="card kpi navy-exec" style="--accent:#34d399"><div class="kpi-top"><div class="label">Integration</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49"/></svg></div></div><div class="value" id="kIntegration">—</div><div class="sub">M-06 / M-06a milestone</div><div class="accent"></div></div>
+      <div class="card kpi navy-exec" style="--accent:#10b981"><div class="kpi-top"><div class="label">ATP Approved</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div></div><div class="value" id="kAtp">—</div><div class="sub">M-10 L4 milestone</div><div class="accent"></div></div>
+      <div class="card kpi navy-exec" style="--accent:#fbbf24"><div class="kpi-top"><div class="label">GAP MOS – ATP</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div></div><div class="value" id="kGap">—</div><div class="sub">MOS minus ATP Approved</div><div class="accent"></div></div>
+      <div class="card kpi navy-exec" style="--accent:#34d399"><div class="kpi-top"><div class="label">Overall Progress</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg></div></div><div class="value" id="kProgress">—</div><div class="sub">ATP Approved / MOS</div><div class="accent"></div></div>
+      <div class="card kpi navy-exec" style="--accent:#38bdf8"><div class="kpi-top"><div class="label" id="kDismantleLabel">M-08b Dismantle Approved</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/></svg></div></div><div class="value" id="kDismantle">—</div><div class="sub" id="kDismantleSub">Dated M-08b milestone sites</div><div class="accent"></div></div>
+      <div class="card kpi navy-exec" style="--accent:#f59e0b"><div class="kpi-top"><div class="label">Dismantle Keep</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div></div><div class="value" id="kDismantleKeep">—</div><div class="sub" id="kDismantleKeepSub">Closed M-08b: 0 · Open GAP: 0</div><div class="accent"></div></div>
+      <div class="card kpi navy-exec" style="--accent:#f87171"><div class="kpi-top"><div class="label">Dismantle Drop</div><div class="kpi-icon"><svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></div></div><div class="value" id="kDismantleDrop">—</div><div class="sub" id="kDismantleDropSub">Closed M-08b: 0 · Open Drop GAP: 0</div><div id="kDismantleGapBadge" class="sub-badge">Total Unclosed M-08b: 0</div><div class="accent"></div></div>
+    </section>
 
-    <!-- 2. MOS Completed -->
-    <div class="card kpi navy-exec" style="--accent:#22d3ee">
-      <div class="kpi-top">
-        <div class="label">MOS Completed</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kMos">—</div>
-      <div class="sub" id="kMosSub">M-04 milestone</div>
-      <div class="accent"></div>
-    </div>
-
-    <!-- 3. Installation Completed -->
-    <div class="card kpi navy-exec" style="--accent:#60a5fa">
-      <div class="kpi-top">
-        <div class="label">Installation Completed</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kInstall">—</div>
-      <div class="sub">M-05 milestone</div>
-      <div class="accent"></div>
-    </div>
-
-    <!-- 4. Integration -->
-    <div class="card kpi navy-exec" style="--accent:#34d399">
-      <div class="kpi-top">
-        <div class="label">Integration</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kIntegration">—</div>
-      <div class="sub">M-06 / M-06a milestone</div>
-      <div class="accent"></div>
-    </div>
-
-    <!-- 5. ATP Approved -->
-    <div class="card kpi navy-exec" style="--accent:#10b981">
-      <div class="kpi-top">
-        <div class="label">ATP Approved</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kAtp">—</div>
-      <div class="sub">M-10 L4 milestone</div>
-      <div class="accent"></div>
-    </div>
-
-    <!-- 6. GAP MOS - ATP -->
-    <div class="card kpi navy-exec" style="--accent:#fbbf24">
-      <div class="kpi-top">
-        <div class="label">GAP MOS – ATP</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kGap">—</div>
-      <div class="sub">MOS minus ATP Approved</div>
-      <div class="accent"></div>
-    </div>
-
-    <!-- 7. Overall Progress -->
-    <div class="card kpi navy-exec" style="--accent:#34d399">
-      <div class="kpi-top">
-        <div class="label">Overall Progress</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kProgress">—</div>
-      <div class="sub">ATP Approved / MOS</div>
-      <div class="accent"></div>
-    </div>
-
-    <!-- 8. M-08b Dismantle Approved / M-09 SIR Approved -->
-    <div class="card kpi navy-exec" style="--accent:#38bdf8">
-      <div class="kpi-top">
-        <div class="label" id="kDismantleLabel">M-08b Dismantle Approved</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kDismantle">—</div>
-      <div class="sub" id="kDismantleSub">Dated M-08b milestone sites</div>
-      <div class="accent"></div>
-    </div>
-
-    <!-- 9. Dismantle Keep -->
-    <div class="card kpi navy-exec" style="--accent:#f59e0b">
-      <div class="kpi-top">
-        <div class="label">Dismantle Keep</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kDismantleKeep">—</div>
-      <div class="sub" id="kDismantleKeepSub">Closed M-08b: 0 · Open GAP: 0</div>
-      <div class="accent"></div>
-    </div>
-
-    <!-- 10. Dismantle Drop + GAP M-08b -->
-    <div class="card kpi navy-exec" style="--accent:#f87171">
-      <div class="kpi-top">
-        <div class="label">Dismantle Drop</div>
-        <div class="kpi-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
-        </div>
-      </div>
-      <div class="value" id="kDismantleDrop">—</div>
-      <div class="sub" id="kDismantleDropSub">Closed M-08b: 0</div>
-      <div id="kDismantleGapBadge" class="sub-badge">GAP Unclosed M-08b: 0</div>
-      <div class="accent"></div>
-    </div>
-  </section>
-
-  <div class="sectionhead"><h2>Progress Analytics</h2><small>Calculated from the selected site records</small></div>
-  <section class="two">
-    <div class="card"><h3>Overall Progress Trend</h3><div class="chartbox"><canvas id="trendChart"></canvas></div><div class="legendnote" id="trendNote">2-D weekly line trend across active records.</div></div>
-    <div class="card">
-      <h3>Approval Percentage (3D Donut)</h3>
-      <div class="donut-top">
-        <div class="donut-box">
-          <canvas id="approvalChart"></canvas>
-          <div class="donut-center">
-            <span class="donut-center-val" id="donutPct">0%</span>
-            <span class="donut-center-lbl">ATP Rate</span>
+    <div class="sectionhead"><h2>Progress Analytics</h2><small>Calculated from the selected site records</small></div>
+    <section class="two">
+      <div class="card"><h3>Overall Progress Trend</h3><div class="chartbox"><canvas id="trendChart"></canvas></div><div class="legendnote">Weekly cumulative trend across active records.</div></div>
+      <div class="card">
+        <h3>Approval Percentage (3D Donut)</h3>
+        <div class="donut-top">
+          <div class="donut-box">
+            <canvas id="approvalChart"></canvas>
+            <div class="donut-center"><span class="donut-center-val" id="donutPct">0%</span><span class="donut-center-lbl">ATP Rate</span></div>
+          </div>
+          <div class="donut-stats">
+            <div class="donut-stat-row"><span class="donut-stat-label"><i class="donut-dot" style="background:#10b981"></i>Approved (ATP)</span><span class="donut-stat-num" id="donutAtpCount">0</span></div>
+            <div class="donut-stat-row"><span class="donut-stat-label"><i class="donut-dot" style="background:#f59e0b"></i>GAP Pending ATP</span><span class="donut-stat-num" id="donutGapCount">0</span></div>
+            <div class="donut-stat-row"><span class="donut-stat-label"><i class="donut-dot" style="background:#64748b"></i>Total Sites</span><span class="donut-stat-num" id="donutTotalCount">0</span></div>
           </div>
         </div>
-        <div class="donut-stats">
-          <div class="donut-stat-row">
-            <span class="donut-stat-label"><i class="donut-dot" style="background:#10b981"></i>Approved (ATP)</span>
-            <span class="donut-stat-num" id="donutAtpCount">0</span>
-          </div>
-          <div class="donut-stat-row">
-            <span class="donut-stat-label"><i class="donut-dot" style="background:#f59e0b"></i>GAP Pending ATP</span>
-            <span class="donut-stat-num" id="donutGapCount">0</span>
-          </div>
-          <div class="donut-stat-row">
-            <span class="donut-stat-label"><i class="donut-dot" style="background:#64748b"></i>Total Sites</span>
-            <span class="donut-stat-num" id="donutTotalCount">0</span>
-          </div>
-        </div>
+        <div class="sow-progress-wrap"><h4>SOW Progress Monitoring</h4><div class="sow-list" id="sowProgressList"></div></div>
       </div>
-      <div class="sow-progress-wrap">
-        <h4>SOW Progress Monitoring</h4>
-        <div class="sow-list" id="sowProgressList">
-          <div class="smallmuted">Awaiting data...</div>
-        </div>
+    </section>
+
+    <div class="sectionhead"><h2>Project Monitoring</h2><small>Calculated from Category &amp; milestone status</small></div>
+    <section class="grid">
+      <div class="card kpi" style="--accent:#e5a52d;--tint:#fff5df"><div class="label">Remaining Backlog</div><div class="value" id="remainingBacklogCount">—</div><div class="sub">Backlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
+      <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff"><div class="label">Remaining Frontlog</div><div class="value" id="remainingFrontlogCount">—</div><div class="sub">Frontlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
+      <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">ATP Submitted (Open)</div><div class="value" id="atpSubmittedOpenCount">—</div><div class="sub" id="atpSubmittedOpenSub">XLS: ATP L1 · TSEL: M-09 SIR (Not Closed)</div><div class="accent"></div></div>
+      <div class="card kpi" style="--accent:#df5b61;--tint:#ffecee"><div class="label">Not Submitted ATP</div><div class="value" id="notSubmittedAtpCount">—</div><div class="sub" id="notSubmittedAtpSub">MOS sites with no ATP / SIR submission yet</div><div class="accent"></div></div>
+    </section>
+
+    <div class="sectionhead"><h2>Smart Insights &amp; Project Attention</h2><small>Step-by-step bottleneck analysis &amp; Top 3 priority SOW</small></div>
+    <section class="card">
+      <div class="insights-steps">
+        <article class="step-card" style="--step-accent:#dc2626">
+          <div>
+            <div class="step-header">
+              <div class="step-title-group"><span class="step-eyebrow">Step 1 · ATP Bottleneck</span><h3 class="step-title">Unsubmitted ATP (L1 / M-09 SIR)</h3></div>
+              <span class="step-pill" id="insightAtpPct">0% of MOS</span>
+            </div>
+            <div class="step-hero" style="margin-top:12px"><span class="step-hero-num" id="insightUnsubAtp">—</span><span class="step-hero-sub" id="insightUnsubAtpSubLabel">MOS sites unsubmitted</span></div>
+            <div class="step-metrics" style="margin-top:11px">
+              <div class="mini-stat"><small>Integrated</small><b id="statAtpReady">0</b></div>
+              <div class="mini-stat"><small>Installed Only</small><b id="statAtpInstalled">0</b></div>
+              <div class="mini-stat"><small>MOS Only</small><b id="statAtpMosOnly">0</b></div>
+            </div>
+            <p class="step-analysis" id="insightUnsubAtpDetail" style="margin-top:11px">Awaiting data...</p>
+          </div>
+          <div class="step-suggestion" id="insightUnsubAtpSug"><strong>Suggestion:</strong> —</div>
+        </article>
+
+        <article class="step-card" style="--step-accent:#d97706">
+          <div>
+            <div class="step-header">
+              <div class="step-title-group"><span class="step-eyebrow">Step 2 · Dismantle Bottleneck</span><h3 class="step-title">Unsubmitted M-08b Dismantle</h3></div>
+              <span class="step-pill warn" id="insightM08Pct">0% Open GAP</span>
+            </div>
+            <div class="step-hero" style="margin-top:12px"><span class="step-hero-num" id="insightUnsubM08">—</span><span class="step-hero-sub" id="insightUnsubM08SubLabel">Pending M-08b approval</span></div>
+            <div class="step-metrics" style="margin-top:11px">
+              <div class="mini-stat"><small>Keep Open</small><b id="statM08KeepOpen">0</b></div>
+              <div class="mini-stat"><small>Drop Open</small><b id="statM08DropOpen">0</b></div>
+              <div class="mini-stat"><small>Closed M-08b</small><b id="statM08Closed">0</b></div>
+            </div>
+            <p class="step-analysis" id="insightUnsubM08Detail" style="margin-top:11px">Awaiting data...</p>
+          </div>
+          <div class="step-suggestion" id="insightUnsubM08Sug"><strong>Suggestion:</strong> —</div>
+        </article>
+
+        <article class="step-card" style="--step-accent:#1d4ed8">
+          <div>
+            <div class="step-header">
+              <div class="step-title-group"><span class="step-eyebrow">Step 3 · Priority Ranking</span><h3 class="step-title">Top 3 SOW Requiring Attention</h3></div>
+              <span class="step-pill navy">Action Plan</span>
+            </div>
+            <div class="top-sow-list" id="top3SowList" style="margin-top:12px"></div>
+          </div>
+          <div class="step-suggestion" id="insightTopSowSug"><strong>Suggestion:</strong> —</div>
+        </article>
       </div>
-    </div>
-  </section>
-
-  <div class="sectionhead"><h2>Project Monitoring</h2><small>Calculated from Category &amp; milestone status</small></div>
-  <section class="grid">
-    <div class="card kpi" style="--accent:#e5a52d;--tint:#fff5df"><div class="label">Remaining Backlog</div><div class="value" id="remainingBacklogCount">—</div><div class="sub">Backlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
-    <div class="card kpi" style="--accent:#12b8d5;--tint:#e5faff"><div class="label">Remaining Frontlog</div><div class="value" id="remainingFrontlogCount">—</div><div class="sub">Frontlog MOS minus ATP-approved sites</div><div class="accent"></div></div>
-    <div class="card kpi" style="--accent:#16a477;--tint:#e7f8f1"><div class="label">ATP Submitted (Open)</div><div class="value" id="atpSubmittedOpenCount">—</div><div class="sub" id="atpSubmittedOpenSub">XLS: ATP L1 · TSEL: M-09 SIR (Not Closed)</div><div class="accent"></div></div>
-    <div class="card kpi" style="--accent:#df5b61;--tint:#ffecee"><div class="label">Not Submitted ATP</div><div class="value" id="notSubmittedAtpCount">—</div><div class="sub" id="notSubmittedAtpSub">MOS sites with no ATP / SIR submission yet</div><div class="accent"></div></div>
-  </section>
-
-  <div class="sectionhead">
-    <h2>Smart Insights &amp; Project Attention</h2>
-    <small>Step-by-step bottleneck analysis &amp; Top 3 priority SOW</small>
+      <div class="water"></div>
+    </section>
   </div>
-  <section class="card">
-    <div class="insights-steps">
-      <!-- STEP 1: Unsubmitted ATP (M-10 ATP Approved L1 / M-09 SIR Approved) -->
-      <article class="step-card" style="--step-accent:#dc2626">
-        <div>
-          <div class="step-header">
-            <div class="step-title-group">
-              <span class="step-eyebrow">Step 1 · ATP Bottleneck</span>
-              <h3 class="step-title">Unsubmitted ATP (L1 / M-09 SIR)</h3>
-            </div>
-            <span class="step-pill" id="insightAtpPct">0% of MOS</span>
-          </div>
 
-          <div class="step-hero" style="margin-top:12px">
-            <span class="step-hero-num" id="insightUnsubAtp">—</span>
-            <span class="step-hero-sub" id="insightUnsubAtpSubLabel">MOS sites unsubmitted</span>
-          </div>
+  <!-- ==================== TAB 2: PERFORMANCE ==================== -->
+  <div id="tab-performance" class="hidden">
+    <nav class="sub-nav">
+      <button type="button" class="sub-tab active" data-sub-tab="productivity">Productivity</button>
+      <button type="button" class="sub-tab" data-sub-tab="detailed">Detailed Site Progress</button>
+      <button type="button" class="sub-tab" data-sub-tab="revenue">Revenue</button>
+    </nav>
 
-          <div class="step-metrics" style="margin-top:11px">
-            <div class="mini-stat">
-              <small>Integrated</small>
-              <b id="statAtpReady">0</b>
-            </div>
-            <div class="mini-stat">
-              <small>Installed Only</small>
-              <b id="statAtpInstalled">0</b>
-            </div>
-            <div class="mini-stat">
-              <small>MOS Only</small>
-              <b id="statAtpMosOnly">0</b>
-            </div>
-          </div>
-
-          <p class="step-analysis" id="insightUnsubAtpDetail" style="margin-top:11px">Awaiting data...</p>
+    <!-- Shared Filter Bar for Productivity & Revenue -->
+    <section class="filters" id="perfFilters" style="margin-top:8px">
+      <div class="field"><label>Company</label><select id="perfCompanyFilter"><option value="">All Companies</option></select></div>
+      <div class="field"><label>TL Account</label><select id="perfTlFilter"><option value="">All TL Accounts</option></select></div>
+      <div class="field"><label>PO Category</label><select id="perfPoCatFilter"><option value="">All PO Categories</option></select></div>
+      <div class="field">
+        <label>Period Mode</label>
+        <div class="toggle-group" id="periodModeToggle">
+          <button type="button" data-period="monthly" class="active">Monthly</button>
+          <button type="button" data-period="weekly">Weekly</button>
+          <button type="button" data-period="all">All Time</button>
         </div>
-
-        <div class="step-suggestion" id="insightUnsubAtpSug">
-          <strong>Suggestion:</strong> —
+      </div>
+      <div class="field">
+        <label>TL Status Filter</label>
+        <div class="toggle-group" id="tlStatusToggle">
+          <button type="button" data-status="active" class="active">Active Only</button>
+          <button type="button" data-status="all">All (Incl. Resign)</button>
         </div>
-      </article>
+      </div>
+      <button class="btn gold" id="exportProdXlsx" type="button">Export Productivity Excel</button>
+    </section>
 
-      <!-- STEP 2: Unsubmitted M-08b Dismantle -->
-      <article class="step-card" style="--step-accent:#d97706">
-        <div>
-          <div class="step-header">
-            <div class="step-title-group">
-              <span class="step-eyebrow">Step 2 · Dismantle Bottleneck</span>
-              <h3 class="step-title">Unsubmitted M-08b Dismantle</h3>
-            </div>
-            <span class="step-pill warn" id="insightM08Pct">0% Open GAP</span>
-          </div>
+    <!-- SUB-TAB 2A: PRODUCTIVITY -->
+    <div id="sub-productivity">
+      <section class="grid" style="margin-bottom:14px">
+        <div class="card kpi navy-exec" style="--accent:#38bdf8"><div class="label">Total Active TL Accounts</div><div class="value" id="pActiveTl">0</div><div class="sub" id="pActiveTlSub">From TL Master (status = active)</div><div class="accent"></div></div>
+        <div class="card kpi navy-exec" style="--accent:#22d3ee"><div class="label">Total Sites in Execution</div><div class="value" id="pTotalSites">0</div><div class="sub" id="pMosSitesSub">MOS Completed: 0</div><div class="accent"></div></div>
+        <div class="card kpi navy-exec" style="--accent:#10b981"><div class="label">Avg Earned PO / TL</div><div class="value money" id="pAvgPo">Rp 0</div><div class="sub" id="pTotalEarnedSub">Total Earned: Rp 0</div><div class="accent"></div></div>
+        <div class="card kpi navy-exec" style="--accent:#fbbf24"><div class="label">Top Performing TL</div><div class="value money" id="pTopTl" style="font-size:17px">—</div><div class="sub" id="pTopTlSub">—</div><div class="accent"></div></div>
+      </section>
 
-          <div class="step-hero" style="margin-top:12px">
-            <span class="step-hero-num" id="insightUnsubM08">—</span>
-            <span class="step-hero-sub" id="insightUnsubM08SubLabel">Pending M-08b approval</span>
-          </div>
+      <section class="two-eq" style="margin-bottom:14px">
+        <div class="card"><h3>Top 10 TL Accounts by Earned PO Amount (Rp)</h3><div class="chartbox"><canvas id="topTlChart"></canvas></div></div>
+        <div class="card"><h3>Milestone Earning Contribution Breakdown</h3><div class="chartbox"><canvas id="milestonePieChart"></canvas></div></div>
+      </section>
 
-          <div class="step-metrics" style="margin-top:11px">
-            <div class="mini-stat">
-              <small>Keep Open</small>
-              <b id="statM08KeepOpen">0</b>
-            </div>
-            <div class="mini-stat">
-              <small>Drop Open</small>
-              <b id="statM08DropOpen">0</b>
-            </div>
-            <div class="mini-stat">
-              <small>Closed M-08b</small>
-              <b id="statM08Closed">0</b>
-            </div>
-          </div>
-
-          <p class="step-analysis" id="insightUnsubM08Detail" style="margin-top:11px">Awaiting data...</p>
+      <div class="sectionhead"><h2>TL Account Productivity &amp; PO Earnings Ranking</h2><small>Sorted by Total Earned PO Amount (Rp)</small></div>
+      <section class="card" style="padding:0">
+        <div class="tablewrap">
+          <table>
+            <thead class="navy-thead">
+              <tr>
+                <th>Rank</th>
+                <th>Delivery Region</th>
+                <th>TL Account</th>
+                <th>Company</th>
+                <th>PO Category</th>
+                <th>Period</th>
+                <th class="num">MOS Sites</th>
+                <th class="num">Install (40%)</th>
+                <th class="num">Integ (20%)</th>
+                <th class="num">ATP L1 / SIR (20%)</th>
+                <th class="num">M-10 ATP (20%)</th>
+                <th class="num">Dismantle Drop (NE 30% | FE 30% | M-08b 40%)</th>
+                <th class="num">Total Earned PO (Rp)</th>
+              </tr>
+            </thead>
+            <tbody id="prodRows"><tr><td colspan="13" class="empty">Loading data...</td></tr></tbody>
+          </table>
         </div>
-
-        <div class="step-suggestion" id="insightUnsubM08Sug">
-          <strong>Suggestion:</strong> —
-        </div>
-      </article>
-
-      <!-- STEP 3: Top 3 Priority SOW Requiring Immediate Attention -->
-      <article class="step-card" style="--step-accent:#1d4ed8">
-        <div>
-          <div class="step-header">
-            <div class="step-title-group">
-              <span class="step-eyebrow">Step 3 · Priority Ranking</span>
-              <h3 class="step-title">Top 3 SOW Requiring Attention</h3>
-            </div>
-            <span class="step-pill navy">Action Plan</span>
-          </div>
-
-          <div class="top-sow-list" id="top3SowList" style="margin-top:12px">
-            <div class="smallmuted">Awaiting data...</div>
-          </div>
-        </div>
-
-        <div class="step-suggestion" id="insightTopSowSug">
-          <strong>Suggestion:</strong> —
-        </div>
-      </article>
+        <div class="footer"><span id="prodCount">0 rows</span><span>Note: Empty TOTAL PO AMOUNT automatically falls back to POSP + PO SP + PO SB (or Rp 0).</span></div>
+      </section>
     </div>
-    <div class="water"></div>
-  </section>
 
-  <div class="sectionhead">
-    <h2>Detailed Site Progress</h2>
-    <div style="display:flex;align-items:center;gap:10px">
-      <small>Click dropdown filter button on each header · Click a row for site details</small>
-      <button class="btn secondary" id="dtReset" type="button" style="padding:6px 10px;font-size:11px">Reset Column Filters</button>
+    <!-- SUB-TAB 2B: DETAILED SITE PROGRESS -->
+    <div id="sub-detailed" class="hidden">
+      <div class="sectionhead">
+        <h2>Detailed Site Progress</h2>
+        <div style="display:flex;align-items:center;gap:10px">
+          <small>Click dropdown filter button on each header · Click a row for site details</small>
+          <button class="btn secondary" id="dtReset" type="button" style="padding:6px 10px;font-size:11px">Reset Column Filters</button>
+        </div>
+      </div>
+      <section class="card" style="padding:0">
+        <div class="tablewrap clickable-rows">
+          <table>
+            <thead>
+              <tr>
+                <th><div class="th-flex"><span>Operator</span><button type="button" class="th-btn" data-col="operator" data-label="Operator"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Delivery Region</span><button type="button" class="th-btn" data-col="region" data-label="Delivery Region"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Site ID</span><button type="button" class="th-btn" data-col="site_id" data-label="Site ID"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>DU Name</span><button type="button" class="th-btn" data-col="du_name" data-label="DU Name"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>SOW</span><button type="button" class="th-btn" data-col="sow" data-label="SOW"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>TL Account</span><button type="button" class="th-btn" data-col="tl_account" data-label="TL Account"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>PO Category</span><button type="button" class="th-btn" data-col="po_category" data-label="PO Category"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>MOS</span><button type="button" class="th-btn" data-col="mos_display" data-label="MOS"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Installation</span><button type="button" class="th-btn" data-col="install_display" data-label="Installation"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Integration</span><button type="button" class="th-btn" data-col="integ_display" data-label="Integration"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>ATP Approved</span><button type="button" class="th-btn" data-col="atp_display" data-label="ATP Approved"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>GAP</span><button type="button" class="th-btn" data-col="gap_val" data-label="GAP"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span id="thDismantleOrSir">Dismantle</span><button type="button" class="th-btn" data-col="dismantle_col" data-label="Dismantle / SIR"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>ATP Status</span><button type="button" class="th-btn" data-col="milestone_status" data-label="ATP Status"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+              </tr>
+            </thead>
+            <tbody id="siteRows"><tr><td colspan="14" class="empty">Loading production data...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="footer"><span id="tableCount">0 records</span><span>Production data only</span></div>
+      </section>
+    </div>
+
+    <!-- SUB-TAB 2C: REVENUE -->
+    <div id="sub-revenue" class="hidden">
+      <section class="grid" style="margin-bottom:14px">
+        <div class="card kpi navy-exec" style="--accent:#fbbf24"><div class="label">Total Earned PO Amount (Revenue)</div><div class="value money" id="revTotalEarned">Rp 0</div><div class="sub" id="revTotalPoSub">Total PO Scope: Rp 0</div><div class="accent"></div></div>
+        <div class="card kpi navy-exec" style="--accent:#10b981"><div class="label">Regular SOW Earned PO</div><div class="value money" id="revRegular">Rp 0</div><div class="sub">Install 40% · Integ 20% · L1/SIR 20% · L4 20%</div><div class="accent"></div></div>
+        <div class="card kpi navy-exec" style="--accent:#38bdf8"><div class="label">Dismantle Drop Earned PO</div><div class="value money" id="revDismDrop">Rp 0</div><div class="sub">NE 30% · FE 30% · M-08b 40%</div><div class="accent"></div></div>
+        <div class="card kpi navy-exec" style="--accent:#34d399"><div class="label">Overall Achievement Rate</div><div class="value" id="revAchieveRate">0%</div><div class="sub" id="revRemainingSub">Remaining PO: Rp 0</div><div class="accent"></div></div>
+      </section>
+
+      <section class="two-eq" style="margin-bottom:14px">
+        <div class="card"><h3>Revenue Trend by Period &amp; Cumulative (Rp)</h3><div class="chartbox"><canvas id="revTrendChart"></canvas></div></div>
+        <div class="card"><h3>Revenue Breakdown by PO Category (Rp)</h3><div class="chartbox"><canvas id="revCatChart"></canvas></div></div>
+      </section>
+
+      <div class="sectionhead"><h2>TL Account Revenue Summary (Rupiah)</h2><small>Aggregated Earned PO Amount per TL Account</small></div>
+      <section class="card" style="padding:0">
+        <div class="tablewrap">
+          <table>
+            <thead class="navy-thead">
+              <tr>
+                <th>Rank</th>
+                <th>Delivery Region</th>
+                <th>TL Account</th>
+                <th>Company</th>
+                <th>PO Category</th>
+                <th class="num">Total Sites</th>
+                <th class="num">MOS Sites</th>
+                <th class="num">Total PO Amount (Rp)</th>
+                <th class="num">Total Earned PO (Rp)</th>
+                <th class="num">Achievement</th>
+              </tr>
+            </thead>
+            <tbody id="revRows"><tr><td colspan="10" class="empty">Loading data...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="footer"><span id="revCount">0 TL records</span><span>Currency formatted in Indonesian Rupiah (Rp)</span></div>
+      </section>
     </div>
   </div>
-  <section class="card" style="padding:0">
-    <div class="tablewrap">
-      <table>
-        <thead>
-          <tr>
-            <th><div class="th-flex"><span>Operator</span><button type="button" class="th-btn" data-col="operator" data-label="Operator" title="Dropdown Filter Operator"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>Delivery Region</span><button type="button" class="th-btn" data-col="region" data-label="Delivery Region" title="Dropdown Filter Delivery Region"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>Site ID</span><button type="button" class="th-btn" data-col="site_id" data-label="Site ID" title="Dropdown Filter Site ID"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>DU Name</span><button type="button" class="th-btn" data-col="du_name" data-label="DU Name" title="Dropdown Filter DU Name"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>SOW</span><button type="button" class="th-btn" data-col="sow" data-label="SOW" title="Dropdown Filter SOW"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>MOS</span><button type="button" class="th-btn" data-col="mos_display" data-label="MOS" title="Dropdown Filter MOS"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>Installation</span><button type="button" class="th-btn" data-col="install_display" data-label="Installation" title="Dropdown Filter Installation"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>Integration</span><button type="button" class="th-btn" data-col="integ_display" data-label="Integration" title="Dropdown Filter Integration"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>ATP Approved</span><button type="button" class="th-btn" data-col="atp_display" data-label="ATP Approved" title="Dropdown Filter ATP Approved"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>GAP</span><button type="button" class="th-btn" data-col="gap_val" data-label="GAP" title="Dropdown Filter GAP"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span id="thDismantleOrSir">Dismantle</span><button type="button" class="th-btn" data-col="dismantle_col" data-label="Dismantle / SIR" title="Dropdown Filter Dismantle"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-            <th><div class="th-flex"><span>ATP Status</span><button type="button" class="th-btn" data-col="milestone_status" data-label="ATP Status" title="Dropdown Filter ATP Status"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg><svg viewBox="0 0 16 16"><path d="M3 6l5 5 5-5H3z"/></svg></button></div></th>
-          </tr>
-        </thead>
-        <tbody id="siteRows"><tr><td colspan="12" class="empty">Loading production data...</td></tr></tbody>
-      </table>
-    </div>
-    <div class="footer"><span id="tableCount">0 records</span><span>Production data only · No demo records</span></div>
-  </section>
 
-  <p class="smallmuted" style="margin:18px 3px">Data source: XL SMART South Sumatera, XL SMART Central Sumatera, and Telkomsel South Sumatera tracker sheets. Metrics are calculated from imported source records. Verify milestone definitions before operational sign-off.</p>
+  <p class="smallmuted" style="margin:18px 3px">Data source: XL SMART South Sumatera, XL SMART Central Sumatera, Telkomsel South Sumatera, and TL Master sheets. Verify milestone definitions before operational sign-off.</p>
 </main>
 
+<!-- Popover Filter Column -->
 <div class="col-popover" id="colPopover">
   <div class="pop-title" id="popTitle">Filter Column</div>
-  <div class="pop-sort">
-    <button type="button" id="popSortAsc">Sort A → Z</button>
-    <button type="button" id="popSortDesc">Sort Z → A</button>
-  </div>
-  <label class="pop-item" style="font-weight:700;border-bottom:1px solid #edf0f5;padding-bottom:6px">
-    <input type="checkbox" id="popSelectAll" checked>
-    <span>(Select All)</span>
-  </label>
+  <div class="pop-sort"><button type="button" id="popSortAsc">Sort A → Z</button><button type="button" id="popSortDesc">Sort Z → A</button></div>
+  <label class="pop-item" style="font-weight:700;border-bottom:1px solid #edf0f5;padding-bottom:6px"><input type="checkbox" id="popSelectAll" checked><span>(Select All)</span></label>
   <div class="pop-list" id="popList"></div>
-  <div class="pop-actions">
-    <button type="button" class="pop-clear" id="popClear">Clear</button>
-    <button type="button" class="pop-apply" id="popApply">Apply</button>
-  </div>
+  <div class="pop-actions"><button type="button" class="pop-clear" id="popClear">Clear</button><button type="button" class="pop-apply" id="popApply">Apply</button></div>
 </div>
 
 <!-- Modal Detail Site -->
-<div class="modal" id="detailModal">
-  <div class="modalbox">
-    <div class="modalhead">
-      <h2 id="detailTitle">Site Details</h2>
-      <button class="btn secondary" id="closeModal">Close</button>
-    </div>
-    <div class="detailgrid" id="detailGrid"></div>
-  </div>
-</div>
+<div class="modal" id="detailModal"><div class="modalbox"><div class="modalhead"><h2 id="detailTitle">Site Details</h2><button class="btn secondary" id="closeModal">Close</button></div><div class="detailgrid" id="detailGrid"></div></div></div>
 
 <!-- Modal Login Admin -->
 <div class="modal" id="authModal">
   <div class="modalbox sm">
-    <div class="modalhead">
-      <h2>Admin Authentication</h2>
-      <button class="btn secondary" id="closeAuthModal">Close</button>
-    </div>
+    <div class="modalhead"><h2>Admin Authentication</h2><button class="btn secondary" id="closeAuthModal">Close</button></div>
     <p class="smallmuted" style="margin-top:8px">Sign in with an Administrator account to unlock database Upload &amp; Replace access.</p>
     <form class="auth-form" id="authForm">
       <input id="adminEmail" type="email" placeholder="Admin email" required>
@@ -838,9 +575,7 @@ tbody tr:hover{background:#f4f9ff}
 <!-- Modal Konfirmasi Replace Database -->
 <div class="modal" id="confirmUploadModal">
   <div class="modalbox sm">
-    <div class="modalhead">
-      <h2>Confirm Database Update</h2>
-    </div>
+    <div class="modalhead"><h2>Confirm Database Update</h2></div>
     <p id="confirmUploadText" style="margin:14px 0;color:var(--ink);line-height:1.5"></p>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
       <button class="btn secondary" id="cancelUploadBtn" type="button">Cancel</button>
@@ -854,17 +589,27 @@ const TABLE='dashboard_sites';
 const DEFAULT_SUPABASE_URL='https://zqghezguaaeumseurunr.supabase.co';
 const DEFAULT_SUPABASE_KEY='sb_publishable_ld_COq336GHWR5y5qAdRow_vYlxPI_0';
 let sb=null,user=null,isAdmin=false,allRows=[],filteredRows=[],detailMatchedRows=[],charts={};
+let tlMasterMap=new Map(); // key: lowercase tl_account -> {remark, company, region}
 let colSelections={},activeSort={col:'',dir:1},activePopCol='';
+let periodMode='monthly',tlStatusFilter='active';
+let lastProdAgg=[];
 
 const $=id=>document.getElementById(id);
 const clean=v=>v===null||v===undefined?'':String(v).trim();
 const esc=s=>clean(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const norm=s=>clean(s).toLowerCase().replace(/[\r\n]+/g,' ').replace(/\s+/g,' ').replace(/[^a-z0-9]/g,'');
 const valid=v=>{const x=clean(v).toLowerCase();return x!==''&&!['-','—','na','n/a','null','undefined','not yet','pending','open','ny','no','false','0'].includes(x)};
-const isExcludedUnassignedSow=v=>{
-  const s=clean(v).toLowerCase();
-  return !s||s==='unassigned'||s.startsWith('unassigned ')||s.startsWith('unassigned(')||s.includes('unassigned');
+const toNum=v=>{if(typeof v==='number')return isFinite(v)?v:0;const s=clean(v).replace(/[^0-9.\-]/g,'');const n=parseFloat(s);return isFinite(n)?n:0};
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const fmtRp=n=>'Rp '+Math.round(Number(n||0)).toLocaleString('id-ID');
+const fmtCompactRp=n=>{
+  const v=Number(n||0);
+  if(v>=1e9)return 'Rp '+(v/1e9).toFixed(2)+'M';
+  if(v>=1e6)return 'Rp '+(v/1e6).toFixed(1)+'Jt';
+  return fmtRp(v);
 };
+const pct=(a,b)=>b?`${(100*a/b).toFixed(1)}%`:'—';
+const isExcludedUnassignedSow=v=>{const s=clean(v).toLowerCase();return !s||s==='unassigned'||s.includes('unassigned')};
 const isDone=v=>{
   if(!valid(v))return false;
   if(v instanceof Date&&!isNaN(v))return true;
@@ -875,23 +620,25 @@ const isDone=v=>{
   return true;
 };
 
+function normalizePoCat(v){
+  const s=clean(v).toLowerCase();
+  if(!s)return 'Unassigned';
+  if(s.includes('site base')||s.includes('site based'))return 'Site Base';
+  if(s.includes('service package'))return 'Service Package';
+  return clean(v);
+}
+
 function asDateStr(v){
   if(!valid(v))return '';
-  if(v instanceof Date&&!isNaN(v)){
-    const y=v.getUTCFullYear(),m=String(v.getUTCMonth()+1).padStart(2,'0'),d=String(v.getUTCDate()).padStart(2,'0');
-    return `${y}-${m}-${d}`;
-  }
+  if(v instanceof Date&&!isNaN(v))return `${v.getUTCFullYear()}-${String(v.getUTCMonth()+1).padStart(2,'0')}-${String(v.getUTCDate()).padStart(2,'0')}`;
   if(typeof v==='number'&&v>20000&&v<80000&&window.XLSX?.SSF){
     const d=XLSX.SSF.parse_date_code(Math.floor(v));
     if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
   }
   const s=clean(v);
   if(/^\d{5}(\.\d+)?$/.test(s)&&window.XLSX?.SSF){
-    const num=Number(s);
-    if(num>20000&&num<80000){
-      const d=XLSX.SSF.parse_date_code(Math.floor(num));
-      if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
-    }
+    const d=XLSX.SSF.parse_date_code(Math.floor(Number(s)));
+    if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
   }
   const iso=s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
   if(iso)return `${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;
@@ -899,59 +646,48 @@ function asDateStr(v){
   if(dmy){
     const yr=dmy[3].length===2?'20'+dmy[3]:dmy[3];
     const p1=Number(dmy[1]),p2=Number(dmy[2]);
-    const day=p1>12?p1:(p2>12?p2:p1);
-    const mon=p1>12?p2:(p2>12?p1:p2);
-    return `${yr}-${String(mon).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    return `${yr}-${String(p1>12?p2:p1).padStart(2,'0')}-${String(p1>12?p1:p2).padStart(2,'0')}`;
   }
   const d=new Date(s);
-  if(!isNaN(d)){
-    const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
-    return `${y}-${m}-${day}`;
+  return !isNaN(d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'';
+}
+
+function getPeriodLabel(isoDate, mode){
+  if(mode==='all')return 'All Time';
+  if(!isoDate)return 'No Date';
+  const d=new Date(isoDate+'T00:00:00');
+  if(isNaN(d))return 'No Date';
+  if(mode==='weekly'){
+    const start=new Date(d.getFullYear(),0,1);
+    const week=Math.ceil((((d-start)/86400000)+start.getDay()+1)/7);
+    return `${d.getFullYear()}-W${String(week).padStart(2,'0')}`;
   }
-  return '';
+  return isoDate.slice(0,7); // YYYY-MM
 }
 
 function hasDateValue(v){return Boolean(asDateStr(v))}
-function getMatchingFieldEntries(r,predicate){return Object.entries(r||{}).filter(([k])=>predicate(norm(k)))}
-
+function getMatchingFieldEntries(r,pred){return Object.entries(r||{}).filter(([k])=>pred(norm(k)))}
 function getAtpL4DateEntries(r){
-  const op=clean(r?.operator).toUpperCase();
-  const src=clean(r?.source_table).toLowerCase();
+  const op=clean(r?.operator).toUpperCase(),src=clean(r?.source_table).toLowerCase();
   const isTsel=op.includes('TELKOMSEL')||op.includes('TSEL')||src.includes('tsel');
   return getMatchingFieldEntries(r,k=>{
     if(k.includes('l1')||k.includes('l2')||k.includes('l3'))return false;
-    if(isTsel){
-      return k.includes('m10')||k.includes('atp');
-    }
-    return k.includes('l4')||k==='atpdate'||k==='atpapproveddate';
+    return isTsel?(k.includes('m10')||k.includes('atp')):(k.includes('l4')||k==='atpdate'||k==='atpapproveddate');
   });
 }
-
-function getAtpL1DateEntries(r){
-  return getMatchingFieldEntries(r,k=>{
-    if(k.includes('l2')||k.includes('l3')||k.includes('l4'))return false;
-    return k.includes('l1')&&(k.includes('atp')||k.includes('m10'));
-  });
-}
-
-function isFinalAtpApproved(r){return getAtpL4DateEntries(r).some(([,val])=>hasDateValue(val))}
-function isAtpL1Approved(r){return getAtpL1DateEntries(r).some(([,val])=>hasDateValue(val)||isDone(val))}
-function getFinalAtpRaw(r){for(const [,val] of getAtpL4DateEntries(r)){if(hasDateValue(val))return val}return ''}
-function getAtpL1Date(r){for(const [,val] of getAtpL1DateEntries(r)){const dt=asDateStr(val);if(dt)return dt}return ''}
-function getM08bDate(r){for(const [,val] of getMatchingFieldEntries(r,k=>k.includes('08b'))){const dt=asDateStr(val);if(dt)return dt}return ''}
-function getM09SirDate(r){for(const [,val] of getMatchingFieldEntries(r,k=>k.includes('09')||k.includes('sir'))){const dt=asDateStr(val);if(dt)return dt}return ''}
-
+function getAtpL1DateEntries(r){return getMatchingFieldEntries(r,k=>!k.includes('l2')&&!k.includes('l3')&&!k.includes('l4')&&k.includes('l1')&&(k.includes('atp')||k.includes('m10')))}
+function isFinalAtpApproved(r){return getAtpL4DateEntries(r).some(([,v])=>hasDateValue(v))}
+function isAtpL1Approved(r){return getAtpL1DateEntries(r).some(([,v])=>hasDateValue(v)||isDone(v))}
+function getFinalAtpRaw(r){for(const [,v] of getAtpL4DateEntries(r)){if(hasDateValue(v))return v}return ''}
+function getM08bDate(r){for(const [,v] of getMatchingFieldEntries(r,k=>k.includes('08b'))){const dt=asDateStr(v);if(dt)return dt}return ''}
+function getM09SirDate(r){for(const [,v] of getMatchingFieldEntries(r,k=>k.includes('09')||k.includes('sir'))){const dt=asDateStr(v);if(dt)return dt}return ''}
 function getCategoryValue(r){
   if(clean(r.category))return clean(r.category);
-  const catEntry=getMatchingFieldEntries(r,k=>k==='category'||(k.includes('category')&&!k.includes('dismantle'))).find(([,val])=>clean(val)!=='');
-  if(catEntry)return clean(catEntry[1]);
-  if(clean(r.overview))return clean(r.overview);
-  return '';
+  const f=getMatchingFieldEntries(r,k=>k==='category'||(k.includes('category')&&!k.includes('dismantle')&&!k.includes('po'))).find(([,v])=>clean(v)!=='');
+  return f?clean(f[1]):(clean(r.overview)||'');
 }
-
-function normalizeOperator(opRaw, sourceTableRaw){
-  const op=clean(opRaw).toUpperCase();
-  const src=clean(sourceTableRaw).toLowerCase();
+function normalizeOperator(opRaw,srcRaw){
+  const op=clean(opRaw).toUpperCase(),src=clean(srcRaw).toLowerCase();
   if(op.includes('TELKOMSEL')||op.includes('TSEL')||src.includes('tsel'))return 'TELKOMSEL';
   if(op.includes('XL')||src.includes('xl'))return 'XL SMART';
   return clean(opRaw)||'Unassigned';
@@ -962,89 +698,81 @@ function normalizeViewRow(r){
   let regionVal=clean(r.delivery_region)||clean(r.region_group)||clean(r.region)||'';
   if(!regionVal&&operatorVal==='TELKOMSEL')regionVal='South Sumatera';
   if(!regionVal)regionVal='Unassigned';
-
   const sowVal=clean(r.sow)||clean(r.detail_sow)||'Unassigned';
   const siteIdVal=clean(r.du_id)||clean(r.customer_site_id)||clean(r.site_id)||clean(r.source_id)||'';
   const duNameVal=clean(r.du_name)||clean(r.project_name)||'';
   const mosRaw=r.mos_status??r.mos_date??r.m_04_mos;
   const instRaw=r.installation_status??r.installation_date??r.m_05_installation_completed??r.m_05_installation_complated;
   const integRaw=r.integration_status??r.integration_date??r.m_06a_integration??r.m_06_integrated;
-  const mosDone=isDone(mosRaw);
-  const atpDone=isFinalAtpApproved(r);
-  const atpL1Done=isAtpL1Approved(r);
+  const mosDone=isDone(mosRaw),installDone=isDone(instRaw),integDone=isDone(integRaw);
+  const atpDone=isFinalAtpApproved(r),atpL1Done=isAtpL1Approved(r);
   const atpRaw=atpDone?getFinalAtpRaw(r):'';
-  const m08DateStr=getM08bDate(r);
-  const m08Done=Boolean(m08DateStr);
-  const m09DateStr=getM09SirDate(r);
-  const m09Done=Boolean(m09DateStr);
+  const m08DateStr=getM08bDate(r),m08Done=Boolean(m08DateStr);
+  const m09DateStr=getM09SirDate(r),m09Done=Boolean(m09DateStr);
+  const dismNeDone=isDone(r.dismantle_ne),dismFeDone=isDone(r.dismantle_fe);
 
   const rawDismCat=clean(r.dismantle_category)||clean(r.dismantle_status)||'';
   const dismNorm=rawDismCat.toLowerCase();
-  const isDismKeep=dismNorm.includes('keep');
-  const isDismDrop=dismNorm.includes('drop');
+  const isDismKeep=dismNorm.includes('keep'),isDismDrop=dismNorm.includes('drop');
   const isDismScope=isDismKeep||isDismDrop||norm(sowVal).includes('dismantle');
   const dismCat=rawDismCat||(m08Done?'Dated':'—');
 
   const atpStat=clean(r.milestone_status)||clean(r.milestone_status_atp)||clean(r.atp_status)||(atpDone?'ATP Approved':'Pending');
-  const gapVal=(mosDone&&!atpDone)?1:0;
-  const catRaw=getCategoryValue(r);
+  const hasAnyAtpSub=operatorVal==='TELKOMSEL'?m09Done:atpL1Done;
+  const sortDate=asDateStr(atpRaw)||asDateStr(m09DateStr)||asDateStr(integRaw)||asDateStr(instRaw)||asDateStr(mosRaw)||asDateStr(r.source_updated_at)||'';
 
-  const hasAnyAtpSubmission=operatorVal==='TELKOMSEL'?m09Done:atpL1Done;
-  const isAtpSubmittedOpen=!atpDone&&hasAnyAtpSubmission;
-  const isNotSubmittedAtp=mosDone&&!atpDone&&!hasAnyAtpSubmission;
+  const tlAccount=clean(r.tl_account)||'Unassigned';
+  const tlKey=tlAccount.toLowerCase();
+  const masterRec=tlMasterMap.get(tlKey);
+  const tlStatus=masterRec?clean(masterRec.remark).toLowerCase():(tlAccount==='Unassigned'?'unassigned':'active');
+  const companyVal=clean(r.company)||(masterRec?.company)||'Unassigned';
+  const poCatVal=normalizePoCat(r.po_category);
+
+  // PO Amount with fallback when TOTAL PO AMOUNT is empty
+  const totalPoCol=toNum(r.total_po_amount??r.po_amount);
+  const compSum=toNum(r.amount_posp_convertion)+toNum(r.amount_po_sp)+toNum(r.amount_po_sb);
+  const poAmount=totalPoCol>0?totalPoCol:compSum;
+
+  // Weighted Earned PO calculation
+  let eInst=0,eInteg=0,eL1=0,eL4=0,eNe=0,eFe=0,eM08=0;
+  if(isDismDrop){
+    if(dismNeDone)eNe=poAmount*0.30;
+    if(dismFeDone)eFe=poAmount*0.30;
+    if(m08Done)eM08=poAmount*0.40;
+  }else{
+    if(installDone)eInst=poAmount*0.40;
+    if(integDone)eInteg=poAmount*0.20;
+    if(operatorVal==='TELKOMSEL'?m09Done:atpL1Done)eL1=poAmount*0.20;
+    if(atpDone)eL4=poAmount*0.20;
+  }
+  const earnedPo=eInst+eInteg+eL1+eL4+eNe+eFe+eM08;
 
   return {
     ...r,
-    operator:operatorVal,
-    region:regionVal,
-    sow:sowVal,
-    site_id:siteIdVal,
-    du_name:duNameVal,
-    category:catRaw,
-    category_norm:catRaw.toLowerCase(),
-    mos_done:mosDone,
-    install_done:isDone(instRaw),
-    integ_done:isDone(integRaw),
-    atp_done:atpDone,
-    atp_l1_done:atpL1Done,
-    atp_submitted_open:isAtpSubmittedOpen,
-    not_submitted_atp:isNotSubmittedAtp,
-    m08_done:m08Done,
-    m09_done:m09Done,
-    dism_keep:isDismKeep,
-    dism_drop:isDismDrop,
-    dism_scope:isDismScope,
-    gap_val:gapVal,
-    atp_l1_display:getAtpL1Date(r)||'—',
-    m08_date_display:m08DateStr||'—',
-    m09_date_display:m09DateStr||'—',
+    operator:operatorVal,region:regionVal,sow:sowVal,site_id:siteIdVal,du_name:duNameVal,
+    tl_account:tlAccount,tl_key:tlKey,tl_status:tlStatus,company:companyVal,po_category:poCatVal,
+    po_amount:poAmount,e_inst:eInst,e_integ:eInteg,e_l1:eL1,e_l4:eL4,e_ne:eNe,e_fe:eFe,e_m08:eM08,
+    e_dism_drop:eNe+eFe+eM08,earned_po:earnedPo,
+    category:getCategoryValue(r),category_norm:getCategoryValue(r).toLowerCase(),
+    mos_done:mosDone,install_done:installDone,integ_done:integDone,atp_done:atpDone,atp_l1_done:atpL1Done,
+    atp_submitted_open:!atpDone&&hasAnyAtpSub,not_submitted_atp:mosDone&&!atpDone&&!hasAnyAtpSub,
+    m08_done:m08Done,m09_done:m09Done,dism_keep:isDismKeep,dism_drop:isDismDrop,dism_scope:isDismScope,
+    gap_val:(mosDone&&!atpDone)?1:0,
+    m08_date_display:m08DateStr||'—',m09_date_display:m09DateStr||'—',
     mos_display:asDateStr(mosRaw)||clean(mosRaw)||'—',
     install_display:asDateStr(instRaw)||clean(instRaw)||'—',
     integ_display:asDateStr(integRaw)||clean(integRaw)||'—',
     atp_display:atpDone?(asDateStr(atpRaw)||clean(atpRaw)||'—'):'—',
-    dismantle_category:dismCat,
-    milestone_status:atpStat,
-    sort_date:asDateStr(r.source_updated_at)||asDateStr(atpRaw)||asDateStr(m09DateStr)||asDateStr(integRaw)||asDateStr(instRaw)||asDateStr(mosRaw)||''
+    dismantle_category:dismCat,milestone_status:atpStat,sort_date:sortDate
   };
 }
 
-function setStatus(t,good=true){
-  const el=$('filterCount');
-  if(el){el.textContent=t;el.className='status '+(good?'good':'bad')}
-}
-
-function askConfirmation(message){
-  return new Promise(resolve=>{
-    $('confirmUploadText').textContent=message;
-    $('confirmUploadModal').classList.add('show');
-    const cleanup=(ans)=>{
-      $('confirmUploadModal').classList.remove('show');
-      $('proceedUploadBtn').onclick=null;
-      $('cancelUploadBtn').onclick=null;
-      resolve(ans);
-    };
-    $('proceedUploadBtn').onclick=()=>cleanup(true);
-    $('cancelUploadBtn').onclick=()=>cleanup(false);
+function setStatus(t,good=true){const el=$('filterCount');if(el){el.textContent=t;el.className='status '+(good?'good':'bad')}}
+function askConfirmation(msg){
+  return new Promise(res=>{
+    $('confirmUploadText').textContent=msg;$('confirmUploadModal').classList.add('show');
+    const done=a=>{$('confirmUploadModal').classList.remove('show');$('proceedUploadBtn').onclick=null;$('cancelUploadBtn').onclick=null;res(a)};
+    $('proceedUploadBtn').onclick=()=>done(true);$('cancelUploadBtn').onclick=()=>done(false);
   });
 }
 
@@ -1054,279 +782,134 @@ async function connect(){
     const {data,error}=await sb.auth.getSession();
     if(!error)user=data.session?.user||null;
     await checkAdmin();
-    const pill=$('connectionPill');
-    if(pill){pill.textContent='CONNECTED';pill.style.background='#16845f'}
+    $('connectionPill').textContent='CONNECTED';$('connectionPill').style.background='#16845f';
     await loadData();
     subscribe();
   }catch(e){
     setStatus('Connection failed: '+e.message,false);
-    const pill=$('connectionPill');
-    if(pill){pill.textContent='CONNECTION ERROR';pill.style.background=''}
+    $('connectionPill').textContent='CONNECTION ERROR';
   }
 }
 
 function updateAuthUI(){
-  const uploadEl=$('uploadControl');
-  const loginBtn=$('openAuthBtn');
-  const logoutBtn=$('logoutBtn');
-  if(user && isAdmin){
-    uploadEl?.classList.remove('hidden');
-    loginBtn?.classList.add('hidden');
-    logoutBtn?.classList.remove('hidden');
-    logoutBtn.textContent=`Logout (${user.email})`;
+  if(user&&isAdmin){
+    $('uploadControl').classList.remove('hidden');$('openAuthBtn').classList.add('hidden');
+    $('logoutBtn').classList.remove('hidden');$('logoutBtn').textContent=`Logout (${user.email})`;
   }else{
-    uploadEl?.classList.add('hidden');
-    loginBtn?.classList.remove('hidden');
-    logoutBtn?.classList.add('hidden');
+    $('uploadControl').classList.add('hidden');$('openAuthBtn').classList.remove('hidden');$('logoutBtn').classList.add('hidden');
   }
 }
-
 async function checkAdmin(){
   if(!sb||!user){isAdmin=false;updateAuthUI();return false}
   const {data,error}=await sb.from('dashboard_admins').select('user_id').eq('user_id',user.id).maybeSingle();
-  isAdmin=!error&&!!data;
-  updateAuthUI();
-  return isAdmin;
+  isAdmin=!error&&!!data;updateAuthUI();return isAdmin;
 }
 
-function pickField(rawRow, candidates){
-  const entries=Object.entries(rawRow||{});
-  for(const cand of candidates){
-    const target=norm(cand);
-    const found=entries.find(([k])=>norm(k)===target);
-    if(found&&valid(found[1]))return found[1];
-  }
-  for(const cand of candidates){
-    const target=norm(cand);
-    const found=entries.find(([k])=>norm(k).includes(target));
-    if(found&&valid(found[1]))return found[1];
-  }
+function pickField(raw,cands){
+  const entries=Object.entries(raw||{});
+  for(const c of cands){const t=norm(c);const f=entries.find(([k])=>norm(k)===t);if(f&&valid(f[1]))return f[1]}
+  for(const c of cands){const t=norm(c);const f=entries.find(([k])=>norm(k).includes(t));if(f&&valid(f[1]))return f[1]}
   return '';
 }
 
-function pickCategoryField(rawRow){
-  const entries=Object.entries(rawRow||{});
-  const exact=entries.find(([k])=>norm(k)==='category'||norm(k)==='overview');
-  if(exact&&valid(exact[1]))return clean(exact[1]);
-  const partial=entries.find(([k])=>{
-    const nk=norm(k);
-    return (nk.includes('category')&&!nk.includes('dismantle'))||nk.includes('overview');
-  });
-  return partial&&valid(partial[1])?clean(partial[1]):'';
-}
-
-function pickAtpL1Date(rawRow){
-  const entries=Object.entries(rawRow||{});
-  for(const [k,v] of entries){
-    const nk=norm(k);
-    if(nk.includes('l1')&&!nk.includes('l2')&&!nk.includes('l3')&&!nk.includes('l4')&&valid(v)){
-      const dt=asDateStr(v);
-      if(dt)return dt;
-    }
-  }
-  return null;
-}
-
-function pickAtpL4Date(rawRow, targetTable){
-  const entries=Object.entries(rawRow||{});
-  if(targetTable==='tracker_tsel'){
-    for(const [k,v] of entries){
-      const nk=norm(k);
-      if((nk.includes('m10')||nk.includes('atpapproved'))&&!nk.includes('status')&&valid(v)){
-        const dt=asDateStr(v);
-        if(dt)return dt;
-      }
-    }
-    return null;
-  }
-  for(const [k,v] of entries){
-    const nk=norm(k);
-    if(nk.includes('l4')&&!nk.includes('l1')&&!nk.includes('l2')&&!nk.includes('l3')&&valid(v)){
-      const dt=asDateStr(v);
-      if(dt)return dt;
-    }
-  }
-  return null;
-}
-
 async function handleExcelUpload(e){
-  const file=e.target.files?.[0];
-  if(!file)return;
-  if(!sb)return alert('Supabase is not connected.');
-  if(!user || !isAdmin){
-    e.target.value='';
-    return alert('Access denied: Please sign in as Admin to upload data.');
-  }
-
+  const file=e.target.files?.[0];if(!file)return;
+  if(!sb||!user||!isAdmin){e.target.value='';return alert('Admin access required.')}
   try{
     setStatus(`Reading ${file.name}...`,true);
-    const buffer=await file.arrayBuffer();
-    const wb=XLSX.read(buffer,{type:'array',cellDates:false});
+    const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});
 
-    const sheetToTable={
-      'tracker xls-ss':'tracker_xl_ss',
-      'tracker xls-cs':'tracker_xl_cs',
-      'tracker tsel':'tracker_tsel'
-    };
-
-    const sheetsToProcess=wb.SheetNames.filter(name=>Boolean(sheetToTable[clean(name).toLowerCase()]));
-    if(!sheetsToProcess.length){
-      setStatus('Error: Sheets "Tracker XLS-SS", "TRACKER XLS-CS", or "Tracker TSEL" not found.',false);
-      return;
+    // 1. Optional TL Master sheet sync
+    const tlSheetName=wb.SheetNames.find(n=>norm(n)==='tlmaster');
+    if(tlSheetName){
+      const rawTl=XLSX.utils.sheet_to_json(wb.Sheets[tlSheetName],{defval:''});
+      const tlItems=rawTl.map(r=>({
+        tl_account:clean(pickField(r,['tl_account','tl account'])),
+        delivery_region:clean(pickField(r,['delivery_region','delivery region'])),
+        company:clean(pickField(r,['company'])),
+        remark:clean(pickField(r,['remark','status'])).toLowerCase()||'active'
+      })).filter(x=>x.tl_account);
+      if(tlItems.length){
+        try{await sb.from('tl_master').upsert(tlItems,{onConflict:'tl_account'})}catch(_){}
+      }
     }
+
+    const sheetToTable={'tracker xls-ss':'tracker_xl_ss','tracker xls-cs':'tracker_xl_cs','tracker tsel':'tracker_tsel'};
+    const sheets=wb.SheetNames.filter(n=>Boolean(sheetToTable[clean(n).toLowerCase()]));
+    if(!sheets.length)return setStatus('Error: Required tracker sheets not found.',false);
 
     const grouped={tracker_tsel:new Map(),tracker_xl_cs:new Map(),tracker_xl_ss:new Map()};
     let skipped=0;
-
-    for(const sheetName of sheetsToProcess){
-      const ws=wb.Sheets[sheetName];
-      const rawRows=XLSX.utils.sheet_to_json(ws,{defval:''});
-      const targetTable=sheetToTable[clean(sheetName).toLowerCase()];
-
+    for(const sName of sheets){
+      const rawRows=XLSX.utils.sheet_to_json(wb.Sheets[sName],{defval:''});
+      const tbl=sheetToTable[clean(sName).toLowerCase()];
       rawRows.forEach(raw=>{
         const duId=clean(pickField(raw,['du_id','du id']));
-        const regionRaw=clean(pickField(raw,['delivery_region','delivery region','region_group','region']));
+        const reg=clean(pickField(raw,['delivery_region','delivery region','region_group','region']));
+        const sow=clean(pickField(raw,['sow','detail_sow']));
+        if(!valid(duId)||!valid(reg)||isExcludedUnassignedSow(sow)){skipped++;return}
 
-        if(!valid(duId) || !valid(regionRaw)){
-          skipped++;
-          return;
-        }
+        const totPo=toNum(pickField(raw,['total po amount','total_po_amount','po amount']));
+        const posp=toNum(pickField(raw,['amount posp convertion','amount_posp_convertion']));
+        const poSp=toNum(pickField(raw,['amount po sp','amount_po_sp']));
+        const poSb=toNum(pickField(raw,['amount po sb','amount_po_sb']));
+        const effPo=totPo>0?totPo:(posp+poSp+poSb);
 
-        const sowRaw=clean(pickField(raw,['sow','detail_sow','detail sow']));
-        if(isExcludedUnassignedSow(sowRaw)){skipped++;return;}
-
-        const opRaw=clean(pickField(raw,['operator','op']));
-        const defaultOperator=targetTable==='tracker_tsel'?'TELKOMSEL':'XL SMART';
-        const atpL1Date=pickAtpL1Date(raw);
-        const atpL4Date=pickAtpL4Date(raw,targetTable);
-
-        const record={
-          du_id:duId,
-          customer_site_id:clean(pickField(raw,['customer_site_id','customer site id','site_id','site id'])),
-          operator:opRaw||defaultOperator,
-          delivery_region:regionRaw,
-          region_group:regionRaw,
-          sow:sowRaw,
-          du_name:clean(pickField(raw,['du_name','du name','project_name','project name'])),
-          category:pickCategoryField(raw),
-          mos_date:asDateStr(pickField(raw,['mos_date','m-04 mos','m-04','m04','mos']))||null,
-          installation_date:asDateStr(pickField(raw,['installation_date','m-05 installation complated','m-05 installation completed','m-05','m05','installation']))||null,
-          integration_date:asDateStr(pickField(raw,['integration_date','m-06a integration','m-06 integrated','m-06a','m06a','m-06','m06','integration']))||null,
-          m09_sir:asDateStr(pickField(raw,['m_09_sir_approved','m-09 sir approved','m09 sir approved','m-09','m09','sir approved']))||null,
-          atp_l1:atpL1Date,
-          atp_l4:atpL4Date,
-          m08b:asDateStr(pickField(raw,['m08b','m-08b','dismantle_date','dismantle']))||null,
-          dismantle_category:clean(pickField(raw,['dismantle_category','dismantle category','dismantle_status'])),
-          milestone_status:clean(pickField(raw,['milestone_status_atp','milestone status atp','milestone_status','milestone status'])),
+        grouped[tbl].set(duId,{
+          du_id:duId,du_name:clean(pickField(raw,['du_name','du name'])),sow,
+          category:clean(pickField(raw,['category','overview'])),delivery_region:reg,
+          tl_account:clean(pickField(raw,['tl account','tl_account'])),
+          company:clean(pickField(raw,['company','subcontractor'])),
+          po_category:normalizePoCat(pickField(raw,['po category','po_category'])),
+          po_amount:effPo,
+          mos_date:asDateStr(pickField(raw,['m-04 mos','m-04','m04','mos']))||null,
+          installation_date:asDateStr(pickField(raw,['m-05 installation complated','m-05 installation completed','m-05','m05']))||null,
+          integration_date:asDateStr(pickField(raw,['m-06a integration','m-06 integrated','m-06a','m-06']))||null,
+          m09_sir:asDateStr(pickField(raw,['m-09 sir approved','m_09_sir_approved','m-09','sir approved']))||null,
+          atp_l1:asDateStr(pickField(raw,['m-10 atp approved (l1)','m-10 atp apv l1','l1']))||null,
+          atp_l4:tbl==='tracker_tsel'?asDateStr(pickField(raw,['m-10 atp approved','m-10'])):asDateStr(pickField(raw,['m-10 atp approved (l4)','m-10 atp apv (l4)','l4'])),
+          dismantle_category:clean(pickField(raw,['dismantle category','dismantle_category'])),
+          dismantle_ne:asDateStr(pickField(raw,['dismantle ne','dismantle_ne']))||null,
+          dismantle_fe:asDateStr(pickField(raw,['dismantle fe','dismantle_fe']))||null,
+          m08b:asDateStr(pickField(raw,['m-08b aproved','m-08b','m08b']))||null,
+          milestone_status:clean(pickField(raw,['milestone status atp','milestone status','milestone_status'])),
           source_updated_at:new Date().toISOString()
-        };
-
-        grouped[targetTable].set(duId,record);
+        });
       });
     }
 
-    const totalValid=Object.values(grouped).reduce((acc,mp)=>acc+mp.size,0);
-    if(!totalValid)return setStatus(`No valid rows found (skipped ${skipped} incomplete rows).`,false);
-
-    const confirmReplace=await askConfirmation(
-      `Found ${totalValid.toLocaleString()} valid rows (${skipped} empty/incomplete rows skipped). Existing database records will be cleared and replaced with this file. Proceed?`
-    );
-    if(!confirmReplace){
-      applyFilters();
-      return;
-    }
-
-    setStatus(`Replacing ${totalValid.toLocaleString()} records in Supabase (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size})...`,true);
+    const totalValid=Object.values(grouped).reduce((a,m)=>a+m.size,0);
+    if(!totalValid)return setStatus('No valid rows found.',false);
+    if(!(await askConfirmation(`Found ${fmt(totalValid)} valid rows (${skipped} skipped). Replace database data?`)))return applyFilters();
 
     for(const [tbl,mp] of Object.entries(grouped)){
-      const {error:truncErr}=await sb.rpc('truncate_tracker_table',{target_table:tbl});
-      if(truncErr)throw new Error(`Failed clearing ${tbl}: ${truncErr.message}`);
-
+      const {error:trErr}=await sb.rpc('truncate_tracker_table',{target_table:tbl});
+      if(trErr)throw new Error(`${tbl}: ${trErr.message}`);
       const items=[...mp.values()].map(rec=>{
-        if(tbl==='tracker_tsel'){
-          return{
-            du_id:rec.du_id,
-            du_name:rec.du_name||null,
-            sow:rec.sow||null,
-            category:rec.category||null,
-            delivery_region:rec.delivery_region,
-            m_04_mos:rec.mos_date||null,
-            m_05_installation_complated:rec.installation_date||null,
-            m_06_integrated:rec.integration_date||null,
-            m_09_sir_approved:rec.m09_sir||null,
-            m_10_atp_approved:rec.atp_l4||null,
-            milestone_status:rec.milestone_status||null,
-            source_updated_at:rec.source_updated_at
-          };
-        }
-        if(tbl==='tracker_xl_ss'){
-          return{
-            du_id:rec.du_id,
-            du_name:rec.du_name||null,
-            sow:rec.sow||null,
-            category:rec.category||null,
-            delivery_region:rec.delivery_region,
-            m_04_mos:rec.mos_date||null,
-            m_05_installation_complated:rec.installation_date||null,
-            m_06a_integration:rec.integration_date||null,
-            m_10_atp_approved_l1:rec.atp_l1||null,
-            m_10_atp_approved_l4:rec.atp_l4||null,
-            dismantle_category:rec.dismantle_category||null,
-            m_08b_aproved:rec.m08b||null,
-            milestone_status_atp:rec.milestone_status||null,
-            source_updated_at:rec.source_updated_at
-          };
-        }
-        return{
-          du_id:rec.du_id,
-          du_name:rec.du_name||null,
-          sow:rec.sow||null,
-          category:rec.category||null,
-          delivery_region:rec.delivery_region,
-          m_04_mos:rec.mos_date||null,
-          m_05_installation_completed:rec.installation_date||null,
-          m_06a_integration:rec.integration_date||null,
-          m_10_atp_approved_l1:rec.atp_l1||null,
-          m_10_atp_apv_l4:rec.atp_l4||null,
-          dismantle_category:rec.dismantle_category||null,
-          m_08b:rec.m08b||null,
-          milestone_status:rec.milestone_status||null,
-          source_updated_at:rec.source_updated_at
-        };
+        if(tbl==='tracker_tsel')return{du_id:rec.du_id,du_name:rec.du_name||null,sow:rec.sow||null,category:rec.category||null,delivery_region:rec.delivery_region,tl_account:rec.tl_account||null,company:rec.company||null,po_category:rec.po_category||null,po_amount:rec.po_amount||0,m_04_mos:rec.mos_date,m_05_installation_complated:rec.installation_date,m_06_integrated:rec.integration_date,m_09_sir_approved:rec.m09_sir,m_10_atp_approved:rec.atp_l4,milestone_status:rec.milestone_status||null,source_updated_at:rec.source_updated_at};
+        if(tbl==='tracker_xl_ss')return{du_id:rec.du_id,du_name:rec.du_name||null,sow:rec.sow||null,category:rec.category||null,delivery_region:rec.delivery_region,tl_account:rec.tl_account||null,company:rec.company||null,po_category:rec.po_category||null,po_amount:rec.po_amount||0,m_04_mos:rec.mos_date,m_05_installation_complated:rec.installation_date,m_06a_integration:rec.integration_date,m_10_atp_approved_l1:rec.atp_l1,m_10_atp_approved_l4:rec.atp_l4,dismantle_category:rec.dismantle_category||null,dismantle_ne:rec.dismantle_ne,dismantle_fe:rec.dismantle_fe,m_08b_aproved:rec.m08b,milestone_status_atp:rec.milestone_status||null,source_updated_at:rec.source_updated_at};
+        return{du_id:rec.du_id,du_name:rec.du_name||null,sow:rec.sow||null,category:rec.category||null,delivery_region:rec.delivery_region,tl_account:rec.tl_account||null,company:rec.company||null,po_category:rec.po_category||null,po_amount:rec.po_amount||0,m_04_mos:rec.mos_date,m_05_installation_completed:rec.installation_date,m_06a_integration:rec.integration_date,m_10_atp_approved_l1:rec.atp_l1,m_10_atp_apv_l4:rec.atp_l4,dismantle_category:rec.dismantle_category||null,dismantle_ne:rec.dismantle_ne,dismantle_fe:rec.dismantle_fe,m_08b:rec.m08b,milestone_status:rec.milestone_status||null,source_updated_at:rec.source_updated_at};
       });
-      if(!items.length)continue;
-
-      const chunkSize=500;
-      for(let i=0;i<items.length;i+=chunkSize){
-        let chunk=items.slice(i,i+chunkSize);
-        let {error}=await sb.from(tbl).insert(chunk);
-        if(error&&(error.message.includes('m_09_sir_approved')||error.message.includes('category')||error.message.includes('m_10_atp_approved_l1'))){
-          const fallbackChunk=chunk.map(row=>{
-            const copy={...row};
-            if(error.message.includes('m_09_sir_approved'))delete copy.m_09_sir_approved;
-            if(error.message.includes('category'))delete copy.category;
-            if(error.message.includes('m_10_atp_approved_l1'))delete copy.m_10_atp_approved_l1;
-            return copy;
-          });
-          const retry=await sb.from(tbl).insert(fallbackChunk);
-          error=retry.error;
-        }
+      for(let i=0;i<items.length;i+=500){
+        const chunk=items.slice(i,i+500);
+        const {error}=await sb.from(tbl).insert(chunk);
         if(error)throw new Error(`${tbl}: ${error.message}`);
       }
     }
-
     await loadData();
-    setStatus(`Replaced with ${totalValid.toLocaleString()} records (SS: ${grouped.tracker_xl_ss.size}, CS: ${grouped.tracker_xl_cs.size}, TSEL: ${grouped.tracker_tsel.size}; skipped: ${skipped}).`,true);
-  }catch(err){
-    console.error('Upload failed:',err);
-    setStatus('Upload failed: '+err.message,false);
-  }finally{
-    e.target.value='';
-  }
+    setStatus(`Successfully replaced ${fmt(totalValid)} records.`,true);
+  }catch(err){setStatus('Upload failed: '+err.message,false)}finally{e.target.value=''}
 }
 
 async function loadData(){
   if(!sb)return;
+  // Load TL Master (if table exists in Supabase)
+  tlMasterMap=new Map();
+  try{
+    const {data:tm}=await sb.from('tl_master').select('*');
+    if(tm&&tm.length){tm.forEach(x=>tlMasterMap.set(clean(x.tl_account).toLowerCase(),x))}
+  }catch(_){}
+
   let rows=[],from=0,step=1000;
   while(true){
     const {data,error}=await sb.from(TABLE).select('*').range(from,from+step-1);
@@ -1337,50 +920,20 @@ async function loadData(){
     from+=step;
   }
 
-  const catMap=new Map();
-  const l1Map=new Map();
-  const dismCatMap=new Map();
+  // Enrich extra fields from source tables safely
+  const extraMap=new Map();
   for(const srcTbl of ['tracker_xl_ss','tracker_xl_cs','tracker_tsel']){
     try{
-      const selCols=srcTbl==='tracker_tsel'
-        ?'du_id, category, m_09_sir_approved'
-        :'du_id, category, m_10_atp_approved_l1, dismantle_category';
-      const {data:srcData}=await sb.from(srcTbl).select(selCols);
-      if(srcData&&srcData.length){
-        const sirMap=srcTbl==='tracker_tsel'?new Map(srcData.map(x=>[clean(x.du_id),x.m_09_sir_approved])):null;
-        srcData.forEach(x=>{
-          const id=clean(x.du_id);
-          if(clean(x.category))catMap.set(id,clean(x.category));
-          if(clean(x.m_10_atp_approved_l1))l1Map.set(id,clean(x.m_10_atp_approved_l1));
-          if(clean(x.dismantle_category))dismCatMap.set(id,clean(x.dismantle_category));
-        });
-        if(sirMap){
-          rows=rows.map(r=>{
-            const id=clean(r.du_id);
-            if(!r.m_09_sir_approved&&sirMap.has(id)&&sirMap.get(id)){
-              return{...r,m_09_sir_approved:sirMap.get(id)};
-            }
-            return r;
-          });
-        }
-      }
+      const {data:sd}=await sb.from(srcTbl).select('*');
+      if(sd)sd.forEach(x=>extraMap.set(clean(x.du_id),x));
     }catch(_){}
   }
+  rows=rows.map(r=>{
+    const ex=extraMap.get(clean(r.du_id))||{};
+    return {...ex,...r,tl_account:r.tl_account||ex.tl_account,company:r.company||ex.company,po_category:r.po_category||ex.po_category,po_amount:r.po_amount??ex.po_amount,dismantle_ne:r.dismantle_ne||ex.dismantle_ne,dismantle_fe:r.dismantle_fe||ex.dismantle_fe,category:r.category||ex.category,m_09_sir_approved:r.m_09_sir_approved||ex.m_09_sir_approved,m_10_atp_approved_l1:r.m_10_atp_approved_l1||ex.m_10_atp_approved_l1,dismantle_category:r.dismantle_category||ex.dismantle_category};
+  });
 
-  if(catMap.size||l1Map.size||dismCatMap.size){
-    rows=rows.map(r=>{
-      const id=clean(r.du_id);
-      const patch={};
-      if(!clean(r.category)&&catMap.has(id))patch.category=catMap.get(id);
-      if(!clean(r.m_10_atp_approved_l1)&&l1Map.has(id))patch.m_10_atp_approved_l1=l1Map.get(id);
-      if(!clean(r.dismantle_category)&&dismCatMap.has(id))patch.dismantle_category=dismCatMap.get(id);
-      return Object.keys(patch).length?{...r,...patch}:r;
-    });
-  }
-
-  allRows=rows
-    .map(normalizeViewRow)
-    .filter(r=>!isExcludedUnassignedSow(r.sow));
+  allRows=rows.map(normalizeViewRow).filter(r=>!isExcludedUnassignedSow(r.sow));
   populateFilters();
   applyFilters();
   $('lastUpdated').textContent='Last update: '+new Date().toLocaleString();
@@ -1389,684 +942,382 @@ async function loadData(){
 function subscribe(){
   if(!sb)return;
   if(typeof sb.removeAllChannels==='function')sb.removeAllChannels();
-  ['tracker_tsel','tracker_xl_cs','tracker_xl_ss'].forEach(tbl=>{
-    sb.channel('live-'+tbl).on('postgres_changes',{event:'*',schema:'public',table:tbl},()=>loadData()).subscribe();
-  });
+  ['tracker_tsel','tracker_xl_cs','tracker_xl_ss'].forEach(t=>sb.channel('live-'+t).on('postgres_changes',{event:'*',schema:'public',table:t},()=>loadData()).subscribe());
 }
 
 function populateFilters(){
-  const fill=(id,values,label)=>{
-    const el=$(id);if(!el)return;
-    const old=el.value;
-    el.innerHTML=`<option value="">${label}</option>`+[...new Set(values.filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');
-    el.value=old;
-  };
+  const fill=(id,vals,lbl)=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML=`<option value="">${lbl}</option>`+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');el.value=old};
   fill('regionFilter',allRows.map(r=>r.region),'All Regions');
-  fill('sowFilter',allRows.map(r=>r.sow).filter(s=>!isExcludedUnassignedSow(s)),'All SOW');
+  fill('sowFilter',allRows.map(r=>r.sow),'All SOW');
+  fill('perfCompanyFilter',allRows.map(r=>r.company),'All Companies');
+  fill('perfTlFilter',allRows.map(r=>r.tl_account),'All TL Accounts');
+  fill('perfPoCatFilter',allRows.map(r=>r.po_category),'All PO Categories');
 }
 
 function applyFilters(){
-  const op=$('operatorFilter').value;
+  const op=$('operatorFilter').value,sow=$('sowFilter').value,from=$('dateFrom').value,to=$('dateTo').value;
   let reg=$('regionFilter').value;
-  if(op==='TELKOMSEL'&&reg==='Central Sumatera'){
-    $('regionFilter').value='';
-    reg='';
-  }
-  const sow=$('sowFilter').value,from=$('dateFrom').value,to=$('dateTo').value;
+  if(op==='TELKOMSEL'&&reg==='Central Sumatera'){$('regionFilter').value='';reg=''}
   filteredRows=allRows.filter(r=>!isExcludedUnassignedSow(r.sow)&&(!op||r.operator===op)&&(!reg||r.region===reg)&&(!sow||r.sow===sow)&&(!from||!r.sort_date||r.sort_date>=from)&&(!to||!r.sort_date||r.sort_date<=to));
-  $('filterCount').textContent=filteredRows.length.toLocaleString()+' records';
+  $('filterCount').textContent=fmt(filteredRows.length)+' records';
   $('filterCount').className='status';
   $('scopeLabel').textContent=[op||'All operators',reg||'All regions',sow||'All SOW'].join(' · ');
-  renderDashboard();
+  renderAll();
 }
 
-function pct(a,b){return b?`${(100*a/b).toFixed(1)}%`:'—'}
-function fmt(n){return Number(n||0).toLocaleString('en-US')}
-
 function aggregate(rows){
-  const mos=rows.filter(r=>r.mos_done).length;
-  const install=rows.filter(r=>r.install_done).length;
-  const integ=rows.filter(r=>r.integ_done).length;
-  const atp=rows.filter(r=>r.atp_done).length;
-  const atpSubmittedOpen=rows.filter(r=>r.atp_submitted_open).length;
-  const notSubmittedAtp=rows.filter(r=>r.not_submitted_atp).length;
-  const m08=rows.filter(r=>r.m08_done).length;
-  const m09=rows.filter(r=>r.m09_done).length;
-
-  const dismKeepRows=rows.filter(r=>r.dism_keep);
-  const dismDropRows=rows.filter(r=>r.dism_drop);
-  const dismScopeRows=rows.filter(r=>r.dism_scope);
-  const dismKeepTotal=dismKeepRows.length;
-  const dismKeepClosed=dismKeepRows.filter(r=>r.m08_done).length;
-  const dismKeepOpen=Math.max(0,dismKeepTotal-dismKeepClosed);
-  const dismDropTotal=dismDropRows.length;
-  const dismDropClosed=dismDropRows.filter(r=>r.m08_done).length;
-  const dismDropOpen=Math.max(0,dismDropTotal-dismDropClosed);
-  const dismScopeTotal=dismScopeRows.length;
-  const dismScopeClosed=dismScopeRows.filter(r=>r.m08_done).length;
-  const dismGapOpen=Math.max(0,dismScopeTotal-dismScopeClosed);
-
-  const gap=Math.max(0,mos-atp);
-  const remainingBacklog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('backlog')).length;
-  const remainingFrontlog=rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('frontlog')).length;
-
+  const mos=rows.filter(r=>r.mos_done).length,install=rows.filter(r=>r.install_done).length,integ=rows.filter(r=>r.integ_done).length,atp=rows.filter(r=>r.atp_done).length;
+  const dk=rows.filter(r=>r.dism_keep),dd=rows.filter(r=>r.dism_drop),ds=rows.filter(r=>r.dism_scope);
+  const dkC=dk.filter(r=>r.m08_done).length,ddC=dd.filter(r=>r.m08_done).length,dsC=ds.filter(r=>r.m08_done).length;
   return{
-    total:rows.length,mos,install,integ,atp,atpSubmittedOpen,notSubmittedAtp,
-    gap,progress:mos?atp/mos:0,m08,m09,
-    dismKeepTotal,dismKeepClosed,dismKeepOpen,
-    dismDropTotal,dismDropClosed,dismDropOpen,
-    dismScopeTotal,dismScopeClosed,dismGapOpen,
-    remainingBacklog,remainingFrontlog
+    total:rows.length,mos,install,integ,atp,gap:Math.max(0,mos-atp),
+    atpSubmittedOpen:rows.filter(r=>r.atp_submitted_open).length,notSubmittedAtp:rows.filter(r=>r.not_submitted_atp).length,
+    m08:rows.filter(r=>r.m08_done).length,m09:rows.filter(r=>r.m09_done).length,
+    dismKeepTotal:dk.length,dismKeepClosed:dkC,dismKeepOpen:dk.length-dkC,
+    dismDropTotal:dd.length,dismDropClosed:ddC,dismDropOpen:dd.length-ddC,
+    dismScopeTotal:ds.length,dismScopeClosed:dsC,dismGapOpen:ds.length-dsC,
+    remainingBacklog:rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('backlog')).length,
+    remainingFrontlog:rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('frontlog')).length
   };
 }
 
-function renderChart(key, canvasId, config){
-  const ctx=$(canvasId);if(!ctx)return;
-  if(charts[key])charts[key].destroy();
-  charts[key]=new Chart(ctx,config);
-}
+function renderChart(key,id,cfg){const c=$(id);if(!c)return;if(charts[key])charts[key].destroy();charts[key]=new Chart(c,cfg)}
 
-// Custom 3D Extruded Bevel & Highlight Plugin for Donut Chart
 const donut3dPlugin={
   id:'donut3dPlugin',
   beforeDatasetDraw(chart){
     if(chart.config.type!=='doughnut')return;
-    const {ctx}=chart;
-    const meta=chart.getDatasetMeta(0);
-    if(!meta||!meta.data||!meta.data.length)return;
-
-    const depth=10;
+    const {ctx}=chart,meta=chart.getDatasetMeta(0);if(!meta?.data?.length)return;
     ctx.save();
-    for(let layer=depth;layer>=1;layer--){
+    for(let l=9;l>=1;l--){
       meta.data.forEach((arc,i)=>{
-        const props=arc.getProps(['x','y','startAngle','endAngle','innerRadius','outerRadius'],true);
-        ctx.beginPath();
-        ctx.arc(props.x,props.y+layer,props.outerRadius,props.startAngle,props.endAngle);
-        ctx.arc(props.x,props.y+layer,props.innerRadius,props.endAngle,props.startAngle,true);
-        ctx.closePath();
-        ctx.fillStyle=i===0?'#065f46':'#94a3b8';
-        ctx.fill();
+        const p=arc.getProps(['x','y','startAngle','endAngle','innerRadius','outerRadius'],true);
+        ctx.beginPath();ctx.arc(p.x,p.y+l,p.outerRadius,p.startAngle,p.endAngle);ctx.arc(p.x,p.y+l,p.innerRadius,p.endAngle,p.startAngle,true);ctx.closePath();
+        ctx.fillStyle='rgba(15,23,42,0.12)';ctx.fill();
       });
     }
-    ctx.restore();
-  },
-  afterDatasetDraw(chart){
-    if(chart.config.type!=='doughnut')return;
-    const {ctx}=chart;
-    const meta=chart.getDatasetMeta(0);
-    if(!meta||!meta.data||!meta.data.length)return;
-
-    const firstArc=meta.data[0].getProps(['x','y','innerRadius','outerRadius'],true);
-    const midR=(firstArc.innerRadius+firstArc.outerRadius)/2;
-    ctx.save();
-    const grad=ctx.createLinearGradient(firstArc.x,firstArc.y-firstArc.outerRadius,firstArc.x,firstArc.y+firstArc.outerRadius);
-    grad.addColorStop(0,'rgba(255,255,255,0.42)');
-    grad.addColorStop(0.5,'rgba(255,255,255,0.0)');
-    grad.addColorStop(1,'rgba(15,23,42,0.18)');
-    ctx.beginPath();
-    ctx.arc(firstArc.x,firstArc.y,midR,0,Math.PI*2);
-    ctx.lineWidth=(firstArc.outerRadius-firstArc.innerRadius)*0.92;
-    ctx.strokeStyle=grad;
-    ctx.stroke();
     ctx.restore();
   }
 };
 
-function renderApprovalAndSowProgress(a){
-  const approved=a.atp;
-  const total=a.total;
-  const remaining=Math.max(0,total-approved);
-  const pctVal=total?Math.round((approved/total)*100):0;
-
-  if($('donutPct'))$('donutPct').textContent=`${pctVal}%`;
-  if($('donutAtpCount'))$('donutAtpCount').textContent=fmt(approved);
-  if($('donutGapCount'))$('donutGapCount').textContent=fmt(a.gap);
-  if($('donutTotalCount'))$('donutTotalCount').textContent=fmt(total);
-
-  renderChart('approval','approvalChart',{
-    type:'doughnut',
-    plugins:[donut3dPlugin],
-    data:{
-      labels:['Approved (ATP)','Remaining Sites'],
-      datasets:[{
-        data:total?[approved,remaining]:[0,1],
-        backgroundColor:['#10b981','#dbe4f0'],
-        borderColor:['#059669','#cbd5e1'],
-        borderWidth:1.5,
-        hoverOffset:5
-      }]
-    },
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      layout:{padding:{top:4,bottom:12,left:4,right:4}},
-      cutout:'68%',
-      plugins:{
-        legend:{display:false},
-        tooltip:{enabled:total>0}
-      }
-    }
-  });
-
-  const listEl=$('sowProgressList');
-  if(!listEl)return;
-  const validRows=filteredRows.filter(r=>!isExcludedUnassignedSow(r.sow));
-  if(!validRows.length){
-    listEl.innerHTML='<div class="smallmuted">No records available.</div>';
-    return;
-  }
-
-  const groups={};
-  validRows.forEach(r=>{
-    const regShort=clean(r.region).replace(/\s+sumatera$/i,'').trim();
-    const label=regShort&&regShort!=='Unassigned'?`${r.sow} (${regShort})`:r.sow;
-    (groups[label]??=[]).push(r);
-  });
-
-  listEl.innerHTML=Object.entries(groups)
-    .filter(([label])=>!isExcludedUnassignedSow(label))
-    .map(([label,rows])=>{
-      const isDismantle=norm(label).includes('dismantle');
-      const done=isDismantle?rows.filter(r=>r.m08_done).length:rows.filter(r=>r.atp_done).length;
-      const denom=isDismantle?rows.length:(rows.filter(r=>r.mos_done).length||rows.length);
-      const ratio=denom?Math.min(100,(done/denom)*100):0;
-      const pctText=Number.isInteger(ratio)?`${ratio}%`:`${ratio.toFixed(1)}%`;
-      const barColor=ratio>=90?'#10b981':'#f59e0b';
-      return `
-        <div class="sow-item">
-          <div class="sow-item-head">
-            <span>${esc(label)}</span>
-            <span>${pctText}</span>
-          </div>
-          <div class="sow-bar-bg">
-            <div class="sow-bar-fill" style="width:${ratio.toFixed(1)}%;background:${barColor}"></div>
-          </div>
-        </div>
-      `;
-    }).join('');
-}
-
-function renderSmartInsights(a){
-  const opVal=$('operatorFilter').value;
-  const milestoneLabel=opVal==='TELKOMSEL'
-    ?'M-09 SIR Approved'
-    :(opVal==='XL SMART'?'M-10 ATP Approved L1':'M-10 ATP L1 / M-09 SIR');
-
-  // =========================================================================
-  // STEP 1: Deep Analysis — Unsubmitted ATP (M-10 ATP Approved L1 / M-09 SIR)
-  // =========================================================================
-  const unsubAtpRows=filteredRows.filter(r=>r.not_submitted_atp);
-  const unsubAtpPct=a.mos?((a.not_submitted_atp/a.mos)*100).toFixed(1):'0.0';
-  $('insightAtpPct').textContent=`${unsubAtpPct}% of MOS`;
-  $('insightUnsubAtp').textContent=`${fmt(a.not_submitted_atp)} Sites`;
-  $('insightUnsubAtpSubLabel').textContent=`Pending ${milestoneLabel}`;
-
-  const readyInteg=unsubAtpRows.filter(r=>r.integ_done).length;
-  const installedOnly=unsubAtpRows.filter(r=>!r.integ_done&&r.install_done).length;
-  const mosOnly=unsubAtpRows.filter(r=>!r.integ_done&&!r.install_done).length;
-
-  $('statAtpReady').textContent=fmt(readyInteg);
-  $('statAtpInstalled').textContent=fmt(installedOnly);
-  $('statAtpMosOnly').textContent=fmt(mosOnly);
-
-  if(unsubAtpRows.length){
-    const bySowAtp={};
-    const byRegAtp={};
-    unsubAtpRows.forEach(r=>{
-      bySowAtp[r.sow]=(bySowAtp[r.sow]||0)+1;
-      byRegAtp[r.region]=(byRegAtp[r.region]||0)+1;
-    });
-    const topSow=Object.entries(bySowAtp).sort((x,y)=>y[1]-x[1])[0];
-    const topReg=Object.entries(byRegAtp).sort((x,y)=>y[1]-x[1])[0];
-
-    $('insightUnsubAtpDetail').innerHTML=
-      `Out of <b>${fmt(a.mos)}</b> MOS sites, <b>${fmt(unsubAtpRows.length)}</b> sites have zero submission on <b>${milestoneLabel}</b>. ` +
-      `<b>${fmt(readyInteg)}</b> sites are already Integrated (ready for immediate submission), while <b>${fmt(installedOnly + mosOnly)}</b> are still in field execution. ` +
-      `Primary bottleneck: <b>${esc(topSow[0])}</b> (${fmt(topSow[1])} sites) in <b>${esc(topReg[0])}</b>.`;
-
-    $('insightUnsubAtpSug').innerHTML=
-      `<strong>Suggestion:</strong> Immediately batch-submit ${milestoneLabel} documents for the <b>${fmt(readyInteg)}</b> Integrated sites, prioritizing <b>${esc(topSow[0])}</b> in <b>${esc(topReg[0])}</b>.`;
-  }else{
-    $('insightUnsubAtpDetail').innerHTML=
-      `All <b>${fmt(a.mos)}</b> MOS sites have completed initial submission (<b>${milestoneLabel}</b>) or achieved final ATP closure.`;
-    $('insightUnsubAtpSug').innerHTML=
-      `<strong>Suggestion:</strong> Shift team focus to closing the remaining <b>${fmt(a.atpSubmittedOpen)}</b> open ATP submissions toward L4 / M-10 sign-off.`;
-  }
-
-  // =========================================================================
-  // STEP 2: Deep Analysis — Unsubmitted M-08b Dismantle
-  // =========================================================================
-  const unsubM08Rows=filteredRows.filter(r=>r.dism_scope&&!r.m08_done);
-  const m08GapPct=a.dismScopeTotal?((a.dismGapOpen/a.dismScopeTotal)*100).toFixed(1):'0.0';
-  $('insightM08Pct').textContent=`${m08GapPct}% Open GAP`;
-  $('insightUnsubM08').textContent=`${fmt(a.dismGapOpen)} Sites`;
-  $('insightUnsubM08SubLabel').textContent='Pending M-08b submission/approval';
-
-  $('statM08KeepOpen').textContent=fmt(a.dismKeepOpen);
-  $('statM08DropOpen').textContent=fmt(a.dismDropOpen);
-  $('statM08Closed').textContent=fmt(a.dismScopeClosed);
-
-  if(a.dismScopeTotal>0){
-    const byRegM08={};
-    unsubM08Rows.forEach(r=>{byRegM08[r.region]=(byRegM08[r.region]||0)+1});
-    const topM08Reg=Object.entries(byRegM08).sort((x,y)=>y[1]-x[1])[0];
-    const regNote=topM08Reg?` Highest backlog in <b>${esc(topM08Reg[0])}</b> (${fmt(topM08Reg[1])} sites).`:'';
-
-    $('insightUnsubM08Detail').innerHTML=
-      `Across <b>${fmt(a.dismScopeTotal)}</b> total dismantle scope sites (Keep: <b>${fmt(a.dismKeepTotal)}</b>, Drop: <b>${fmt(a.dismDropTotal)}</b>), ` +
-      `<b>${fmt(a.dismGapOpen)}</b> sites remain unclosed for <b>M-08b</b> (Keep Open: <b>${fmt(a.dismKeepOpen)}</b>, Drop Open: <b>${fmt(a.dismDropOpen)}</b>).${regNote}`;
-
-    const dominantCat=a.dismDropOpen>=a.dismKeepOpen
-      ?`Dismantle Drop (${fmt(a.dismDropOpen)} sites)`
-      :`Dismantle Keep (${fmt(a.dismKeepOpen)} sites)`;
-
-    $('insightUnsubM08Sug').innerHTML=
-      a.dismGapOpen>0
-        ?`<strong>Suggestion:</strong> Accelerate field handover BA &amp; warehouse return evidence for <b>${dominantCat}</b> to trigger M-08b approval.`
-        :`<strong>Suggestion:</strong> 100% of Dismantle Keep &amp; Drop sites have closed M-08b. Maintain documentation SLA.`;
-  }else{
-    $('insightUnsubM08Detail').textContent='No Dismantle Keep/Drop records found within the current filter selection.';
-    $('insightUnsubM08Sug').innerHTML='<strong>Suggestion:</strong> Verify the Dismantle Category column in source tracker sheets if dismantle scope applies.';
-  }
-
-  // =========================================================================
-  // STEP 3: Top 3 SOW Requiring Immediate Attention
-  // =========================================================================
-  const sowStats=[...new Set(filteredRows.map(r=>r.sow).filter(s=>!isExcludedUnassignedSow(s)))].map(sowName=>{
-    const sub=filteredRows.filter(r=>r.sow===sowName);
-    const ag=aggregate(sub);
-    const isDism=norm(sowName).includes('dismantle');
-    const pendingCount=isDism?ag.dismGapOpen:ag.gap;
-    const unsubCount=isDism?ag.dismGapOpen:ag.notSubmittedAtp;
-    const denom=isDism?ag.dismScopeTotal:ag.mos;
-    const done=isDism?ag.dismScopeClosed:ag.atp;
-    const progPct=denom?(done/denom)*100:100;
-    // Weighted priority score: high pending GAP + unsubmitted volume + low completion %
-    const priorityScore=(pendingCount*2.5)+(unsubCount*1.5)+(100-progPct);
-    return{sow:sowName,pendingCount,unsubCount,progPct,denom,done,priorityScore,isDism};
-  }).filter(x=>x.pendingCount>0||x.progPct<100);
-
-  const top3=[...sowStats].sort((x,y)=>y.priorityScore-x.priorityScore).slice(0,3);
-  const top3El=$('top3SowList');
-
-  if(top3.length){
-    top3El.innerHTML=top3.map((item,idx)=>`
-      <div class="top-sow-row">
-        <span class="top-sow-rank rank-${idx+1}">#${idx+1}</span>
-        <div class="top-sow-info">
-          <span class="top-sow-name" title="${esc(item.sow)}">${esc(item.sow)}</span>
-          <span class="top-sow-sub">Unsubmitted: ${fmt(item.unsubCount)} · Done: ${fmt(item.done)}/${fmt(item.denom)}</span>
-        </div>
-        <div class="top-sow-badge">
-          <span class="top-sow-gap">GAP ${fmt(item.pendingCount)}</span>
-          <span class="top-sow-pct">${item.progPct.toFixed(1)}%</span>
-        </div>
-      </div>
-    `).join('');
-
-    $('insightTopSowSug').innerHTML=
-      `<strong>Suggestion:</strong> Deploy a dedicated task force on Rank #1 <b>${esc(top3[0].sow)}</b> (GAP: <b>${fmt(top3[0].pendingCount)}</b>, Progress: <b>${top3[0].progPct.toFixed(1)}%</b>) for daily milestone clearance.`;
-  }else{
-    top3El.innerHTML='<div class="smallmuted" style="padding:12px 0">All active SOWs have achieved 100% milestone completion.</div>';
-    $('insightTopSowSug').innerHTML='<strong>Suggestion:</strong> All SOWs in this scope are complete; proceed with final project handover audit.';
-  }
-}
-
-function renderDashboard(){
-  const opVal=$('operatorFilter').value;
-  const isTselFilter=opVal==='TELKOMSEL';
+function renderAll(){
   const a=aggregate(filteredRows);
-
-  $('kTotal').textContent=fmt(a.total);
-  $('kMos').textContent=fmt(a.mos);
-  $('kInstall').textContent=fmt(a.install);
-  $('kIntegration').textContent=fmt(a.integ);
-  $('kAtp').textContent=fmt(a.atp);
-  $('kGap').textContent=fmt(a.gap);
+  const isTsel=$('operatorFilter').value==='TELKOMSEL';
+  $('kTotal').textContent=fmt(a.total);$('kMos').textContent=fmt(a.mos);$('kInstall').textContent=fmt(a.install);
+  $('kIntegration').textContent=fmt(a.integ);$('kAtp').textContent=fmt(a.atp);$('kGap').textContent=fmt(a.gap);
   $('kProgress').textContent=pct(a.atp,a.mos);
-
-  if(isTselFilter){
-    $('kDismantleLabel').textContent='M-09 SIR Approved';
-    $('kDismantle').textContent=fmt(a.m09);
-    $('kDismantleSub').textContent='Dated M-09 SIR milestone sites';
-    $('thDismantleOrSir').textContent='M-09 SIR Approved';
-  }else{
-    $('kDismantleLabel').textContent='M-08b Dismantle Approved';
-    $('kDismantle').textContent=fmt(a.m08);
-    $('kDismantleSub').textContent='Dated M-08b milestone sites';
-    $('thDismantleOrSir').textContent='Dismantle';
-  }
-
-  // Dismantle Keep & Dismantle Drop + GAP M-08b
+  $('kDismantleLabel').textContent=isTsel?'M-09 SIR Approved':'M-08b Dismantle Approved';
+  $('kDismantle').textContent=fmt(isTsel?a.m09:a.m08);
+  $('kDismantleSub').textContent=isTsel?'Dated M-09 SIR milestone sites':'Dated M-08b milestone sites';
+  $('thDismantleOrSir').textContent=isTsel?'M-09 SIR Approved':'Dismantle';
   $('kDismantleKeep').textContent=fmt(a.dismKeepTotal);
   $('kDismantleKeepSub').textContent=`Closed M-08b: ${fmt(a.dismKeepClosed)} · Open GAP: ${fmt(a.dismKeepOpen)}`;
-
   $('kDismantleDrop').textContent=fmt(a.dismDropTotal);
-  $('kDismantleDropSub').textContent=`Closed M-08b: ${fmt(a.dismDropClosed)} · Open GAP: ${fmt(a.dismDropOpen)}`;
-  $('kDismantleGapBadge').textContent=`GAP Unclosed M-08b: ${fmt(a.dismGapOpen)}`;
+  $('kDismantleDropSub').textContent=`Closed M-08b: ${fmt(a.dismDropClosed)} · Open Drop GAP: ${fmt(a.dismDropOpen)}`;
+  $('kDismantleGapBadge').textContent=`Total Unclosed M-08b (Keep+Drop): ${fmt(a.dismGapOpen)}`;
 
-  // Project Monitoring
   $('remainingBacklogCount').textContent=fmt(a.remainingBacklog);
   $('remainingFrontlogCount').textContent=fmt(a.remainingFrontlog);
   $('atpSubmittedOpenCount').textContent=fmt(a.atpSubmittedOpen);
-  if($('atpSubmittedOpenSub')){
-    if(opVal==='TELKOMSEL')$('atpSubmittedOpenSub').textContent='M-09 SIR Approved (Not Closed)';
-    else if(opVal==='XL SMART')$('atpSubmittedOpenSub').textContent='ATP Approved L1 (Not Closed)';
-    else $('atpSubmittedOpenSub').textContent='XLS: ATP L1 · TSEL: M-09 SIR (Not Closed)';
-  }
   $('notSubmittedAtpCount').textContent=fmt(a.notSubmittedAtp);
-  if($('notSubmittedAtpSub')){
-    if(opVal==='TELKOMSEL')$('notSubmittedAtpSub').textContent='MOS sites with no M-09 SIR / ATP yet';
-    else if(opVal==='XL SMART')$('notSubmittedAtpSub').textContent='MOS sites with no ATP L1 / L4 yet';
-    else $('notSubmittedAtpSub').textContent='MOS sites with no ATP / SIR submission yet';
-  }
 
-  // Weekly Trend Chart
-  const byWeek=new Map();
-  const addToWeek=(isoDate,field)=>{
-    if(!isoDate)return;
-    const d=new Date(isoDate+'T00:00:00');if(isNaN(d))return;
-    const weekStart=new Date(d);
-    weekStart.setDate(d.getDate()-d.getDay());
-    const lbl=weekStart.toISOString().slice(0,10);
-    if(!byWeek.has(lbl))byWeek.set(lbl,{mos:0,atp:0});
-    byWeek.get(lbl)[field]++;
-  };
-
-  filteredRows.forEach(r=>{
-    const mosDt=asDateStr(r.mos_date??r.mos_status??r.m_04_mos);
-    const atpDt=r.atp_done?asDateStr(getFinalAtpRaw(r)):'';
-    if(r.mos_done&&mosDt)addToWeek(mosDt,'mos');
-    if(r.atp_done&&atpDt)addToWeek(atpDt,'atp');
-  });
-
-  const weekLabels=[...byWeek.keys()].sort();
-  let cumMos=0,cumAtp=0;
-  const mosSeries=[];
-  const atpSeries=[];
-  const pctSeries=[];
-
-  weekLabels.forEach(k=>{
-    cumMos+=byWeek.get(k).mos;
-    cumAtp+=byWeek.get(k).atp;
-    mosSeries.push(cumMos);
-    atpSeries.push(cumAtp);
-    pctSeries.push(cumMos?Number(((cumAtp/cumMos)*100).toFixed(1)):0);
-  });
-
-  renderChart('trend','trendChart',{
-    type:'line',
-    data:{
-      labels:weekLabels,
-      datasets:[
-        {label:'Cumulative MOS',data:mosSeries,borderColor:'#12b8d5',backgroundColor:'#12b8d5',tension:.25,pointRadius:2,yAxisID:'yCount'},
-        {label:'Cumulative ATP',data:atpSeries,borderColor:'#16a477',backgroundColor:'#16a477',tension:.25,pointRadius:2,yAxisID:'yCount'},
-        {label:'Progress % (ATP/MOS)',data:pctSeries,borderColor:'#e68a1e',backgroundColor:'#e68a1e',tension:.25,pointRadius:2,yAxisID:'yPct'}
-      ]
-    },
-    options:{
-      responsive:true,
-      maintainAspectRatio:false,
-      scales:{
-        yCount:{type:'linear',position:'left',beginAtZero:true},
-        yPct:{type:'linear',position:'right',beginAtZero:true,max:100,ticks:{callback:v=>v+'%'},grid:{drawOnChartArea:false}}
-      }
-    }
-  });
-
-  renderApprovalAndSowProgress(a);
+  renderTrendAndDonut(a);
   renderSmartInsights(a);
   renderDetailTable();
+  renderProductivityAndRevenue();
 }
 
-function getColDisplayValue(r, col, isTselFilter){
-  if(col==='dismantle_col')return clean(isTselFilter?r.m09_date_display:r.dismantle_category)||'—';
+function renderTrendAndDonut(a){
+  const byWeek=new Map();
+  const add=(dt,f)=>{if(!dt)return;const d=new Date(dt+'T00:00:00');if(isNaN(d))return;d.setDate(d.getDate()-d.getDay());const k=d.toISOString().slice(0,10);if(!byWeek.has(k))byWeek.set(k,{mos:0,atp:0});byWeek.get(k)[f]++};
+  filteredRows.forEach(r=>{if(r.mos_done)add(asDateStr(r.mos_date??r.m_04_mos),'mos');if(r.atp_done)add(asDateStr(getFinalAtpRaw(r)),'atp')});
+  const lbls=[...byWeek.keys()].sort();let cm=0,ca=0;const ms=[],as=[],ps=[];
+  lbls.forEach(k=>{cm+=byWeek.get(k).mos;ca+=byWeek.get(k).atp;ms.push(cm);as.push(ca);ps.push(cm?Number((ca/cm*100).toFixed(1)):0)});
+  renderChart('trend','trendChart',{type:'line',data:{labels:lbls,datasets:[{label:'Cumulative MOS',data:ms,borderColor:'#12b8d5',tension:.25,pointRadius:2,yAxisID:'yC'},{label:'Cumulative ATP',data:as,borderColor:'#16a477',tension:.25,pointRadius:2,yAxisID:'yC'},{label:'Progress %',data:ps,borderColor:'#e68a1e',tension:.25,pointRadius:2,yAxisID:'yP'}]},options:{responsive:true,maintainAspectRatio:false,scales:{yC:{type:'linear',position:'left',beginAtZero:true},yP:{type:'linear',position:'right',beginAtZero:true,max:100,ticks:{callback:v=>v+'%'},grid:{drawOnChartArea:false}}}}});
+
+  $('donutPct').textContent=`${a.total?Math.round(a.atp/a.total*100):0}%`;
+  $('donutAtpCount').textContent=fmt(a.atp);$('donutGapCount').textContent=fmt(a.gap);$('donutTotalCount').textContent=fmt(a.total);
+  renderChart('approval','approvalChart',{type:'doughnut',plugins:[donut3dPlugin],data:{labels:['Approved (ATP)','Remaining'],datasets:[{data:a.total?[a.atp,Math.max(0,a.total-a.atp)]:[0,1],backgroundColor:['#10b981','#dbe4f0'],borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false}}}});
+
+  const grp={};filteredRows.forEach(r=>{const rs=clean(r.region).replace(/\s+sumatera$/i,'').trim();const k=rs&&rs!=='Unassigned'?`${r.sow} (${rs})`:r.sow;(grp[k]??=[]).push(r)});
+  $('sowProgressList').innerHTML=Object.entries(grp).map(([lbl,rs])=>{
+    const isD=norm(lbl).includes('dismantle');const done=isD?rs.filter(x=>x.m08_done).length:rs.filter(x=>x.atp_done).length;
+    const den=isD?rs.length:(rs.filter(x=>x.mos_done).length||rs.length);const ratio=den?Math.min(100,done/den*100):0;
+    return `<div><div class="sow-item-head"><span>${esc(lbl)}</span><span>${ratio.toFixed(1)}%</span></div><div class="sow-bar-bg"><div class="sow-bar-fill" style="width:${ratio}%;background:${ratio>=90?'#10b981':'#f59e0b'}"></div></div></div>`;
+  }).join('')||'<div class="smallmuted">No records available.</div>';
+}
+
+function renderSmartInsights(a){
+  const opVal=$('operatorFilter').value,mLbl=opVal==='TELKOMSEL'?'M-09 SIR Approved':(opVal==='XL SMART'?'M-10 ATP Approved L1':'M-10 ATP L1 / M-09 SIR');
+  const unsub=filteredRows.filter(r=>r.not_submitted_atp);
+  const ready=unsub.filter(r=>r.integ_done).length,inst=unsub.filter(r=>!r.integ_done&&r.install_done).length,mosO=unsub.filter(r=>!r.integ_done&&!r.install_done).length;
+  $('insightAtpPct').textContent=`${a.mos?(a.notSubmittedAtp/a.mos*100).toFixed(1):'0.0'}% of MOS`;
+  $('insightUnsubAtp').textContent=`${fmt(a.notSubmittedAtp)} Sites`;
+  $('insightUnsubAtpSubLabel').textContent=`Pending ${mLbl}`;
+  $('statAtpReady').textContent=fmt(ready);$('statAtpInstalled').textContent=fmt(inst);$('statAtpMosOnly').textContent=fmt(mosO);
+  if(unsub.length){
+    const bs={},br={};unsub.forEach(r=>{bs[r.sow]=(bs[r.sow]||0)+1;br[r.region]=(br[r.region]||0)+1});
+    const ts=Object.entries(bs).sort((x,y)=>y[1]-x[1])[0],tr=Object.entries(br).sort((x,y)=>y[1]-x[1])[0];
+    $('insightUnsubAtpDetail').innerHTML=`Out of <b>${fmt(a.mos)}</b> MOS sites, <b>${fmt(unsub.length)}</b> sites have zero submission on <b>${mLbl}</b>. <b>${fmt(ready)}</b> are Integrated (ready to submit). Primary bottleneck: <b>${esc(ts[0])}</b> (${fmt(ts[1])}) in <b>${esc(tr[0])}</b>.`;
+    $('insightUnsubAtpSug').innerHTML=`<strong>Suggestion:</strong> Batch-submit ${mLbl} for the <b>${fmt(ready)}</b> Integrated sites, prioritizing <b>${esc(ts[0])}</b>.`;
+  }else{
+    $('insightUnsubAtpDetail').innerHTML=`All <b>${fmt(a.mos)}</b> MOS sites have submitted ${mLbl} or closed ATP.`;
+    $('insightUnsubAtpSug').innerHTML=`<strong>Suggestion:</strong> Focus on closing the remaining <b>${fmt(a.atpSubmittedOpen)}</b> open submissions.`;
+  }
+
+  $('insightM08Pct').textContent=`${a.dismScopeTotal?(a.dismGapOpen/a.dismScopeTotal*100).toFixed(1):'0.0'}% Open GAP`;
+  $('insightUnsubM08').textContent=`${fmt(a.dismGapOpen)} Sites`;
+  $('statM08KeepOpen').textContent=fmt(a.dismKeepOpen);$('statM08DropOpen').textContent=fmt(a.dismDropOpen);$('statM08Closed').textContent=fmt(a.dismScopeClosed);
+  $('insightUnsubM08Detail').innerHTML=a.dismScopeTotal?`Total dismantle scope: <b>${fmt(a.dismScopeTotal)}</b> sites (Keep Open: <b>${fmt(a.dismKeepOpen)}</b>, Drop Open: <b>${fmt(a.dismDropOpen)}</b>).`:'No Dismantle Keep/Drop records in selection.';
+  $('insightUnsubM08Sug').innerHTML=a.dismGapOpen>0?`<strong>Suggestion:</strong> Expedite BA handover &amp; warehouse return for <b>${a.dismDropOpen>=a.dismKeepOpen?'Dismantle Drop':'Dismantle Keep'}</b> to close M-08b.`:`<strong>Suggestion:</strong> All dismantle sites closed M-08b.`;
+
+  const stats=[...new Set(filteredRows.map(r=>r.sow))].map(s=>{
+    const ag=aggregate(filteredRows.filter(r=>r.sow===s)),isD=norm(s).includes('dismantle');
+    const pending=isD?ag.dismGapOpen:ag.gap,un=isD?ag.dismGapOpen:ag.notSubmittedAtp;
+    const den=isD?ag.dismScopeTotal:ag.mos,dn=isD?ag.dismScopeClosed:ag.atp,p=den?dn/den*100:100;
+    return{sow:s,pending,un,p,den,dn,score:(pending*2.5)+(un*1.5)+(100-p)};
+  }).filter(x=>x.pending>0||x.p<100).sort((x,y)=>y.score-x.score).slice(0,3);
+  $('top3SowList').innerHTML=stats.length?stats.map((it,i)=>`<div class="top-sow-row"><span class="top-sow-rank rank-${i+1}">#${i+1}</span><div class="top-sow-info"><span class="top-sow-name">${esc(it.sow)}</span><span class="top-sow-sub">Unsubmitted: ${fmt(it.un)} · Done: ${fmt(it.dn)}/${fmt(it.den)}</span></div><div class="top-sow-badge"><span class="top-sow-gap">GAP ${fmt(it.pending)}</span><span class="top-sow-pct">${it.p.toFixed(1)}%</span></div></div>`).join(''):'<div class="smallmuted">All SOWs 100% complete.</div>';
+  $('insightTopSowSug').innerHTML=stats.length?`<strong>Suggestion:</strong> Assign daily task force to Rank #1 <b>${esc(stats[0].sow)}</b> (GAP ${fmt(stats[0].pending)}).`:`<strong>Suggestion:</strong> Proceed with final handover audit.`;
+}
+
+function renderProductivityAndRevenue(){
+  const compF=$('perfCompanyFilter').value,tlF=$('perfTlFilter').value,poCatF=$('perfPoCatFilter').value;
+  let perfRows=filteredRows.filter(r=>(!compF||r.company===compF)&&(!tlF||r.tl_account===tlF)&&(!poCatF||r.po_category===poCatF));
+
+  // Count Active TL Accounts accurately from tl_master (fallback to non-resign)
+  const activeTlSet=new Set();
+  perfRows.forEach(r=>{if(r.tl_account!=='Unassigned'&&r.tl_status==='active')activeTlSet.add(r.tl_key)});
+  const totalMos=perfRows.filter(r=>r.mos_done).length;
+  const totalEarned=perfRows.reduce((s,r)=>s+r.earned_po,0);
+  const totalPoScope=perfRows.reduce((s,r)=>s+r.po_amount,0);
+  const totReg=perfRows.reduce((s,r)=>s+(r.e_inst+r.e_integ+r.e_l1+r.e_l4),0);
+  const totDism=perfRows.reduce((s,r)=>s+r.e_dism_drop,0);
+
+  // Filter table display if "Active Only" selected (KPI Revenue totals still reflect full scope)
+  const tableRows=tlStatusFilter==='active'?perfRows.filter(r=>r.tl_status==='active'):perfRows;
+
+  // Group for Productivity table
+  const map=new Map();
+  tableRows.forEach(r=>{
+    const per=getPeriodLabel(r.sort_date,periodMode);
+    const key=[r.region,r.tl_account,r.company,r.po_category,per].join('||');
+    if(!map.has(key))map.set(key,{region:r.region,tl:r.tl_account,tlStatus:r.tl_status,company:r.company,poCat:r.po_category,period:per,sites:0,mos:0,eInst:0,eInteg:0,eL1:0,eL4:0,eDism:0,poTot:0,earned:0});
+    const g=map.get(key);
+    g.sites++;if(r.mos_done)g.mos++;
+    g.eInst+=r.e_inst;g.eInteg+=r.e_integ;g.eL1+=r.e_l1;g.eL4+=r.e_l4;g.eDism+=r.e_dism_drop;
+    g.poTot+=r.po_amount;g.earned+=r.earned_po;
+  });
+  lastProdAgg=[...map.values()].sort((a,b)=>b.earned-a.earned);
+
+  // KPI Productivity
+  $('pActiveTl').textContent=fmt(activeTlSet.size);
+  $('pActiveTlSub').textContent=tlMasterMap.size?`Synced with TL Master (${tlMasterMap.size} total)`:'Derived from tracker TL Account';
+  $('pTotalSites').textContent=fmt(perfRows.length);
+  $('pMosSitesSub').textContent=`MOS Completed: ${fmt(totalMos)}`;
+  const avgDen=activeTlSet.size||1;
+  $('pAvgPo').textContent=fmtRp(totalEarned/avgDen);
+  $('pTotalEarnedSub').textContent=`Total Earned: ${fmtCompactRp(totalEarned)}`;
+  const topRec=lastProdAgg[0];
+  $('pTopTl').textContent=topRec?topRec.tl:'—';
+  $('pTopTlSub').textContent=topRec?`${topRec.company} · ${fmtRp(topRec.earned)}`:'—';
+
+  // Render Productivity Table
+  $('prodCount').textContent=`${fmt(lastProdAgg.length)} grouped rows`;
+  $('prodRows').innerHTML=lastProdAgg.length?lastProdAgg.map((g,i)=>{
+    const rank=i+1;
+    const rankBadge=rank===1?`<span class="medal gold">1</span>`:rank===2?`<span class="medal silver">2</span>`:rank===3?`<span class="medal bronze">3</span>`:rank;
+    const chip=g.tlStatus==='resign'?`<span class="status-chip resign">RESIGN</span>`:(g.tlStatus==='active'?`<span class="status-chip active">ACT</span>`:'');
+    return `<tr>
+      <td>${rankBadge}</td>
+      <td>${esc(g.region)}</td>
+      <td><b>${esc(g.tl)}</b>${chip}</td>
+      <td>${esc(g.company)}</td>
+      <td><span class="tag">${esc(g.poCat)}</span></td>
+      <td>${esc(g.period)}</td>
+      <td class="num">${fmt(g.mos)}</td>
+      <td class="num">${fmtRp(g.eInst)}</td>
+      <td class="num">${fmtRp(g.eInteg)}</td>
+      <td class="num">${fmtRp(g.eL1)}</td>
+      <td class="num">${fmtRp(g.eL4)}</td>
+      <td class="num">${fmtRp(g.eDism)}</td>
+      <td class="num"><b>${fmtRp(g.earned)}</b></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="13" class="empty">No matching TL productivity records.</td></tr>';
+
+  // Top 10 TL Horizontal Bar Chart
+  const tlAgg={};
+  tableRows.forEach(r=>{tlAgg[r.tl_account]=(tlAgg[r.tl_account]||0)+r.earned_po});
+  const top10=Object.entries(tlAgg).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  renderChart('topTl','topTlChart',{
+    type:'bar',
+    data:{labels:top10.map(x=>x[0]),datasets:[{label:'Earned PO (Rp)',data:top10.map(x=>x[1]),backgroundColor:top10.map((_,i)=>i===0?'#e68a1e':'#18325e'),borderRadius:6}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmtRp(c.raw)}}},scales:{x:{ticks:{callback:v=>fmtCompactRp(v)}}}}
+  });
+
+  // Milestone Contribution Doughnut
+  const mSum=[
+    perfRows.reduce((s,r)=>s+r.e_inst,0),
+    perfRows.reduce((s,r)=>s+r.e_integ,0),
+    perfRows.reduce((s,r)=>s+r.e_l1,0),
+    perfRows.reduce((s,r)=>s+r.e_l4,0),
+    totDism
+  ];
+  renderChart('mPie','milestonePieChart',{
+    type:'doughnut',
+    data:{labels:['Install (40%)','Integ (20%)','ATP L1/SIR (20%)','M-10 ATP (20%)','Dismantle Drop'],datasets:[{data:mSum,backgroundColor:['#3478f6','#12b8d5','#e68a1e','#10b981','#64748b']}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)}`}}}}
+  });
+
+  // ==================== REVENUE SUB-TAB ====================
+  $('revTotalEarned').textContent=fmtRp(totalEarned);
+  $('revTotalPoSub').textContent=`Total PO Scope: ${fmtRp(totalPoScope)}`;
+  $('revRegular').textContent=fmtRp(totReg);
+  $('revDismDrop').textContent=fmtRp(totDism);
+  $('revAchieveRate').textContent=pct(totalEarned,totalPoScope);
+  $('revRemainingSub').textContent=`Remaining PO: ${fmtRp(Math.max(0,totalPoScope-totalEarned))}`;
+
+  // Revenue Trend Combo Chart (Bar + Cumulative Line)
+  const byPer={};
+  perfRows.forEach(r=>{const k=getPeriodLabel(r.sort_date,periodMode==='all'?'monthly':periodMode);byPer[k]=(byPer[k]||0)+r.earned_po});
+  const pKeys=Object.keys(byPer).filter(k=>k!=='No Date').sort();
+  let cumR=0;const barR=[],lineR=[];
+  pKeys.forEach(k=>{barR.push(byPer[k]);cumR+=byPer[k];lineR.push(cumR)});
+  renderChart('revTrend','revTrendChart',{
+    data:{labels:pKeys,datasets:[
+      {type:'bar',label:'Period Earned PO (Rp)',data:barR,backgroundColor:'#3478f6',borderRadius:5,yAxisID:'y1'},
+      {type:'line',label:'Cumulative Revenue (Rp)',data:lineR,borderColor:'#e68a1e',backgroundColor:'#e68a1e',tension:.25,yAxisID:'y2'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmtRp(c.raw)}`}}},scales:{y1:{type:'linear',position:'left',ticks:{callback:v=>fmtCompactRp(v)}},y2:{type:'linear',position:'right',ticks:{callback:v=>fmtCompactRp(v)},grid:{drawOnChartArea:false}}}}
+  });
+
+  // Revenue Breakdown by PO Category (3D Donut)
+  const byCat={};
+  perfRows.forEach(r=>{byCat[r.po_category]=(byCat[r.po_category]||0)+r.earned_po});
+  const catEntries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  renderChart('revCat','revCatChart',{
+    type:'doughnut',plugins:[donut3dPlugin],
+    data:{labels:catEntries.map(x=>x[0]),datasets:[{data:catEntries.map(x=>x[1]),backgroundColor:['#10b981','#f59e0b','#3478f6','#12b8d5','#64748b']}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)}`}}}}
+  });
+
+  // Revenue Table by TL Account
+  const revMap=new Map();
+  perfRows.forEach(r=>{
+    const k=[r.region,r.tl_account,r.company,r.po_category].join('||');
+    if(!revMap.has(k))revMap.set(k,{region:r.region,tl:r.tl_account,tlStatus:r.tl_status,company:r.company,poCat:r.po_category,sites:0,mos:0,poTot:0,earned:0});
+    const g=revMap.get(k);g.sites++;if(r.mos_done)g.mos++;g.poTot+=r.po_amount;g.earned+=r.earned_po;
+  });
+  const revList=[...revMap.values()].sort((a,b)=>b.earned-a.earned);
+  $('revCount').textContent=`${fmt(revList.length)} TL records`;
+  $('revRows').innerHTML=revList.length?revList.map((g,i)=>{
+    const rnk=i+1,b=rnk===1?`<span class="medal gold">1</span>`:rnk===2?`<span class="medal silver">2</span>`:rnk===3?`<span class="medal bronze">3</span>`:rnk;
+    const chip=g.tlStatus==='resign'?`<span class="status-chip resign">RESIGN</span>`:'';
+    return `<tr><td>${rnk?b:''}</td><td>${esc(g.region)}</td><td><b>${esc(g.tl)}</b>${chip}</td><td>${esc(g.company)}</td><td><span class="tag">${esc(g.poCat)}</span></td><td class="num">${fmt(g.sites)}</td><td class="num">${fmt(g.mos)}</td><td class="num">${fmtRp(g.poTot)}</td><td class="num"><b>${fmtRp(g.earned)}</b></td><td class="num">${pct(g.earned,g.poTot)}</td></tr>`;
+  }).join(''):'<tr><td colspan="10" class="empty">No revenue records available.</td></tr>';
+}
+
+// ==================== DETAILED SITE TABLE ====================
+function getColDisplayValue(r,col,isTsel){
+  if(col==='dismantle_col')return clean(isTsel?r.m09_date_display:r.dismantle_category)||'—';
   if(col==='gap_val')return String(r.gap_val);
   return clean(r[col])||'—';
 }
-
-function updateFilterButtonStates(){
-  document.querySelectorAll('.th-btn').forEach(btn=>{
-    const col=btn.dataset.col;
-    const isFiltered=Boolean(colSelections[col]);
-    const isSorted=activeSort.col===col;
-    btn.classList.toggle('active',isFiltered||isSorted);
-  });
-}
-
 function openColPopover(btn){
-  const col=btn.dataset.col;
-  const label=btn.dataset.label||col;
-  const pop=$('colPopover');
-  if(pop.classList.contains('show')&&activePopCol===col){
-    pop.classList.remove('show');
-    activePopCol='';
-    return;
-  }
-  activePopCol=col;
-  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
-
-  $('popTitle').textContent=`Filter: ${label}`;
-  $('popSortAsc').classList.toggle('active',activeSort.col===col&&activeSort.dir===1);
-  $('popSortDesc').classList.toggle('active',activeSort.col===col&&activeSort.dir===-1);
-
-  const uniqueVals=[...new Set(filteredRows.map(r=>getColDisplayValue(r,col,isTselFilter)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-  const currentSet=colSelections[col]||new Set(uniqueVals);
-
-  $('popList').innerHTML=uniqueVals.map(v=>`
-    <label class="pop-item">
-      <input type="checkbox" value="${esc(v)}" ${currentSet.has(v)?'checked':''}>
-      <span title="${esc(v)}">${esc(v)}</span>
-    </label>
-  `).join('');
-
-  const syncSelectAll=()=>{
-    const allBoxes=[...$('popList').querySelectorAll('input[type="checkbox"]')];
-    $('popSelectAll').checked=allBoxes.length>0&&allBoxes.every(cb=>cb.checked);
-  };
-  syncSelectAll();
-
-  $('popSelectAll').onchange=e=>{
-    $('popList').querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.checked=e.target.checked);
-  };
-  $('popList').onchange=syncSelectAll;
-
-  $('popSortAsc').onclick=()=>{
-    activeSort={col,dir:1};
-    pop.classList.remove('show');
-    activePopCol='';
-    renderDetailTable();
-  };
-  $('popSortDesc').onclick=()=>{
-    activeSort={col,dir:-1};
-    pop.classList.remove('show');
-    activePopCol='';
-    renderDetailTable();
-  };
-  $('popClear').onclick=()=>{
-    delete colSelections[col];
-    if(activeSort.col===col)activeSort={col:'',dir:1};
-    pop.classList.remove('show');
-    activePopCol='';
-    renderDetailTable();
-  };
-  $('popApply').onclick=()=>{
-    const checkedVals=[...$('popList').querySelectorAll('input[type="checkbox"]:checked')].map(cb=>cb.value);
-    if(checkedVals.length===uniqueVals.length){
-      delete colSelections[col];
-    }else{
-      colSelections[col]=new Set(checkedVals);
-    }
-    pop.classList.remove('show');
-    activePopCol='';
-    renderDetailTable();
-  };
-
-  const rect=btn.getBoundingClientRect();
-  const left=Math.min(window.innerWidth-262,Math.max(10,rect.right-250));
-  const top=Math.min(window.innerHeight-360,rect.bottom+6);
-  pop.style.left=`${left}px`;
-  pop.style.top=`${top}px`;
-  pop.classList.add('show');
+  const col=btn.dataset.col,lbl=btn.dataset.label||col,pop=$('colPopover');
+  if(pop.classList.contains('show')&&activePopCol===col){pop.classList.remove('show');activePopCol='';return}
+  activePopCol=col;const isTsel=$('operatorFilter').value==='TELKOMSEL';
+  $('popTitle').textContent=`Filter: ${lbl}`;
+  const uVals=[...new Set(filteredRows.map(r=>getColDisplayValue(r,col,isTsel)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const curSet=colSelections[col]||new Set(uVals);
+  $('popList').innerHTML=uVals.map(v=>`<label class="pop-item"><input type="checkbox" value="${esc(v)}" ${curSet.has(v)?'checked':''}><span>${esc(v)}</span></label>`).join('');
+  const syncAll=()=>{const bx=[...$('popList').querySelectorAll('input')];$('popSelectAll').checked=bx.length>0&&bx.every(x=>x.checked)};
+  syncAll();$('popSelectAll').onchange=e=>$('popList').querySelectorAll('input').forEach(x=>x.checked=e.target.checked);$('popList').onchange=syncAll;
+  $('popSortAsc').onclick=()=>{activeSort={col,dir:1};pop.classList.remove('show');renderDetailTable()};
+  $('popSortDesc').onclick=()=>{activeSort={col,dir:-1};pop.classList.remove('show');renderDetailTable()};
+  $('popClear').onclick=()=>{delete colSelections[col];if(activeSort.col===col)activeSort={col:'',dir:1};pop.classList.remove('show');renderDetailTable()};
+  $('popApply').onclick=()=>{const chk=[...$('popList').querySelectorAll('input:checked')].map(x=>x.value);if(chk.length===uVals.length)delete colSelections[col];else colSelections[col]=new Set(chk);pop.classList.remove('show');renderDetailTable()};
+  const rc=btn.getBoundingClientRect();pop.style.left=`${Math.min(window.innerWidth-262,Math.max(10,rc.right-250))}px`;pop.style.top=`${Math.min(window.innerHeight-360,rc.bottom+6)}px`;pop.classList.add('show');
 }
-
 function renderDetailTable(){
-  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
-  updateFilterButtonStates();
-
-  detailMatchedRows=filteredRows.filter(r=>{
-    for(const [col,allowedSet] of Object.entries(colSelections)){
-      const val=getColDisplayValue(r,col,isTselFilter);
-      if(!allowedSet.has(val))return false;
-    }
-    return true;
-  });
-
-  if(activeSort.col){
-    const {col,dir}=activeSort;
-    detailMatchedRows.sort((a,b)=>{
-      const va=getColDisplayValue(a,col,isTselFilter);
-      const vb=getColDisplayValue(b,col,isTselFilter);
-      return va.localeCompare(vb,undefined,{numeric:true})*dir;
-    });
-  }
-
-  $('tableCount').textContent=`${detailMatchedRows.length.toLocaleString()} records`;
-  const tbody=$('siteRows');
-  if(!detailMatchedRows.length){
-    tbody.innerHTML='<tr><td colspan="12" class="empty">No matching site records.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML=detailMatchedRows.slice(0,300).map((r,idx)=>`
-    <tr data-idx="${idx}">
-      <td>${esc(r.operator)}</td>
-      <td>${esc(r.region)}</td>
-      <td><b>${esc(r.site_id)}</b></td>
-      <td>${esc(r.du_name)}</td>
-      <td><span class="tag">${esc(r.sow)}</span></td>
-      <td>${esc(r.mos_display)}</td>
-      <td>${esc(r.install_display)}</td>
-      <td>${esc(r.integ_display)}</td>
-      <td>${esc(r.atp_display)}</td>
-      <td>${r.gap_val}</td>
-      <td>${esc(isTselFilter?r.m09_date_display:r.dismantle_category)}</td>
-      <td>${esc(r.milestone_status)}</td>
-    </tr>
-  `).join('');
+  const isTsel=$('operatorFilter').value==='TELKOMSEL';
+  document.querySelectorAll('.th-btn').forEach(b=>b.classList.toggle('active',Boolean(colSelections[b.dataset.col])||activeSort.col===b.dataset.col));
+  detailMatchedRows=filteredRows.filter(r=>{for(const [c,s] of Object.entries(colSelections)){if(!s.has(getColDisplayValue(r,c,isTsel)))return false}return true});
+  if(activeSort.col){detailMatchedRows.sort((a,b)=>getColDisplayValue(a,activeSort.col,isTsel).localeCompare(getColDisplayValue(b,activeSort.col,isTsel),undefined,{numeric:true})*activeSort.dir)}
+  $('tableCount').textContent=`${fmt(detailMatchedRows.length)} records`;
+  $('siteRows').innerHTML=detailMatchedRows.length?detailMatchedRows.slice(0,300).map((r,i)=>`<tr data-idx="${i}"><td>${esc(r.operator)}</td><td>${esc(r.region)}</td><td><b>${esc(r.site_id)}</b></td><td>${esc(r.du_name)}</td><td><span class="tag">${esc(r.sow)}</span></td><td>${esc(r.tl_account)}</td><td>${esc(r.po_category)}</td><td>${esc(r.mos_display)}</td><td>${esc(r.install_display)}</td><td>${esc(r.integ_display)}</td><td>${esc(r.atp_display)}</td><td>${r.gap_val}</td><td>${esc(isTsel?r.m09_date_display:r.dismantle_category)}</td><td>${esc(r.milestone_status)}</td></tr>`).join(''):'<tr><td colspan="14" class="empty">No matching site records.</td></tr>';
 }
-
 function openDetail(idx){
   const r=detailMatchedRows[idx];if(!r)return;
   $('detailTitle').textContent=r.site_id||'Site Details';
-  $('detailGrid').innerHTML=Object.entries(r)
-    .filter(([k])=>!['mos_done','install_done','integ_done','atp_done','atp_l1_done','atp_submitted_open','not_submitted_atp','m08_done','m09_done','dism_keep','dism_drop','dism_scope','gap_val','sort_date','category_norm'].includes(k))
-    .map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><b>${esc(v??'—')}</b></div>`)
-    .join('');
+  $('detailGrid').innerHTML=Object.entries(r).filter(([k])=>!['mos_done','install_done','integ_done','atp_done','atp_l1_done','atp_submitted_open','not_submitted_atp','m08_done','m09_done','dism_keep','dism_drop','dism_scope','gap_val','sort_date','category_norm','tl_key','e_inst','e_integ','e_l1','e_l4','e_ne','e_fe','e_m08','e_dism_drop'].includes(k)).map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><b>${esc(v??'—')}</b></div>`).join('');
   $('detailModal').classList.add('show');
 }
 
-// Event Listeners Auth Admin
-$('openAuthBtn').addEventListener('click',()=>{
-  $('authMsg').textContent='';
-  $('authModal').classList.add('show');
-});
+// ==================== TAB SWITCHING ====================
+document.querySelectorAll('.nav-tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const t=btn.dataset.mainTab;
+  $('tab-overview').classList.toggle('hidden',t!=='overview');
+  $('tab-performance').classList.toggle('hidden',t!=='performance');
+  if(t==='performance')renderProductivityAndRevenue();
+}));
+document.querySelectorAll('.sub-tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  const s=btn.dataset.subTab;
+  $('sub-productivity').classList.toggle('hidden',s!=='productivity');
+  $('sub-detailed').classList.toggle('hidden',s!=='detailed');
+  $('sub-revenue').classList.toggle('hidden',s!=='revenue');
+  $('perfFilters').classList.toggle('hidden',s==='detailed');
+  if(s==='productivity'||s==='revenue')renderProductivityAndRevenue();
+}));
+document.querySelectorAll('#periodModeToggle button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#periodModeToggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  periodMode=b.dataset.period;renderProductivityAndRevenue();
+}));
+document.querySelectorAll('#tlStatusToggle button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#tlStatusToggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  tlStatusFilter=b.dataset.status;renderProductivityAndRevenue();
+}));
+
+// Event Listeners
+['perfCompanyFilter','perfTlFilter','perfPoCatFilter'].forEach(id=>$(id).addEventListener('change',renderProductivityAndRevenue));
+['operatorFilter','regionFilter','sowFilter','dateFrom','dateTo'].forEach(id=>$(id).addEventListener('change',applyFilters));
+$('resetFilters').addEventListener('click',()=>{$('operatorFilter').value='';$('regionFilter').value='';$('sowFilter').value='';$('dateFrom').value='';$('dateTo').value='';$('perfCompanyFilter').value='';$('perfTlFilter').value='';$('perfPoCatFilter').value='';applyFilters()});
+$('refreshBtn').addEventListener('click',()=>loadData());
+$('openAuthBtn').addEventListener('click',()=>{$('authMsg').textContent='';$('authModal').classList.add('show')});
 $('closeAuthModal').addEventListener('click',()=>$('authModal').classList.remove('show'));
 $('authForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  if(!sb)return;
-  $('authMsg').textContent='Verifying account...';
-  $('authMsg').className='status';
-  const {data,error}=await sb.auth.signInWithPassword({
-    email:$('adminEmail').value.trim(),
-    password:$('adminPassword').value
-  });
-  if(error){
-    $('authMsg').textContent='Login failed: '+error.message;
-    $('authMsg').className='status bad';
-    return;
-  }
-  user=data.user;
-  const okAdmin=await checkAdmin();
-  if(!okAdmin){
-    await sb.auth.signOut();
-    user=null;
-    updateAuthUI();
-    $('authMsg').textContent='This account is not registered as an Administrator.';
-    $('authMsg').className='status bad';
-    return;
-  }
-  $('authModal').classList.remove('show');
-  $('adminPassword').value='';
+  e.preventDefault();if(!sb)return;
+  const {data,error}=await sb.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});
+  if(error){$('authMsg').textContent='Login failed: '+error.message;$('authMsg').className='status bad';return}
+  user=data.user;if(!(await checkAdmin())){await sb.auth.signOut();user=null;updateAuthUI();$('authMsg').textContent='Not an admin account.';$('authMsg').className='status bad';return}
+  $('authModal').classList.remove('show');$('adminPassword').value='';
 });
-$('logoutBtn').addEventListener('click',async()=>{
-  if(sb)await sb.auth.signOut();
-  user=null;
-  isAdmin=false;
-  updateAuthUI();
-});
-
-$('refreshBtn').addEventListener('click',()=>loadData());
-$('resetFilters').addEventListener('click',()=>{
-  $('operatorFilter').value='';$('regionFilter').value='';$('sowFilter').value='';
-  $('dateFrom').value='';$('dateTo').value='';
-  applyFilters();
-});
-['operatorFilter','regionFilter','sowFilter','dateFrom','dateTo'].forEach(id=>$(id).addEventListener('change',applyFilters));
-
-document.querySelectorAll('.th-btn').forEach(btn=>{
-  btn.addEventListener('click',e=>{
-    e.stopPropagation();
-    openColPopover(btn);
-  });
-});
-document.addEventListener('click',e=>{
-  const pop=$('colPopover');
-  if(pop.classList.contains('show')&&!pop.contains(e.target)&&!e.target.closest('.th-btn')){
-    pop.classList.remove('show');
-    activePopCol='';
-  }
-});
-$('dtReset').addEventListener('click',()=>{
-  colSelections={};
-  activeSort={col:'',dir:1};
-  $('colPopover').classList.remove('show');
-  activePopCol='';
-  renderDetailTable();
-});
-$('siteRows').addEventListener('click',e=>{
-  const tr=e.target.closest('tr[data-idx]');
-  if(tr)openDetail(Number(tr.dataset.idx));
-});
+$('logoutBtn').addEventListener('click',async()=>{if(sb)await sb.auth.signOut();user=null;isAdmin=false;updateAuthUI()});
+document.querySelectorAll('.th-btn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openColPopover(b)}));
+document.addEventListener('click',e=>{const p=$('colPopover');if(p.classList.contains('show')&&!p.contains(e.target)&&!e.target.closest('.th-btn')){p.classList.remove('show');activePopCol=''}});
+$('dtReset').addEventListener('click',()=>{colSelections={};activeSort={col:'',dir:1};renderDetailTable()});
+$('siteRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-idx]');if(tr)openDetail(Number(tr.dataset.idx))});
 $('closeModal').addEventListener('click',()=>$('detailModal').classList.remove('show'));
-$('detailModal').addEventListener('click',e=>{if(e.target===$('detailModal'))$('detailModal').classList.remove('show')});
 $('excelFile').addEventListener('change',handleExcelUpload);
-$('exportXlsx').addEventListener('click',()=>{
-  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
-  const ws=XLSX.utils.json_to_sheet(detailMatchedRows.map(r=>({
-    Operator:r.operator,Region:r.region,Site_ID:r.site_id,DU_Name:r.du_name,SOW:r.sow,Category:r.category||'—',
-    MOS:r.mos_display,Installation:r.install_display,Integration:r.integ_display,
-    ATP_Approved:r.atp_display,GAP:r.gap_val,
-    [isTselFilter?'M09_SIR_Approved':'Dismantle']:isTselFilter?r.m09_date_display:r.dismantle_category,
-    ATP_Status:r.milestone_status
+
+$('exportProdXlsx').addEventListener('click',()=>{
+  const ws=XLSX.utils.json_to_sheet(lastProdAgg.map((g,i)=>({
+    Rank:i+1,Delivery_Region:g.region,TL_Account:g.tl,TL_Status:g.tlStatus,Company:g.company,PO_Category:g.poCat,Period:g.period,
+    MOS_Sites:g.mos,Earned_Install_40:Math.round(g.eInst),Earned_Integ_20:Math.round(g.eInteg),Earned_L1_SIR_20:Math.round(g.eL1),
+    Earned_M10_ATP_20:Math.round(g.eL4),Earned_Dismantle_Drop:Math.round(g.eDism),Total_Earned_PO_Rp:Math.round(g.earned)
   })));
-  const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,ws,'Sites');
-  XLSX.writeFile(wb,'dashboard-progress-sumatera.xlsx');
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Productivity');XLSX.writeFile(wb,'productivity-ranking-sumatera.xlsx');
+});
+$('exportXlsx').addEventListener('click',()=>{
+  const ws=XLSX.utils.json_to_sheet(detailMatchedRows.map(r=>({Operator:r.operator,Region:r.region,Site_ID:r.site_id,DU_Name:r.du_name,SOW:r.sow,TL_Account:r.tl_account,PO_Category:r.po_category,PO_Amount_Rp:Math.round(r.po_amount),Earned_PO_Rp:Math.round(r.earned_po),MOS:r.mos_display,Install:r.install_display,Integ:r.integ_display,ATP:r.atp_display,Status:r.milestone_status})));
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Sites');XLSX.writeFile(wb,'dashboard-progress-sumatera.xlsx');
 });
 $('exportPdf').addEventListener('click',()=>{
-  const isTselFilter=$('operatorFilter').value==='TELKOMSEL';
-  const {jsPDF}=window.jspdf;
-  const doc=new jsPDF({orientation:'landscape'});
+  const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape'});
   doc.text('Dashboard Progress - Sumatera',14,14);
-  doc.autoTable({
-    startY:20,
-    head:[['Operator','Region','Site ID','DU Name','SOW','MOS','Install','Integ','ATP','GAP',isTselFilter?'M-09 SIR':'Dismantle','ATP Status']],
-    body:detailMatchedRows.slice(0,200).map(r=>[
-      r.operator,r.region,r.site_id,r.du_name,r.sow,r.mos_display,r.install_display,
-      r.integ_display,r.atp_display,r.gap_val,isTselFilter?r.m09_date_display:r.dismantle_category,r.milestone_status
-    ])
-  });
+  doc.autoTable({startY:20,head:[['Operator','Region','Site ID','SOW','TL Account','PO Cat','MOS','ATP','Earned PO (Rp)']],body:detailMatchedRows.slice(0,200).map(r=>[r.operator,r.region,r.site_id,r.sow,r.tl_account,r.po_category,r.mos_display,r.atp_display,fmtRp(r.earned_po)])});
   doc.save('dashboard-progress-sumatera.pdf');
 });
 
