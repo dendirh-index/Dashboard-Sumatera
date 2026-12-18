@@ -727,6 +727,7 @@ const fmtRp=n=>'Rp '+Math.round(Number(n||0)).toLocaleString('id-ID');
 const fmtCompactRp=n=>{const v=Number(n||0);if(v>=1e9)return 'Rp '+(v/1e9).toFixed(2)+'M';if(v>=1e6)return 'Rp '+(v/1e6).toFixed(1)+'Jt';return fmtRp(v)};
 const pct=(a,b)=>b?`${(100*a/b).toFixed(1)}%`:'—';
 const isExcludedUnassignedSow=v=>{const s=clean(v).toLowerCase();return !s||s==='unassigned'||s.includes('unassigned')};
+const isUnassignedPoCat=v=>{const s=clean(v).toLowerCase();return !s||s==='unassigned'||s.includes('unassigned')};
 const isDone=v=>{
   if(!valid(v))return false;
   if(v instanceof Date&&!isNaN(v))return true;
@@ -941,7 +942,8 @@ function subscribe(){
 function populateFilters(){
   const fill=(id,vals,lbl)=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML=`<option value="">${lbl}</option>`+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');el.value=old};
   fill('regionFilter',allRows.map(r=>r.region),'All Regions');fill('sowFilter',allRows.map(r=>r.sow),'All SOW');
-  fill('perfCompanyFilter',allRows.map(r=>r.company),'All Companies');fill('perfPoCatFilter',allRows.map(r=>r.po_category),'All PO Categories');
+  fill('perfCompanyFilter',allRows.map(r=>r.company),'All Companies');
+  fill('perfPoCatFilter',allRows.map(r=>r.po_category).filter(v=>!isUnassignedPoCat(v)),'All PO Categories');
   const tlListEl=$('perfTlList');if(tlListEl)tlListEl.innerHTML=[...new Set(allRows.map(r=>r.tl_account).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">`).join('');
 }
 function applyFilters(){
@@ -1066,8 +1068,11 @@ function openProdPopover(btn){
 }
 
 function renderProductivityAndRevenue(){
-  const compF=$('perfCompanyFilter').value,tlF=clean($('perfTlFilter').value).toLowerCase(),poCatF=$('perfPoCatFilter').value;
-  const perfRows=filteredRows.filter(r=>(!compF||r.company===compF)&&(!tlF||r.tl_account.toLowerCase().includes(tlF))&&(!poCatF||r.po_category===poCatF));
+  const compF=$('perfCompanyFilter').value,tlF=clean($('perfTlFilter').value).toLowerCase();
+  let poCatF=$('perfPoCatFilter').value;
+  if(isUnassignedPoCat(poCatF)){$('perfPoCatFilter').value='';poCatF=''}
+
+  const perfRows=filteredRows.filter(r=>!isUnassignedPoCat(r.po_category)&&(!compF||r.company===compF)&&(!tlF||r.tl_account.toLowerCase().includes(tlF))&&(!poCatF||r.po_category===poCatF));
 
   const activeTlSet=new Set();perfRows.forEach(r=>{if(r.tl_account!=='Unassigned'&&r.tl_status==='active')activeTlSet.add(r.tl_key)});
   const totalMos=perfRows.filter(r=>r.mos_done).length,totalEarned=perfRows.reduce((s,r)=>s+r.earned_po,0),totalPoScope=perfRows.reduce((s,r)=>s+r.po_amount,0);
@@ -1107,7 +1112,6 @@ function renderProductivityAndRevenue(){
 
   document.querySelectorAll('.prod-th-btn').forEach(b=>b.classList.toggle('active',Boolean(prodColSelections[b.dataset.col])||(prodActiveSort.col===b.dataset.col)));
 
-  // Akumulasi Earned PO per TL dari tableRows (sinkron dengan periodMode & tlStatusFilter)
   const tlSumMap=new Map();
   tableRows.forEach(r=>{
     const k=r.tl_key||clean(r.tl_account).toLowerCase();
@@ -1160,10 +1164,10 @@ function renderProductivityAndRevenue(){
   const pKeys=Object.keys(byPer).filter(k=>k!=='No Date').sort();let cumR=0;const barR=[],lineR=[];pKeys.forEach(k=>{barR.push(byPer[k]);cumR+=byPer[k];lineR.push(cumR)});
   renderChart('revTrend','revTrendChart',{data:{labels:pKeys,datasets:[{type:'bar',label:'Period Earned PO (Rp)',data:barR,backgroundColor:'#3478f6',borderRadius:5,yAxisID:'y1'},{type:'line',label:'Cumulative Revenue (Rp)',data:lineR,borderColor:'#e68a1e',backgroundColor:'#e68a1e',tension:.25,yAxisID:'y2'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmtRp(c.raw)}`}}},scales:{y1:{type:'linear',position:'left',ticks:{callback:v=>fmtCompactRp(v)}},y2:{type:'linear',position:'right',ticks:{callback:v=>fmtCompactRp(v)},grid:{drawOnChartArea:false}}}}});
 
-  const byCat={};perfRows.forEach(r=>{byCat[r.po_category]=(byCat[r.po_category]||0)+r.earned_po});
+  const byCat={};perfRows.forEach(r=>{if(isUnassignedPoCat(r.po_category))return;byCat[r.po_category]=(byCat[r.po_category]||0)+r.earned_po});
   const catEntries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]),catTotal=catEntries.reduce((a,x)=>a+x[1],0),catColors=['#10b981','#f59e0b','#2563eb','#06b6d4','#64748b'];
   $('revCatCenterVal').textContent=fmtCompactRp(catTotal);
-  $('revCatLegendList').innerHTML=catEntries.map((x,i)=>{const v=x[1]||0,p=catTotal?(v/catTotal*100).toFixed(1):'0.0';return `<div class="donut-legend-item"><div class="donut-legend-left"><span class="donut-legend-dot" style="background:${catColors[i%catColors.length]}"></span><span class="donut-legend-name">${esc(x[0])}</span></div><div class="donut-legend-right"><span class="donut-legend-val">${fmtRp(v)}</span><span class="donut-legend-pct">${p}%</span></div></div>`}).join('');
+  $('revCatLegendList').innerHTML=catEntries.length?catEntries.map((x,i)=>{const v=x[1]||0,p=catTotal?(v/catTotal*100).toFixed(1):'0.0';return `<div class="donut-legend-item"><div class="donut-legend-left"><span class="donut-legend-dot" style="background:${catColors[i%catColors.length]}"></span><span class="donut-legend-name">${esc(x[0])}</span></div><div class="donut-legend-right"><span class="donut-legend-val">${fmtRp(v)}</span><span class="donut-legend-pct">${p}%</span></div></div>`}).join(''):'<div class="smallmuted">No assigned PO categories.</div>';
   renderChart('revCat','revCatChart',{type:'doughnut',plugins:[donut3dExecPlugin],data:{labels:catEntries.map(x=>x[0]),datasets:[{data:catTotal?catEntries.map(x=>x[1]):[1],backgroundColor:catTotal?catColors:['#e2e8f0'],borderWidth:2,borderColor:'#ffffff',hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',showSlicePct:catTotal>0,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)} (${catTotal?(c.raw/catTotal*100).toFixed(1):0}%)`}}}}});
 
   const revMap=new Map();
