@@ -23,19 +23,8 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .brand-text{display:flex;flex-direction:column;justify-content:center}
 .brand-title-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand h1{font-size:20px;line-height:1.2;margin:0;letter-spacing:.2px}
-.sum-logo-blink{
-  height:84px;
-  max-height:84px;
-  width:auto;
-  object-fit:contain;
-  display:block;
-  flex-shrink:0;
-  animation:sumBlink 3.6s ease-in-out infinite;
-}
-@keyframes sumBlink{
-  0%,100%{opacity:1}
-  50%{opacity:0.55}
-}
+.sum-logo-blink{height:84px;max-height:84px;width:auto;object-fit:contain;display:block;flex-shrink:0;animation:sumBlink 3.6s ease-in-out infinite}
+@keyframes sumBlink{0%,100%{opacity:1}50%{opacity:0.55}}
 .brand p{margin:2px 0 0;line-height:1.2;color:#d6e2f3;font-size:12px}
 .topright{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:520px;justify-content:flex-end}
 .pill{border:1px solid #ffffff40;padding:6px 11px;border-radius:30px;color:#e5efff;font-size:11px}
@@ -46,19 +35,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .btn.gold{background:var(--gold);color:#fff}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 
-/* Main Navigation Tab Bar */
 .main-nav{display:flex;gap:6px;align-items:center;background:linear-gradient(90deg,#122242 0%,#1f2f58 100%);padding:8px 16px;border-radius:0 0 14px 14px;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 6px 18px rgba(16,29,56,.14)}
 .nav-tab{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#d9e4f5;padding:8px 18px;border-radius:8px;font-size:12.5px;font-weight:750;cursor:pointer;transition:all .18s ease}
 .nav-tab:hover{background:rgba(255,255,255,.14);color:#fff}
 .nav-tab.active{background:linear-gradient(135deg,#f59e0b 0%,#e68a1e 100%);color:#0f172a;border-color:#fbbf24;box-shadow:0 4px 12px rgba(230,138,30,.35)}
 
-/* Sub-folder Tab Bar inside Performance */
 .sub-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#192b4d;padding:9px 14px;border-radius:12px;margin:14px 0 12px;border-left:4px solid var(--gold)}
 .sub-tab{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#d9e4f5;padding:7px 15px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;transition:all .15s ease}
 .sub-tab:hover{background:rgba(255,255,255,.16);color:#fff}
 .sub-tab.active{background:var(--gold);color:#fff;border-color:#fbbf24}
 
-.setup input,.filters input,.filters select,.login input{border:1px solid #dce3ee;border-radius:8px;padding:8px 10px;background:white;color:var(--ink);min-width:138px;font-size:12.5px}
+.filters input,.filters select,.auth-form input{border:1px solid #dce3ee;border-radius:8px;padding:8px 10px;background:white;color:var(--ink);min-width:138px;font-size:12.5px}
 .status{font-size:12px;color:var(--muted)}
 .status.good{color:var(--green);font-weight:600}
 .status.bad{color:var(--red);font-weight:600}
@@ -106,7 +93,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .chartbox{height:300px;position:relative}
 .legendnote{font-size:11px;color:var(--muted);margin-top:8px}
 
-/* Executive Overview Donut */
 .donut-top{display:flex;align-items:center;gap:22px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#f8fbff 0%,#eef4fc 100%);border:1px solid #dde6f3}
 .donut-box{position:relative;width:154px;height:154px;flex-shrink:0;filter:drop-shadow(0 12px 16px rgba(16,29,56,.18))}
 .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transform:translateY(-2px)}
@@ -118,7 +104,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .donut-stat-label{font-weight:700;color:#475569;font-size:12px}
 .donut-stat-num{font-weight:850;color:var(--navy);font-size:13.5px}
 
-/* Exclusive 3D Donut for Productivity & Revenue */
 .donut-exec-wrap{display:flex;align-items:center;gap:20px;min-height:270px}
 .donut-canvas-box{position:relative;width:230px;height:230px;flex-shrink:0;filter:drop-shadow(0 16px 22px rgba(15,23,42,.22))}
 .donut-exec-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transform:translateY(-5px);text-align:center;padding:0 18px}
@@ -140,7 +125,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .sow-bar-bg{width:100%;height:9px;background:#e6ebf2;border-radius:999px;overflow:hidden}
 .sow-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
 
-/* Smart Insights Steps */
 .insights-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .step-card{position:relative;background:linear-gradient(180deg,#ffffff 0%,#f8fbff 100%);border:1px solid #d6e2f2;border-top:4px solid var(--step-accent,var(--blue));border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 6px 20px rgba(16,29,56,.05)}
 .step-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid #e6eef8}
@@ -172,7 +156,6 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .step-suggestion{padding:10px 12px;border-radius:10px;background:#0f1d38;color:#f1f5f9;font-size:11.5px;line-height:1.45;font-weight:500;border-left:3.5px solid var(--gold)}
 .step-suggestion strong{color:#fbbf24;font-weight:800;text-transform:uppercase;font-size:10.5px;letter-spacing:.5px;margin-right:4px}
 
-/* Rank Badges */
 .medal{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-weight:900;font-size:11px;color:#fff}
 .medal.gold{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 2px 6px rgba(217,119,6,.4)}
 .medal.silver{background:linear-gradient(135deg,#94a3b8,#64748b);box-shadow:0 2px 6px rgba(100,116,139,.35)}
@@ -181,26 +164,35 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .status-chip.active{background:#dcfce7;color:#15803d}
 .status-chip.resign{background:#e2e8f0;color:#475569}
 
-/* Tables */
 .tablewrap{overflow:auto;border-bottom:1px solid var(--line);min-height:220px}
 table{width:100%;border-collapse:collapse;min-width:1050px;background:white}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #edf0f5;font-size:12px;white-space:nowrap}
 th{background:#f7f9fc;color:#51607a;font-size:10px;text-transform:uppercase;letter-spacing:.6px;position:sticky;top:0;z-index:3;user-select:none}
 th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
 .navy-thead th{background:#122242;color:#e2e8f0;border-bottom:2px solid var(--gold)}
-.th-flex{display:flex;align-items:center;justify-content:space-between;gap:8px}
+
+#prodTable{min-width:100%;table-layout:auto}
+#prodTable th,#prodTable td{padding:8px 7px;font-size:11.5px}
+#prodTable th.col-dism-drop{max-width:108px;white-space:normal;line-height:1.15}
+#prodTable th.col-dism-drop small{display:block;font-size:8.5px;font-weight:600;opacity:.82;margin-top:2px;letter-spacing:0}
+#prodTable .th-btn{height:20px;padding:0 5px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#e2e8f0}
+#prodTable .th-btn:hover{background:rgba(255,255,255,.24);color:#fff}
+#prodTable .th-btn.active{background:var(--gold);border-color:#fbbf24;color:#0f172a}
+
+.th-flex{display:flex;align-items:center;justify-content:space-between;gap:5px}
 .th-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:22px;padding:0 6px;border-radius:6px;border:1px solid #d5deeb;background:#fff;color:#51607a;cursor:pointer;flex-shrink:0}
 .th-btn:hover{background:#eaf1fc;border-color:#9bb8eb;color:var(--blue)}
 .th-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
 .th-btn svg{width:11px;height:11px;fill:currentColor;pointer-events:none}
 
-.col-popover{position:fixed;z-index:9999;width:250px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(16,29,56,.22);padding:10px;display:none;flex-direction:column;gap:8px;font-size:12px;color:var(--ink)}
+.col-popover{position:fixed;z-index:9999;width:255px;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(16,29,56,.22);padding:10px;display:none;flex-direction:column;gap:8px;font-size:12px;color:var(--ink)}
 .col-popover.show{display:flex}
 .pop-title{font-size:11px;font-weight:750;color:var(--navy);text-transform:uppercase;letter-spacing:.5px;padding-bottom:4px;border-bottom:1px solid #edf0f5}
 .pop-sort{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pop-sort button{border:1px solid #dce3ee;background:#f8fafd;color:var(--navy);border-radius:7px;padding:6px 8px;font-size:11px;font-weight:650;cursor:pointer}
 .pop-sort button:hover,.pop-sort button.active{background:#eaf1fc;border-color:var(--blue);color:var(--blue)}
-.pop-list{max-height:210px;overflow-y:auto;border:1px solid #edf0f5;border-radius:8px;padding:4px 6px;display:flex;flex-direction:column;gap:2px}
+.pop-search{border:1px solid #dce3ee;border-radius:7px;padding:6px 8px;font-size:11.5px;width:100%}
+.pop-list{max-height:200px;overflow-y:auto;border:1px solid #edf0f5;border-radius:8px;padding:4px 6px;display:flex;flex-direction:column;gap:2px}
 .pop-item{display:flex;align-items:center;gap:7px;padding:4px 5px;border-radius:5px;cursor:pointer;font-size:12px}
 .pop-item:hover{background:#f4f8ff}
 .pop-item input{margin:0;cursor:pointer}
@@ -226,7 +218,6 @@ tbody tr:hover{background:#f4f9ff}
 .detail small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase}
 .detail b{font-size:12px}
 .auth-form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
-.auth-form input{border:1px solid #dce3ee;border-radius:9px;padding:10px 12px;font-size:13px;width:100%}
 .hidden{display:none!important}
 .water{height:4px;border-radius:9px;overflow:hidden;background:#e8f6fb;margin-top:16px}
 .water:after{content:"";display:block;height:100%;width:45%;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);animation:flow 2.7s linear infinite}
@@ -391,7 +382,6 @@ tbody tr:hover{background:#f4f9ff}
       <button type="button" class="sub-tab" data-sub-tab="revenue">Revenue</button>
     </nav>
 
-    <!-- Shared Filter Bar for Productivity & Revenue -->
     <section class="filters" id="perfFilters" style="margin-top:8px">
       <div class="field"><label>Company</label><select id="perfCompanyFilter"><option value="">All Companies</option></select></div>
       <div class="field">
@@ -437,35 +427,38 @@ tbody tr:hover{background:#f4f9ff}
           <div class="donut-exec-wrap">
             <div class="donut-canvas-box">
               <canvas id="milestonePieChart"></canvas>
-              <div class="donut-exec-center">
-                <small>Total Earned</small>
-                <b id="mPieCenterVal">Rp 0</b>
-              </div>
+              <div class="donut-exec-center"><small>Total Earned</small><b id="mPieCenterVal">Rp 0</b></div>
             </div>
             <div class="donut-legend-list" id="mPieLegendList"></div>
           </div>
         </div>
       </section>
 
-      <div class="sectionhead"><h2>TL Account Productivity &amp; PO Earnings Ranking</h2><small>Sorted by Total Earned PO Amount (Rp)</small></div>
+      <div class="sectionhead">
+        <h2>TL Account Productivity &amp; PO Earnings Ranking</h2>
+        <div style="display:flex;align-items:center;gap:10px">
+          <small id="prodRankingNote">Latest period first · Top 1–3 by Earned PO</small>
+          <button class="btn secondary" id="prodReset" type="button" style="padding:5px 10px;font-size:11px">Reset Table Filters</button>
+        </div>
+      </div>
       <section class="card" style="padding:0">
         <div class="tablewrap">
-          <table>
+          <table id="prodTable">
             <thead class="navy-thead">
               <tr>
                 <th>Rank</th>
-                <th>Delivery Region</th>
-                <th>TL Account</th>
-                <th>Company</th>
-                <th>PO Category</th>
-                <th>Period</th>
-                <th class="num">MOS Sites</th>
+                <th><div class="th-flex"><span>Delivery Region</span><button type="button" class="th-btn prod-th-btn" data-col="region" data-label="Delivery Region"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>TL Account</span><button type="button" class="th-btn prod-th-btn" data-col="tl" data-label="TL Account"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Company</span><button type="button" class="th-btn prod-th-btn" data-col="company" data-label="Company"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>PO Category</span><button type="button" class="th-btn prod-th-btn" data-col="poCat" data-label="PO Category"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Period</span><button type="button" class="th-btn prod-th-btn" data-col="period" data-label="Period"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th class="num"><div class="th-flex"><span>MOS</span><button type="button" class="th-btn prod-th-btn" data-col="mos" data-label="MOS Sites"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
                 <th class="num">Install (40%)</th>
                 <th class="num">Integ (20%)</th>
                 <th class="num">ATP L1 / SIR (20%)</th>
                 <th class="num">M-10 ATP (20%)</th>
-                <th class="num">Dismantle Drop (NE 30% | FE 30% | M-08b 40%)</th>
-                <th class="num">Total Earned PO (Rp)</th>
+                <th class="num col-dism-drop" title="NE 30% | FE 30% | M-08b 40%">Dismantle Drop<small>(NE 30 · FE 30 · M08b 40)</small></th>
+                <th class="num"><div class="th-flex"><span>Total Earned PO (Rp)</span><button type="button" class="th-btn prod-th-btn" data-col="earned" data-label="Total Earned PO"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
               </tr>
             </thead>
             <tbody id="prodRows"><tr><td colspan="13" class="empty">Loading data...</td></tr></tbody>
@@ -489,20 +482,20 @@ tbody tr:hover{background:#f4f9ff}
           <table>
             <thead>
               <tr>
-                <th><div class="th-flex"><span>Operator</span><button type="button" class="th-btn" data-col="operator" data-label="Operator"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>Delivery Region</span><button type="button" class="th-btn" data-col="region" data-label="Delivery Region"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>Site ID</span><button type="button" class="th-btn" data-col="site_id" data-label="Site ID"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>DU Name</span><button type="button" class="th-btn" data-col="du_name" data-label="DU Name"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>SOW</span><button type="button" class="th-btn" data-col="sow" data-label="SOW"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>TL Account</span><button type="button" class="th-btn" data-col="tl_account" data-label="TL Account"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>PO Category</span><button type="button" class="th-btn" data-col="po_category" data-label="PO Category"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>MOS</span><button type="button" class="th-btn" data-col="mos_display" data-label="MOS"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>Installation</span><button type="button" class="th-btn" data-col="install_display" data-label="Installation"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>Integration</span><button type="button" class="th-btn" data-col="integ_display" data-label="Integration"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>ATP Approved</span><button type="button" class="th-btn" data-col="atp_display" data-label="ATP Approved"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>GAP</span><button type="button" class="th-btn" data-col="gap_val" data-label="GAP"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span id="thDismantleOrSir">Dismantle</span><button type="button" class="th-btn" data-col="dismantle_col" data-label="Dismantle / SIR"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
-                <th><div class="th-flex"><span>ATP Status</span><button type="button" class="th-btn" data-col="milestone_status" data-label="ATP Status"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Operator</span><button type="button" class="th-btn dt-th-btn" data-col="operator" data-label="Operator"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Delivery Region</span><button type="button" class="th-btn dt-th-btn" data-col="region" data-label="Delivery Region"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Site ID</span><button type="button" class="th-btn dt-th-btn" data-col="site_id" data-label="Site ID"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>DU Name</span><button type="button" class="th-btn dt-th-btn" data-col="du_name" data-label="DU Name"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>SOW</span><button type="button" class="th-btn dt-th-btn" data-col="sow" data-label="SOW"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>TL Account</span><button type="button" class="th-btn dt-th-btn" data-col="tl_account" data-label="TL Account"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>PO Category</span><button type="button" class="th-btn dt-th-btn" data-col="po_category" data-label="PO Category"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>MOS</span><button type="button" class="th-btn dt-th-btn" data-col="mos_display" data-label="MOS"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Installation</span><button type="button" class="th-btn dt-th-btn" data-col="install_display" data-label="Installation"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>Integration</span><button type="button" class="th-btn dt-th-btn" data-col="integ_display" data-label="Integration"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>ATP Approved</span><button type="button" class="th-btn dt-th-btn" data-col="atp_display" data-label="ATP Approved"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>GAP</span><button type="button" class="th-btn dt-th-btn" data-col="gap_val" data-label="GAP"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span id="thDismantleOrSir">Dismantle</span><button type="button" class="th-btn dt-th-btn" data-col="dismantle_col" data-label="Dismantle / SIR"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
+                <th><div class="th-flex"><span>ATP Status</span><button type="button" class="th-btn dt-th-btn" data-col="milestone_status" data-label="ATP Status"><svg viewBox="0 0 16 16"><path d="M1.5 2h13l-5 6v5l-3 1.5V8l-5-6z"/></svg></button></div></th>
               </tr>
             </thead>
             <tbody id="siteRows"><tr><td colspan="14" class="empty">Loading production data...</td></tr></tbody>
@@ -528,10 +521,7 @@ tbody tr:hover{background:#f4f9ff}
           <div class="donut-exec-wrap">
             <div class="donut-canvas-box">
               <canvas id="revCatChart"></canvas>
-              <div class="donut-exec-center">
-                <small>Total Revenue</small>
-                <b id="revCatCenterVal">Rp 0</b>
-              </div>
+              <div class="donut-exec-center"><small>Total Revenue</small><b id="revCatCenterVal">Rp 0</b></div>
             </div>
             <div class="donut-legend-list" id="revCatLegendList"></div>
           </div>
@@ -567,13 +557,23 @@ tbody tr:hover{background:#f4f9ff}
   <p class="smallmuted" style="margin:18px 3px">Data source: XL SMART South Sumatera, XL SMART Central Sumatera, Telkomsel South Sumatera, and TL Master sheets. Verify milestone definitions before operational sign-off.</p>
 </main>
 
-<!-- Popover Filter Column -->
+<!-- Popover Filter Column (Detailed Site Table) -->
 <div class="col-popover" id="colPopover">
   <div class="pop-title" id="popTitle">Filter Column</div>
   <div class="pop-sort"><button type="button" id="popSortAsc">Sort A → Z</button><button type="button" id="popSortDesc">Sort Z → A</button></div>
   <label class="pop-item" style="font-weight:700;border-bottom:1px solid #edf0f5;padding-bottom:6px"><input type="checkbox" id="popSelectAll" checked><span>(Select All)</span></label>
   <div class="pop-list" id="popList"></div>
   <div class="pop-actions"><button type="button" class="pop-clear" id="popClear">Clear</button><button type="button" class="pop-apply" id="popApply">Apply</button></div>
+</div>
+
+<!-- Popover Filter Column (Productivity Ranking Table) -->
+<div class="col-popover" id="prodColPopover">
+  <div class="pop-title" id="prodPopTitle">Filter Column</div>
+  <div class="pop-sort"><button type="button" id="prodPopSortAsc">Sort Asc (Low → High)</button><button type="button" id="prodPopSortDesc">Sort Desc (High → Low)</button></div>
+  <input type="text" class="pop-search" id="prodPopSearch" placeholder="Search value...">
+  <label class="pop-item" style="font-weight:700;border-bottom:1px solid #edf0f5;padding-bottom:6px"><input type="checkbox" id="prodPopSelectAll" checked><span>(Select All)</span></label>
+  <div class="pop-list" id="prodPopList"></div>
+  <div class="pop-actions"><button type="button" class="pop-clear" id="prodPopClear">Clear</button><button type="button" class="pop-apply" id="prodPopApply">Apply</button></div>
 </div>
 
 <!-- Modal Detail Site -->
@@ -612,8 +612,9 @@ const DEFAULT_SUPABASE_KEY='sb_publishable_ld_COq336GHWR5y5qAdRow_vYlxPI_0';
 let sb=null,user=null,isAdmin=false,allRows=[],filteredRows=[],detailMatchedRows=[],charts={};
 let tlMasterMap=new Map();
 let colSelections={},activeSort={col:'',dir:1},activePopCol='';
+let prodColSelections={},prodActiveSort={col:'period_latest',dir:-1},activeProdPopCol='';
 let periodMode='monthly',tlStatusFilter='active';
-let lastProdAgg=[];
+let lastProdBaseRows=[],lastProdRenderedRows=[];
 
 const $=id=>document.getElementById(id);
 const clean=v=>v===null||v===undefined?'':String(v).trim();
@@ -623,12 +624,7 @@ const valid=v=>{const x=clean(v).toLowerCase();return x!==''&&!['-','—','na','
 const toNum=v=>{if(typeof v==='number')return isFinite(v)?v:0;const s=clean(v).replace(/[^0-9.\-]/g,'');const n=parseFloat(s);return isFinite(n)?n:0};
 const fmt=n=>Number(n||0).toLocaleString('en-US');
 const fmtRp=n=>'Rp '+Math.round(Number(n||0)).toLocaleString('id-ID');
-const fmtCompactRp=n=>{
-  const v=Number(n||0);
-  if(v>=1e9)return 'Rp '+(v/1e9).toFixed(2)+'M';
-  if(v>=1e6)return 'Rp '+(v/1e6).toFixed(1)+'Jt';
-  return fmtRp(v);
-};
+const fmtCompactRp=n=>{const v=Number(n||0);if(v>=1e9)return 'Rp '+(v/1e9).toFixed(2)+'M';if(v>=1e6)return 'Rp '+(v/1e6).toFixed(1)+'Jt';return fmtRp(v)};
 const pct=(a,b)=>b?`${(100*a/b).toFixed(1)}%`:'—';
 const isExcludedUnassignedSow=v=>{const s=clean(v).toLowerCase();return !s||s==='unassigned'||s.includes('unassigned')};
 const isDone=v=>{
@@ -648,53 +644,32 @@ function normalizePoCat(v){
   if(s.includes('service package'))return 'Service Package';
   return clean(v);
 }
-
 function asDateStr(v){
   if(!valid(v))return '';
   if(v instanceof Date&&!isNaN(v))return `${v.getUTCFullYear()}-${String(v.getUTCMonth()+1).padStart(2,'0')}-${String(v.getUTCDate()).padStart(2,'0')}`;
-  if(typeof v==='number'&&v>20000&&v<80000&&window.XLSX?.SSF){
-    const d=XLSX.SSF.parse_date_code(Math.floor(v));
-    if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
-  }
+  if(typeof v==='number'&&v>20000&&v<80000&&window.XLSX?.SSF){const d=XLSX.SSF.parse_date_code(Math.floor(v));if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`}
   const s=clean(v);
-  if(/^\d{5}(\.\d+)?$/.test(s)&&window.XLSX?.SSF){
-    const d=XLSX.SSF.parse_date_code(Math.floor(Number(s)));
-    if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
-  }
+  if(/^\d{5}(\.\d+)?$/.test(s)&&window.XLSX?.SSF){const d=XLSX.SSF.parse_date_code(Math.floor(Number(s)));if(d)return `${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`}
   const iso=s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/);
   if(iso)return `${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;
   const dmy=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
-  if(dmy){
-    const yr=dmy[3].length===2?'20'+dmy[3]:dmy[3];
-    const p1=Number(dmy[1]),p2=Number(dmy[2]);
-    return `${yr}-${String(p1>12?p2:p1).padStart(2,'0')}-${String(p1>12?p1:p2).padStart(2,'0')}`;
-  }
+  if(dmy){const yr=dmy[3].length===2?'20'+dmy[3]:dmy[3];const p1=Number(dmy[1]),p2=Number(dmy[2]);return `${yr}-${String(p1>12?p2:p1).padStart(2,'0')}-${String(p1>12?p1:p2).padStart(2,'0')}`}
   const d=new Date(s);
   return !isNaN(d)?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`:'';
 }
-
 function getPeriodLabel(isoDate, mode){
   if(mode==='all')return 'All Time';
   if(!isoDate)return 'No Date';
-  const d=new Date(isoDate+'T00:00:00');
-  if(isNaN(d))return 'No Date';
-  if(mode==='weekly'){
-    const start=new Date(d.getFullYear(),0,1);
-    const week=Math.ceil((((d-start)/86400000)+start.getDay()+1)/7);
-    return `${d.getFullYear()}-W${String(week).padStart(2,'0')}`;
-  }
+  const d=new Date(isoDate+'T00:00:00');if(isNaN(d))return 'No Date';
+  if(mode==='weekly'){const start=new Date(d.getFullYear(),0,1);const week=Math.ceil((((d-start)/86400000)+start.getDay()+1)/7);return `${d.getFullYear()}-W${String(week).padStart(2,'0')}`}
   return isoDate.slice(0,7);
 }
-
 function hasDateValue(v){return Boolean(asDateStr(v))}
 function getMatchingFieldEntries(r,pred){return Object.entries(r||{}).filter(([k])=>pred(norm(k)))}
 function getAtpL4DateEntries(r){
   const op=clean(r?.operator).toUpperCase(),src=clean(r?.source_table).toLowerCase();
   const isTsel=op.includes('TELKOMSEL')||op.includes('TSEL')||src.includes('tsel');
-  return getMatchingFieldEntries(r,k=>{
-    if(k.includes('l1')||k.includes('l2')||k.includes('l3'))return false;
-    return isTsel?(k.includes('m10')||k.includes('atp')):(k.includes('l4')||k==='atpdate'||k==='atpapproveddate');
-  });
+  return getMatchingFieldEntries(r,k=>!(k.includes('l1')||k.includes('l2')||k.includes('l3'))&&(isTsel?(k.includes('m10')||k.includes('atp')):(k.includes('l4')||k==='atpdate'||k==='atpapproveddate')));
 }
 function getAtpL1DateEntries(r){return getMatchingFieldEntries(r,k=>!k.includes('l2')&&!k.includes('l3')&&!k.includes('l4')&&k.includes('l1')&&(k.includes('atp')||k.includes('m10')))}
 function isFinalAtpApproved(r){return getAtpL4DateEntries(r).some(([,v])=>hasDateValue(v))}
@@ -702,17 +677,8 @@ function isAtpL1Approved(r){return getAtpL1DateEntries(r).some(([,v])=>hasDateVa
 function getFinalAtpRaw(r){for(const [,v] of getAtpL4DateEntries(r)){if(hasDateValue(v))return v}return ''}
 function getM08bDate(r){for(const [,v] of getMatchingFieldEntries(r,k=>k.includes('08b'))){const dt=asDateStr(v);if(dt)return dt}return ''}
 function getM09SirDate(r){for(const [,v] of getMatchingFieldEntries(r,k=>k.includes('09')||k.includes('sir'))){const dt=asDateStr(v);if(dt)return dt}return ''}
-function getCategoryValue(r){
-  if(clean(r.category))return clean(r.category);
-  const f=getMatchingFieldEntries(r,k=>k==='category'||(k.includes('category')&&!k.includes('dismantle')&&!k.includes('po'))).find(([,v])=>clean(v)!=='');
-  return f?clean(f[1]):(clean(r.overview)||'');
-}
-function normalizeOperator(opRaw,srcRaw){
-  const op=clean(opRaw).toUpperCase(),src=clean(srcRaw).toLowerCase();
-  if(op.includes('TELKOMSEL')||op.includes('TSEL')||src.includes('tsel'))return 'TELKOMSEL';
-  if(op.includes('XL')||src.includes('xl'))return 'XL SMART';
-  return clean(opRaw)||'Unassigned';
-}
+function getCategoryValue(r){if(clean(r.category))return clean(r.category);const f=getMatchingFieldEntries(r,k=>k==='category'||(k.includes('category')&&!k.includes('dismantle')&&!k.includes('po'))).find(([,v])=>clean(v)!=='');return f?clean(f[1]):(clean(r.overview)||'')}
+function normalizeOperator(opRaw,srcRaw){const op=clean(opRaw).toUpperCase(),src=clean(srcRaw).toLowerCase();if(op.includes('TELKOMSEL')||op.includes('TSEL')||src.includes('tsel'))return 'TELKOMSEL';if(op.includes('XL')||src.includes('xl'))return 'XL SMART';return clean(opRaw)||'Unassigned'}
 
 function normalizeViewRow(r){
   const operatorVal=normalizeOperator(r.operator,r.source_table);
@@ -731,13 +697,11 @@ function normalizeViewRow(r){
   const m08DateStr=getM08bDate(r),m08Done=Boolean(m08DateStr);
   const m09DateStr=getM09SirDate(r),m09Done=Boolean(m09DateStr);
   const dismNeDone=isDone(r.dismantle_ne),dismFeDone=isDone(r.dismantle_fe);
-
   const rawDismCat=clean(r.dismantle_category)||clean(r.dismantle_status)||'';
   const dismNorm=rawDismCat.toLowerCase();
   const isDismKeep=dismNorm.includes('keep'),isDismDrop=dismNorm.includes('drop');
   const isDismScope=isDismKeep||isDismDrop||norm(sowVal).includes('dismantle');
   const dismCat=rawDismCat||(m08Done?'Dated':'—');
-
   const atpStat=clean(r.milestone_status)||clean(r.milestone_status_atp)||clean(r.atp_status)||(atpDone?'ATP Approved':'Pending');
   const hasAnyAtpSub=operatorVal==='TELKOMSEL'?m09Done:atpL1Done;
   const sortDate=asDateStr(atpRaw)||asDateStr(m09DateStr)||asDateStr(integRaw)||asDateStr(instRaw)||asDateStr(mosRaw)||asDateStr(r.source_updated_at)||'';
@@ -754,21 +718,12 @@ function normalizeViewRow(r){
   const poAmount=totalPoCol>0?totalPoCol:compSum;
 
   let eInst=0,eInteg=0,eL1=0,eL4=0,eNe=0,eFe=0,eM08=0;
-  if(isDismDrop){
-    if(dismNeDone)eNe=poAmount*0.30;
-    if(dismFeDone)eFe=poAmount*0.30;
-    if(m08Done)eM08=poAmount*0.40;
-  }else{
-    if(installDone)eInst=poAmount*0.40;
-    if(integDone)eInteg=poAmount*0.20;
-    if(operatorVal==='TELKOMSEL'?m09Done:atpL1Done)eL1=poAmount*0.20;
-    if(atpDone)eL4=poAmount*0.20;
-  }
+  if(isDismDrop){if(dismNeDone)eNe=poAmount*0.30;if(dismFeDone)eFe=poAmount*0.30;if(m08Done)eM08=poAmount*0.40}
+  else{if(installDone)eInst=poAmount*0.40;if(integDone)eInteg=poAmount*0.20;if(operatorVal==='TELKOMSEL'?m09Done:atpL1Done)eL1=poAmount*0.20;if(atpDone)eL4=poAmount*0.20}
   const earnedPo=eInst+eInteg+eL1+eL4+eNe+eFe+eM08;
 
   return {
-    ...r,
-    operator:operatorVal,region:regionVal,sow:sowVal,site_id:siteIdVal,du_name:duNameVal,
+    ...r,operator:operatorVal,region:regionVal,sow:sowVal,site_id:siteIdVal,du_name:duNameVal,
     tl_account:tlAccount,tl_key:tlKey,tl_status:tlStatus,company:companyVal,po_category:poCatVal,
     po_amount:poAmount,e_inst:eInst,e_integ:eInteg,e_l1:eL1,e_l4:eL4,e_ne:eNe,e_fe:eFe,e_m08:eM08,
     e_dism_drop:eNe+eFe+eM08,earned_po:earnedPo,
@@ -778,10 +733,8 @@ function normalizeViewRow(r){
     m08_done:m08Done,m09_done:m09Done,dism_keep:isDismKeep,dism_drop:isDismDrop,dism_scope:isDismScope,
     gap_val:(mosDone&&!atpDone)?1:0,
     m08_date_display:m08DateStr||'—',m09_date_display:m09DateStr||'—',
-    mos_display:asDateStr(mosRaw)||clean(mosRaw)||'—',
-    install_display:asDateStr(instRaw)||clean(instRaw)||'—',
-    integ_display:asDateStr(integRaw)||clean(integRaw)||'—',
-    atp_display:atpDone?(asDateStr(atpRaw)||clean(atpRaw)||'—'):'—',
+    mos_display:asDateStr(mosRaw)||clean(mosRaw)||'—',install_display:asDateStr(instRaw)||clean(instRaw)||'—',
+    integ_display:asDateStr(integRaw)||clean(integRaw)||'—',atp_display:atpDone?(asDateStr(atpRaw)||clean(atpRaw)||'—'):'—',
     dismantle_category:dismCat,milestone_status:atpStat,sort_date:sortDate
   };
 }
@@ -804,26 +757,17 @@ async function connect(){
     $('connectionPill').textContent='CONNECTED';$('connectionPill').style.background='#16845f';
     await loadData();
     subscribe();
-  }catch(e){
-    setStatus('Connection failed: '+e.message,false);
-    $('connectionPill').textContent='CONNECTION ERROR';
-  }
+  }catch(e){setStatus('Connection failed: '+e.message,false);$('connectionPill').textContent='CONNECTION ERROR'}
 }
-
 function updateAuthUI(){
-  if(user&&isAdmin){
-    $('uploadControl').classList.remove('hidden');$('openAuthBtn').classList.add('hidden');
-    $('logoutBtn').classList.remove('hidden');$('logoutBtn').textContent=`Logout (${user.email})`;
-  }else{
-    $('uploadControl').classList.add('hidden');$('openAuthBtn').classList.remove('hidden');$('logoutBtn').classList.add('hidden');
-  }
+  if(user&&isAdmin){$('uploadControl').classList.remove('hidden');$('openAuthBtn').classList.add('hidden');$('logoutBtn').classList.remove('hidden');$('logoutBtn').textContent=`Logout (${user.email})`}
+  else{$('uploadControl').classList.add('hidden');$('openAuthBtn').classList.remove('hidden');$('logoutBtn').classList.add('hidden')}
 }
 async function checkAdmin(){
   if(!sb||!user){isAdmin=false;updateAuthUI();return false}
   const {data,error}=await sb.from('dashboard_admins').select('user_id').eq('user_id',user.id).maybeSingle();
   isAdmin=!error&&!!data;updateAuthUI();return isAdmin;
 }
-
 function pickField(raw,cands){
   const entries=Object.entries(raw||{});
   for(const c of cands){const t=norm(c);const f=entries.find(([k])=>norm(k)===t);if(f&&valid(f[1]))return f[1]}
@@ -837,69 +781,31 @@ async function handleExcelUpload(e){
   try{
     setStatus(`Reading ${file.name}...`,true);
     const wb=XLSX.read(await file.arrayBuffer(),{type:'array',cellDates:false});
-
     const tlSheetName=wb.SheetNames.find(n=>norm(n)==='tlmaster');
     if(tlSheetName){
       const rawTl=XLSX.utils.sheet_to_json(wb.Sheets[tlSheetName],{defval:''});
-      const tlItems=rawTl.map(r=>({
-        tl_account:clean(pickField(r,['tl_account','tl account'])),
-        delivery_region:clean(pickField(r,['delivery_region','delivery region'])),
-        company:clean(pickField(r,['company'])),
-        remark:clean(pickField(r,['remark','status'])).toLowerCase()||'active'
-      })).filter(x=>x.tl_account);
-      if(tlItems.length){
-        try{await sb.from('tl_master').upsert(tlItems,{onConflict:'tl_account'})}catch(_){}
-      }
+      const tlItems=rawTl.map(r=>({tl_account:clean(pickField(r,['tl_account','tl account'])),delivery_region:clean(pickField(r,['delivery_region','delivery region'])),company:clean(pickField(r,['company'])),remark:clean(pickField(r,['remark','status'])).toLowerCase()||'active'})).filter(x=>x.tl_account);
+      if(tlItems.length){try{await sb.from('tl_master').upsert(tlItems,{onConflict:'tl_account'})}catch(_){}}
     }
-
     const sheetToTable={'tracker xls-ss':'tracker_xl_ss','tracker xls-cs':'tracker_xl_cs','tracker tsel':'tracker_tsel'};
     const sheets=wb.SheetNames.filter(n=>Boolean(sheetToTable[clean(n).toLowerCase()]));
     if(!sheets.length)return setStatus('Error: Required tracker sheets not found.',false);
-
     const grouped={tracker_tsel:new Map(),tracker_xl_cs:new Map(),tracker_xl_ss:new Map()};
     let skipped=0;
     for(const sName of sheets){
       const rawRows=XLSX.utils.sheet_to_json(wb.Sheets[sName],{defval:''});
       const tbl=sheetToTable[clean(sName).toLowerCase()];
       rawRows.forEach(raw=>{
-        const duId=clean(pickField(raw,['du_id','du id']));
-        const reg=clean(pickField(raw,['delivery_region','delivery region','region_group','region']));
-        const sow=clean(pickField(raw,['sow','detail_sow']));
+        const duId=clean(pickField(raw,['du_id','du id'])),reg=clean(pickField(raw,['delivery_region','delivery region','region_group','region'])),sow=clean(pickField(raw,['sow','detail_sow']));
         if(!valid(duId)||!valid(reg)||isExcludedUnassignedSow(sow)){skipped++;return}
-
         const totPo=toNum(pickField(raw,['total po amount','total_po_amount','po amount']));
-        const posp=toNum(pickField(raw,['amount posp convertion','amount_posp_convertion']));
-        const poSp=toNum(pickField(raw,['amount po sp','amount_po_sp']));
-        const poSb=toNum(pickField(raw,['amount po sb','amount_po_sb']));
-        const effPo=totPo>0?totPo:(posp+poSp+poSb);
-
-        grouped[tbl].set(duId,{
-          du_id:duId,du_name:clean(pickField(raw,['du_name','du name'])),sow,
-          category:clean(pickField(raw,['category','overview'])),delivery_region:reg,
-          tl_account:clean(pickField(raw,['tl account','tl_account'])),
-          company:clean(pickField(raw,['company','subcontractor'])),
-          po_category:normalizePoCat(pickField(raw,['po category','po_category'])),
-          po_amount:effPo,
-          mos_date:asDateStr(pickField(raw,['m-04 mos','m-04','m04','mos']))||null,
-          installation_date:asDateStr(pickField(raw,['m-05 installation complated','m-05 installation completed','m-05','m05']))||null,
-          integration_date:asDateStr(pickField(raw,['m-06a integration','m-06 integrated','m-06a','m-06']))||null,
-          m09_sir:asDateStr(pickField(raw,['m-09 sir approved','m_09_sir_approved','m-09','sir approved']))||null,
-          atp_l1:asDateStr(pickField(raw,['m-10 atp approved (l1)','m-10 atp apv l1','l1']))||null,
-          atp_l4:tbl==='tracker_tsel'?asDateStr(pickField(raw,['m-10 atp approved','m-10'])):asDateStr(pickField(raw,['m-10 atp approved (l4)','m-10 atp apv (l4)','l4'])),
-          dismantle_category:clean(pickField(raw,['dismantle category','dismantle_category'])),
-          dismantle_ne:asDateStr(pickField(raw,['dismantle ne','dismantle_ne']))||null,
-          dismantle_fe:asDateStr(pickField(raw,['dismantle fe','dismantle_fe']))||null,
-          m08b:asDateStr(pickField(raw,['m-08b aproved','m-08b','m08b']))||null,
-          milestone_status:clean(pickField(raw,['milestone status atp','milestone status','milestone_status'])),
-          source_updated_at:new Date().toISOString()
-        });
+        const effPo=totPo>0?totPo:(toNum(pickField(raw,['amount posp convertion','amount_posp_convertion']))+toNum(pickField(raw,['amount po sp','amount_po_sp']))+toNum(pickField(raw,['amount po sb','amount_po_sb'])));
+        grouped[tbl].set(duId,{du_id:duId,du_name:clean(pickField(raw,['du_name','du name'])),sow,category:clean(pickField(raw,['category','overview'])),delivery_region:reg,tl_account:clean(pickField(raw,['tl account','tl_account'])),company:clean(pickField(raw,['company','subcontractor'])),po_category:normalizePoCat(pickField(raw,['po category','po_category'])),po_amount:effPo,mos_date:asDateStr(pickField(raw,['m-04 mos','m-04','m04','mos']))||null,installation_date:asDateStr(pickField(raw,['m-05 installation complated','m-05 installation completed','m-05','m05']))||null,integration_date:asDateStr(pickField(raw,['m-06a integration','m-06 integrated','m-06a','m-06']))||null,m09_sir:asDateStr(pickField(raw,['m-09 sir approved','m_09_sir_approved','m-09','sir approved']))||null,atp_l1:asDateStr(pickField(raw,['m-10 atp approved (l1)','m-10 atp apv l1','l1']))||null,atp_l4:tbl==='tracker_tsel'?asDateStr(pickField(raw,['m-10 atp approved','m-10'])):asDateStr(pickField(raw,['m-10 atp approved (l4)','m-10 atp apv (l4)','l4'])),dismantle_category:clean(pickField(raw,['dismantle category','dismantle_category'])),dismantle_ne:asDateStr(pickField(raw,['dismantle ne','dismantle_ne']))||null,dismantle_fe:asDateStr(pickField(raw,['dismantle fe','dismantle_fe']))||null,m08b:asDateStr(pickField(raw,['m-08b aproved','m-08b','m08b']))||null,milestone_status:clean(pickField(raw,['milestone status atp','milestone status','milestone_status'])),source_updated_at:new Date().toISOString()});
       });
     }
-
     const totalValid=Object.values(grouped).reduce((a,m)=>a+m.size,0);
     if(!totalValid)return setStatus('No valid rows found.',false);
     if(!(await askConfirmation(`Found ${fmt(totalValid)} valid rows (${skipped} skipped). Replace database data?`)))return applyFilters();
-
     for(const [tbl,mp] of Object.entries(grouped)){
       const {error:trErr}=await sb.rpc('truncate_tracker_table',{target_table:tbl});
       if(trErr)throw new Error(`${tbl}: ${trErr.message}`);
@@ -908,100 +814,51 @@ async function handleExcelUpload(e){
         if(tbl==='tracker_xl_ss')return{du_id:rec.du_id,du_name:rec.du_name||null,sow:rec.sow||null,category:rec.category||null,delivery_region:rec.delivery_region,tl_account:rec.tl_account||null,company:rec.company||null,po_category:rec.po_category||null,po_amount:rec.po_amount||0,m_04_mos:rec.mos_date,m_05_installation_complated:rec.installation_date,m_06a_integration:rec.integration_date,m_10_atp_approved_l1:rec.atp_l1,m_10_atp_approved_l4:rec.atp_l4,dismantle_category:rec.dismantle_category||null,dismantle_ne:rec.dismantle_ne,dismantle_fe:rec.dismantle_fe,m_08b_aproved:rec.m08b,milestone_status_atp:rec.milestone_status||null,source_updated_at:rec.source_updated_at};
         return{du_id:rec.du_id,du_name:rec.du_name||null,sow:rec.sow||null,category:rec.category||null,delivery_region:rec.delivery_region,tl_account:rec.tl_account||null,company:rec.company||null,po_category:rec.po_category||null,po_amount:rec.po_amount||0,m_04_mos:rec.mos_date,m_05_installation_completed:rec.installation_date,m_06a_integration:rec.integration_date,m_10_atp_approved_l1:rec.atp_l1,m_10_atp_apv_l4:rec.atp_l4,dismantle_category:rec.dismantle_category||null,dismantle_ne:rec.dismantle_ne,dismantle_fe:rec.dismantle_fe,m_08b:rec.m08b,milestone_status:rec.milestone_status||null,source_updated_at:rec.source_updated_at};
       });
-      for(let i=0;i<items.length;i+=500){
-        const chunk=items.slice(i,i+500);
-        const {error}=await sb.from(tbl).insert(chunk);
-        if(error)throw new Error(`${tbl}: ${error.message}`);
-      }
+      for(let i=0;i<items.length;i+=500){const {error}=await sb.from(tbl).insert(items.slice(i,i+500));if(error)throw new Error(`${tbl}: ${error.message}`)}
     }
-    await loadData();
-    setStatus(`Successfully replaced ${fmt(totalValid)} records.`,true);
+    await loadData();setStatus(`Successfully replaced ${fmt(totalValid)} records.`,true);
   }catch(err){setStatus('Upload failed: '+err.message,false)}finally{e.target.value=''}
 }
 
 async function loadData(){
   if(!sb)return;
   tlMasterMap=new Map();
-  try{
-    const {data:tm}=await sb.from('tl_master').select('*');
-    if(tm&&tm.length){tm.forEach(x=>tlMasterMap.set(clean(x.tl_account).toLowerCase(),x))}
-  }catch(_){}
-
+  try{const {data:tm}=await sb.from('tl_master').select('*');if(tm&&tm.length)tm.forEach(x=>tlMasterMap.set(clean(x.tl_account).toLowerCase(),x))}catch(_){}
   let rows=[],from=0,step=1000;
-  while(true){
-    const {data,error}=await sb.from(TABLE).select('*').range(from,from+step-1);
-    if(error){setStatus('Could not load records: '+error.message,false);return}
-    if(!data||!data.length)break;
-    rows=rows.concat(data);
-    if(data.length<step)break;
-    from+=step;
-  }
-
+  while(true){const {data,error}=await sb.from(TABLE).select('*').range(from,from+step-1);if(error){setStatus('Could not load records: '+error.message,false);return}if(!data||!data.length)break;rows=rows.concat(data);if(data.length<step)break;from+=step}
   const extraMap=new Map();
-  for(const srcTbl of ['tracker_xl_ss','tracker_xl_cs','tracker_tsel']){
-    try{
-      const {data:sd}=await sb.from(srcTbl).select('*');
-      if(sd)sd.forEach(x=>extraMap.set(clean(x.du_id),x));
-    }catch(_){}
-  }
-  rows=rows.map(r=>{
-    const ex=extraMap.get(clean(r.du_id))||{};
-    return {...ex,...r,tl_account:r.tl_account||ex.tl_account,company:r.company||ex.company,po_category:r.po_category||ex.po_category,po_amount:r.po_amount??ex.po_amount,dismantle_ne:r.dismantle_ne||ex.dismantle_ne,dismantle_fe:r.dismantle_fe||ex.dismantle_fe,category:r.category||ex.category,m_09_sir_approved:r.m_09_sir_approved||ex.m_09_sir_approved,m_10_atp_approved_l1:r.m_10_atp_approved_l1||ex.m_10_atp_approved_l1,dismantle_category:r.dismantle_category||ex.dismantle_category};
-  });
-
+  for(const srcTbl of ['tracker_xl_ss','tracker_xl_cs','tracker_tsel']){try{const {data:sd}=await sb.from(srcTbl).select('*');if(sd)sd.forEach(x=>extraMap.set(clean(x.du_id),x))}catch(_){}}
+  rows=rows.map(r=>{const ex=extraMap.get(clean(r.du_id))||{};return {...ex,...r,tl_account:r.tl_account||ex.tl_account,company:r.company||ex.company,po_category:r.po_category||ex.po_category,po_amount:r.po_amount??ex.po_amount,dismantle_ne:r.dismantle_ne||ex.dismantle_ne,dismantle_fe:r.dismantle_fe||ex.dismantle_fe,category:r.category||ex.category,m_09_sir_approved:r.m_09_sir_approved||ex.m_09_sir_approved,m_10_atp_approved_l1:r.m_10_atp_approved_l1||ex.m_10_atp_approved_l1,dismantle_category:r.dismantle_category||ex.dismantle_category}});
   allRows=rows.map(normalizeViewRow).filter(r=>!isExcludedUnassignedSow(r.sow));
-  populateFilters();
-  applyFilters();
+  populateFilters();applyFilters();
   $('lastUpdated').textContent='Last update: '+new Date().toLocaleString();
 }
-
 function subscribe(){
   if(!sb)return;
   if(typeof sb.removeAllChannels==='function')sb.removeAllChannels();
   ['tracker_tsel','tracker_xl_cs','tracker_xl_ss'].forEach(t=>sb.channel('live-'+t).on('postgres_changes',{event:'*',schema:'public',table:t},()=>loadData()).subscribe());
 }
-
 function populateFilters(){
   const fill=(id,vals,lbl)=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML=`<option value="">${lbl}</option>`+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');el.value=old};
-  fill('regionFilter',allRows.map(r=>r.region),'All Regions');
-  fill('sowFilter',allRows.map(r=>r.sow),'All SOW');
-  fill('perfCompanyFilter',allRows.map(r=>r.company),'All Companies');
-  fill('perfPoCatFilter',allRows.map(r=>r.po_category),'All PO Categories');
-
-  const tlListEl=$('perfTlList');
-  if(tlListEl){
-    const uTls=[...new Set(allRows.map(r=>r.tl_account).filter(Boolean))].sort();
-    tlListEl.innerHTML=uTls.map(v=>`<option value="${esc(v)}">`).join('');
-  }
+  fill('regionFilter',allRows.map(r=>r.region),'All Regions');fill('sowFilter',allRows.map(r=>r.sow),'All SOW');
+  fill('perfCompanyFilter',allRows.map(r=>r.company),'All Companies');fill('perfPoCatFilter',allRows.map(r=>r.po_category),'All PO Categories');
+  const tlListEl=$('perfTlList');if(tlListEl)tlListEl.innerHTML=[...new Set(allRows.map(r=>r.tl_account).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">`).join('');
 }
-
 function applyFilters(){
   const op=$('operatorFilter').value,sow=$('sowFilter').value,from=$('dateFrom').value,to=$('dateTo').value;
   let reg=$('regionFilter').value;
   if(op==='TELKOMSEL'&&reg==='Central Sumatera'){$('regionFilter').value='';reg=''}
   filteredRows=allRows.filter(r=>!isExcludedUnassignedSow(r.sow)&&(!op||r.operator===op)&&(!reg||r.region===reg)&&(!sow||r.sow===sow)&&(!from||!r.sort_date||r.sort_date>=from)&&(!to||!r.sort_date||r.sort_date<=to));
-  $('filterCount').textContent=fmt(filteredRows.length)+' records';
-  $('filterCount').className='status';
+  $('filterCount').textContent=fmt(filteredRows.length)+' records';$('filterCount').className='status';
   $('scopeLabel').textContent=[op||'All operators',reg||'All regions',sow||'All SOW'].join(' · ');
   renderAll();
 }
-
 function aggregate(rows){
   const mos=rows.filter(r=>r.mos_done).length,install=rows.filter(r=>r.install_done).length,integ=rows.filter(r=>r.integ_done).length,atp=rows.filter(r=>r.atp_done).length;
   const dk=rows.filter(r=>r.dism_keep),dd=rows.filter(r=>r.dism_drop),ds=rows.filter(r=>r.dism_scope);
   const dkC=dk.filter(r=>r.m08_done).length,ddC=dd.filter(r=>r.m08_done).length,dsC=ds.filter(r=>r.m08_done).length;
-  return{
-    total:rows.length,mos,install,integ,atp,gap:Math.max(0,mos-atp),
-    atpSubmittedOpen:rows.filter(r=>r.atp_submitted_open).length,notSubmittedAtp:rows.filter(r=>r.not_submitted_atp).length,
-    m08:rows.filter(r=>r.m08_done).length,m09:rows.filter(r=>r.m09_done).length,
-    dismKeepTotal:dk.length,dismKeepClosed:dkC,dismKeepOpen:dk.length-dkC,
-    dismDropTotal:dd.length,dismDropClosed:ddC,dismDropOpen:dd.length-ddC,
-    dismScopeTotal:ds.length,dismScopeClosed:dsC,dismGapOpen:ds.length-dsC,
-    remainingBacklog:rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('backlog')).length,
-    remainingFrontlog:rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('frontlog')).length
-  };
+  return{total:rows.length,mos,install,integ,atp,gap:Math.max(0,mos-atp),atpSubmittedOpen:rows.filter(r=>r.atp_submitted_open).length,notSubmittedAtp:rows.filter(r=>r.not_submitted_atp).length,m08:rows.filter(r=>r.m08_done).length,m09:rows.filter(r=>r.m09_done).length,dismKeepTotal:dk.length,dismKeepClosed:dkC,dismKeepOpen:dk.length-dkC,dismDropTotal:dd.length,dismDropClosed:ddC,dismDropOpen:dd.length-ddC,dismScopeTotal:ds.length,dismScopeClosed:dsC,dismGapOpen:ds.length-dsC,remainingBacklog:rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('backlog')).length,remainingFrontlog:rows.filter(r=>r.mos_done&&!r.atp_done&&r.category_norm.includes('frontlog')).length};
 }
-
 function renderChart(key,id,cfg){const c=$(id);if(!c)return;if(charts[key])charts[key].destroy();charts[key]=new Chart(c,cfg)}
 
 const donut3dExecPlugin={
@@ -1010,279 +867,208 @@ const donut3dExecPlugin={
     if(chart.config.type!=='doughnut')return;
     const {ctx}=chart,meta=chart.getDatasetMeta(0);if(!meta?.data?.length)return;
     ctx.save();
-    for(let l=14;l>=1;l--){
-      meta.data.forEach(arc=>{
-        const p=arc.getProps(['x','y','startAngle','endAngle','innerRadius','outerRadius'],true);
-        ctx.beginPath();
-        ctx.arc(p.x,p.y+l,p.outerRadius,p.startAngle,p.endAngle);
-        ctx.arc(p.x,p.y+l,p.innerRadius,p.endAngle,p.startAngle,true);
-        ctx.closePath();
-        ctx.fillStyle=l>11?'rgba(15,23,42,0.16)':'rgba(15,23,42,0.08)';
-        ctx.fill();
-      });
-    }
+    for(let l=14;l>=1;l--){meta.data.forEach(arc=>{const p=arc.getProps(['x','y','startAngle','endAngle','innerRadius','outerRadius'],true);ctx.beginPath();ctx.arc(p.x,p.y+l,p.outerRadius,p.startAngle,p.endAngle);ctx.arc(p.x,p.y+l,p.innerRadius,p.endAngle,p.startAngle,true);ctx.closePath();ctx.fillStyle=l>11?'rgba(15,23,42,0.16)':'rgba(15,23,42,0.08)';ctx.fill()})}
     ctx.restore();
   },
   afterDatasetDraw(chart){
     if(chart.config.type!=='doughnut'||!chart.config.options?.showSlicePct)return;
-    const {ctx}=chart,meta=chart.getDatasetMeta(0),data=chart.data.datasets[0].data||[];
-    const total=data.reduce((a,b)=>a+Number(b||0),0);
+    const {ctx}=chart,meta=chart.getDatasetMeta(0),data=chart.data.datasets[0].data||[],total=data.reduce((a,b)=>a+Number(b||0),0);
     if(!total)return;
-    ctx.save();
-    ctx.font='800 11px Inter,system-ui,sans-serif';
-    ctx.fillStyle='#ffffff';
-    ctx.textAlign='center';
-    ctx.textBaseline='middle';
-    meta.data.forEach((arc,i)=>{
-      const val=Number(data[i]||0),ratio=val/total*100;
-      if(ratio<6)return;
-      const p=arc.tooltipPosition();
-      ctx.shadowColor='rgba(15,23,42,0.6)';
-      ctx.shadowBlur=4;
-      ctx.fillText(`${ratio.toFixed(0)}%`,p.x,p.y);
-    });
+    ctx.save();ctx.font='800 11px Inter,system-ui,sans-serif';ctx.fillStyle='#ffffff';ctx.textAlign='center';ctx.textBaseline='middle';
+    meta.data.forEach((arc,i)=>{const val=Number(data[i]||0),ratio=val/total*100;if(ratio<6)return;const p=arc.tooltipPosition();ctx.shadowColor='rgba(15,23,42,0.6)';ctx.shadowBlur=4;ctx.fillText(`${ratio.toFixed(0)}%`,p.x,p.y)});
     ctx.restore();
   }
 };
 
 function renderAll(){
-  const a=aggregate(filteredRows);
-  const isTsel=$('operatorFilter').value==='TELKOMSEL';
-  $('kTotal').textContent=fmt(a.total);$('kMos').textContent=fmt(a.mos);$('kInstall').textContent=fmt(a.install);
-  $('kIntegration').textContent=fmt(a.integ);$('kAtp').textContent=fmt(a.atp);$('kGap').textContent=fmt(a.gap);
-  $('kProgress').textContent=pct(a.atp,a.mos);
-  $('kDismantleLabel').textContent=isTsel?'M-09 SIR Approved':'M-08b Dismantle Approved';
-  $('kDismantle').textContent=fmt(isTsel?a.m09:a.m08);
-  $('kDismantleSub').textContent=isTsel?'Dated M-09 SIR milestone sites':'Dated M-08b milestone sites';
-  $('thDismantleOrSir').textContent=isTsel?'M-09 SIR Approved':'Dismantle';
-  $('kDismantleKeep').textContent=fmt(a.dismKeepTotal);
-  $('kDismantleKeepSub').textContent=`Closed M-08b: ${fmt(a.dismKeepClosed)} · Open GAP: ${fmt(a.dismKeepOpen)}`;
-  $('kDismantleDrop').textContent=fmt(a.dismDropTotal);
-  $('kDismantleDropSub').textContent=`Closed M-08b: ${fmt(a.dismDropClosed)} · Open Drop GAP: ${fmt(a.dismDropOpen)}`;
-  $('kDismantleGapBadge').textContent=`Total Unclosed M-08b (Keep+Drop): ${fmt(a.dismGapOpen)}`;
-
-  $('remainingBacklogCount').textContent=fmt(a.remainingBacklog);
-  $('remainingFrontlogCount').textContent=fmt(a.remainingFrontlog);
-  $('atpSubmittedOpenCount').textContent=fmt(a.atpSubmittedOpen);
-  $('notSubmittedAtpCount').textContent=fmt(a.notSubmittedAtp);
-
-  renderTrendAndDonut(a);
-  renderSmartInsights(a);
-  renderDetailTable();
-  renderProductivityAndRevenue();
+  const a=aggregate(filteredRows);const isTsel=$('operatorFilter').value==='TELKOMSEL';
+  $('kTotal').textContent=fmt(a.total);$('kMos').textContent=fmt(a.mos);$('kInstall').textContent=fmt(a.install);$('kIntegration').textContent=fmt(a.integ);$('kAtp').textContent=fmt(a.atp);$('kGap').textContent=fmt(a.gap);$('kProgress').textContent=pct(a.atp,a.mos);
+  $('kDismantleLabel').textContent=isTsel?'M-09 SIR Approved':'M-08b Dismantle Approved';$('kDismantle').textContent=fmt(isTsel?a.m09:a.m08);$('kDismantleSub').textContent=isTsel?'Dated M-09 SIR milestone sites':'Dated M-08b milestone sites';$('thDismantleOrSir').textContent=isTsel?'M-09 SIR Approved':'Dismantle';
+  $('kDismantleKeep').textContent=fmt(a.dismKeepTotal);$('kDismantleKeepSub').textContent=`Closed M-08b: ${fmt(a.dismKeepClosed)} · Open GAP: ${fmt(a.dismKeepOpen)}`;
+  $('kDismantleDrop').textContent=fmt(a.dismDropTotal);$('kDismantleDropSub').textContent=`Closed M-08b: ${fmt(a.dismDropClosed)} · Open Drop GAP: ${fmt(a.dismDropOpen)}`;$('kDismantleGapBadge').textContent=`Total Unclosed M-08b (Keep+Drop): ${fmt(a.dismGapOpen)}`;
+  $('remainingBacklogCount').textContent=fmt(a.remainingBacklog);$('remainingFrontlogCount').textContent=fmt(a.remainingFrontlog);$('atpSubmittedOpenCount').textContent=fmt(a.atpSubmittedOpen);$('notSubmittedAtpCount').textContent=fmt(a.notSubmittedAtp);
+  renderTrendAndDonut(a);renderSmartInsights(a);renderDetailTable();renderProductivityAndRevenue();
 }
 
 function renderTrendAndDonut(a){
-  const byWeek=new Map();
-  const add=(dt,f)=>{if(!dt)return;const d=new Date(dt+'T00:00:00');if(isNaN(d))return;d.setDate(d.getDate()-d.getDay());const k=d.toISOString().slice(0,10);if(!byWeek.has(k))byWeek.set(k,{mos:0,atp:0});byWeek.get(k)[f]++};
+  const byWeek=new Map();const add=(dt,f)=>{if(!dt)return;const d=new Date(dt+'T00:00:00');if(isNaN(d))return;d.setDate(d.getDate()-d.getDay());const k=d.toISOString().slice(0,10);if(!byWeek.has(k))byWeek.set(k,{mos:0,atp:0});byWeek.get(k)[f]++};
   filteredRows.forEach(r=>{if(r.mos_done)add(asDateStr(r.mos_date??r.m_04_mos),'mos');if(r.atp_done)add(asDateStr(getFinalAtpRaw(r)),'atp')});
   const lbls=[...byWeek.keys()].sort();let cm=0,ca=0;const ms=[],as=[],ps=[];
   lbls.forEach(k=>{cm+=byWeek.get(k).mos;ca+=byWeek.get(k).atp;ms.push(cm);as.push(ca);ps.push(cm?Number((ca/cm*100).toFixed(1)):0)});
   renderChart('trend','trendChart',{type:'line',data:{labels:lbls,datasets:[{label:'Cumulative MOS',data:ms,borderColor:'#12b8d5',tension:.25,pointRadius:2,yAxisID:'yC'},{label:'Cumulative ATP',data:as,borderColor:'#16a477',tension:.25,pointRadius:2,yAxisID:'yC'},{label:'Progress %',data:ps,borderColor:'#e68a1e',tension:.25,pointRadius:2,yAxisID:'yP'}]},options:{responsive:true,maintainAspectRatio:false,scales:{yC:{type:'linear',position:'left',beginAtZero:true},yP:{type:'linear',position:'right',beginAtZero:true,max:100,ticks:{callback:v=>v+'%'},grid:{drawOnChartArea:false}}}}});
-
-  $('donutPct').textContent=`${a.total?Math.round(a.atp/a.total*100):0}%`;
-  $('donutAtpCount').textContent=fmt(a.atp);$('donutGapCount').textContent=fmt(a.gap);$('donutTotalCount').textContent=fmt(a.total);
+  $('donutPct').textContent=`${a.total?Math.round(a.atp/a.total*100):0}%`;$('donutAtpCount').textContent=fmt(a.atp);$('donutGapCount').textContent=fmt(a.gap);$('donutTotalCount').textContent=fmt(a.total);
   renderChart('approval','approvalChart',{type:'doughnut',plugins:[donut3dExecPlugin],data:{labels:['Approved (ATP)','Remaining'],datasets:[{data:a.total?[a.atp,Math.max(0,a.total-a.atp)]:[0,1],backgroundColor:['#10b981','#dbe4f0'],borderWidth:1.5}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',showSlicePct:false,plugins:{legend:{display:false}}}});
-
   const grp={};filteredRows.forEach(r=>{const rs=clean(r.region).replace(/\s+sumatera$/i,'').trim();const k=rs&&rs!=='Unassigned'?`${r.sow} (${rs})`:r.sow;(grp[k]??=[]).push(r)});
-  $('sowProgressList').innerHTML=Object.entries(grp).map(([lbl,rs])=>{
-    const isD=norm(lbl).includes('dismantle');const done=isD?rs.filter(x=>x.m08_done).length:rs.filter(x=>x.atp_done).length;
-    const den=isD?rs.length:(rs.filter(x=>x.mos_done).length||rs.length);const ratio=den?Math.min(100,done/den*100):0;
-    return `<div><div class="sow-item-head"><span>${esc(lbl)}</span><span>${ratio.toFixed(1)}%</span></div><div class="sow-bar-bg"><div class="sow-bar-fill" style="width:${ratio}%;background:${ratio>=90?'#10b981':'#f59e0b'}"></div></div></div>`;
-  }).join('')||'<div class="smallmuted">No records available.</div>';
+  $('sowProgressList').innerHTML=Object.entries(grp).map(([lbl,rs])=>{const isD=norm(lbl).includes('dismantle');const done=isD?rs.filter(x=>x.m08_done).length:rs.filter(x=>x.atp_done).length;const den=isD?rs.length:(rs.filter(x=>x.mos_done).length||rs.length);const ratio=den?Math.min(100,done/den*100):0;return `<div><div class="sow-item-head"><span>${esc(lbl)}</span><span>${ratio.toFixed(1)}%</span></div><div class="sow-bar-bg"><div class="sow-bar-fill" style="width:${ratio}%;background:${ratio>=90?'#10b981':'#f59e0b'}"></div></div></div>`}).join('')||'<div class="smallmuted">No records available.</div>';
 }
 
 function renderSmartInsights(a){
   const opVal=$('operatorFilter').value,mLbl=opVal==='TELKOMSEL'?'M-09 SIR Approved':(opVal==='XL SMART'?'M-10 ATP Approved L1':'M-10 ATP L1 / M-09 SIR');
   const unsub=filteredRows.filter(r=>r.not_submitted_atp);
   const ready=unsub.filter(r=>r.integ_done).length,inst=unsub.filter(r=>!r.integ_done&&r.install_done).length,mosO=unsub.filter(r=>!r.integ_done&&!r.install_done).length;
-  $('insightAtpPct').textContent=`${a.mos?(a.notSubmittedAtp/a.mos*100).toFixed(1):'0.0'}% of MOS`;
-  $('insightUnsubAtp').textContent=`${fmt(a.notSubmittedAtp)} Sites`;
-  $('insightUnsubAtpSubLabel').textContent=`Pending ${mLbl}`;
+  $('insightAtpPct').textContent=`${a.mos?(a.notSubmittedAtp/a.mos*100).toFixed(1):'0.0'}% of MOS`;$('insightUnsubAtp').textContent=`${fmt(a.notSubmittedAtp)} Sites`;$('insightUnsubAtpSubLabel').textContent=`Pending ${mLbl}`;
   $('statAtpReady').textContent=fmt(ready);$('statAtpInstalled').textContent=fmt(inst);$('statAtpMosOnly').textContent=fmt(mosO);
-  if(unsub.length){
-    const bs={},br={};unsub.forEach(r=>{bs[r.sow]=(bs[r.sow]||0)+1;br[r.region]=(br[r.region]||0)+1});
-    const ts=Object.entries(bs).sort((x,y)=>y[1]-x[1])[0],tr=Object.entries(br).sort((x,y)=>y[1]-x[1])[0];
-    $('insightUnsubAtpDetail').innerHTML=`Out of <b>${fmt(a.mos)}</b> MOS sites, <b>${fmt(unsub.length)}</b> sites have zero submission on <b>${mLbl}</b>. <b>${fmt(ready)}</b> are Integrated (ready to submit). Primary bottleneck: <b>${esc(ts[0])}</b> (${fmt(ts[1])}) in <b>${esc(tr[0])}</b>.`;
-    $('insightUnsubAtpSug').innerHTML=`<strong>Suggestion:</strong> Batch-submit ${mLbl} for the <b>${fmt(ready)}</b> Integrated sites, prioritizing <b>${esc(ts[0])}</b>.`;
-  }else{
-    $('insightUnsubAtpDetail').innerHTML=`All <b>${fmt(a.mos)}</b> MOS sites have submitted ${mLbl} or closed ATP.`;
-    $('insightUnsubAtpSug').innerHTML=`<strong>Suggestion:</strong> Focus on closing the remaining <b>${fmt(a.atpSubmittedOpen)}</b> open submissions.`;
-  }
-
-  $('insightM08Pct').textContent=`${a.dismScopeTotal?(a.dismGapOpen/a.dismScopeTotal*100).toFixed(1):'0.0'}% Open GAP`;
-  $('insightUnsubM08').textContent=`${fmt(a.dismGapOpen)} Sites`;
-  $('statM08KeepOpen').textContent=fmt(a.dismKeepOpen);$('statM08DropOpen').textContent=fmt(a.dismDropOpen);$('statM08Closed').textContent=fmt(a.dismScopeClosed);
+  if(unsub.length){const bs={},br={};unsub.forEach(r=>{bs[r.sow]=(bs[r.sow]||0)+1;br[r.region]=(br[r.region]||0)+1});const ts=Object.entries(bs).sort((x,y)=>y[1]-x[1])[0],tr=Object.entries(br).sort((x,y)=>y[1]-x[1])[0];$('insightUnsubAtpDetail').innerHTML=`Out of <b>${fmt(a.mos)}</b> MOS sites, <b>${fmt(unsub.length)}</b> sites have zero submission on <b>${mLbl}</b>. <b>${fmt(ready)}</b> are Integrated (ready to submit). Primary bottleneck: <b>${esc(ts[0])}</b> (${fmt(ts[1])}) in <b>${esc(tr[0])}</b>.`;$('insightUnsubAtpSug').innerHTML=`<strong>Suggestion:</strong> Batch-submit ${mLbl} for the <b>${fmt(ready)}</b> Integrated sites, prioritizing <b>${esc(ts[0])}</b>.`}
+  else{$('insightUnsubAtpDetail').innerHTML=`All <b>${fmt(a.mos)}</b> MOS sites have submitted ${mLbl} or closed ATP.`;$('insightUnsubAtpSug').innerHTML=`<strong>Suggestion:</strong> Focus on closing the remaining <b>${fmt(a.atpSubmittedOpen)}</b> open submissions.`}
+  $('insightM08Pct').textContent=`${a.dismScopeTotal?(a.dismGapOpen/a.dismScopeTotal*100).toFixed(1):'0.0'}% Open GAP`;$('insightUnsubM08').textContent=`${fmt(a.dismGapOpen)} Sites`;$('statM08KeepOpen').textContent=fmt(a.dismKeepOpen);$('statM08DropOpen').textContent=fmt(a.dismDropOpen);$('statM08Closed').textContent=fmt(a.dismScopeClosed);
   $('insightUnsubM08Detail').innerHTML=a.dismScopeTotal?`Total dismantle scope: <b>${fmt(a.dismScopeTotal)}</b> sites (Keep Open: <b>${fmt(a.dismKeepOpen)}</b>, Drop Open: <b>${fmt(a.dismDropOpen)}</b>).`:'No Dismantle Keep/Drop records in selection.';
   $('insightUnsubM08Sug').innerHTML=a.dismGapOpen>0?`<strong>Suggestion:</strong> Expedite BA handover &amp; warehouse return for <b>${a.dismDropOpen>=a.dismKeepOpen?'Dismantle Drop':'Dismantle Keep'}</b> to close M-08b.`:`<strong>Suggestion:</strong> All dismantle sites closed M-08b.`;
-
-  const stats=[...new Set(filteredRows.map(r=>r.sow))].map(s=>{
-    const ag=aggregate(filteredRows.filter(r=>r.sow===s)),isD=norm(s).includes('dismantle');
-    const pending=isD?ag.dismGapOpen:ag.gap,un=isD?ag.dismGapOpen:ag.notSubmittedAtp;
-    const den=isD?ag.dismScopeTotal:ag.mos,dn=isD?ag.dismScopeClosed:ag.atp,p=den?dn/den*100:100;
-    return{sow:s,pending,un,p,den,dn,score:(pending*2.5)+(un*1.5)+(100-p)};
-  }).filter(x=>x.pending>0||x.p<100).sort((x,y)=>y.score-x.score).slice(0,3);
+  const stats=[...new Set(filteredRows.map(r=>r.sow))].map(s=>{const ag=aggregate(filteredRows.filter(r=>r.sow===s)),isD=norm(s).includes('dismantle');const pending=isD?ag.dismGapOpen:ag.gap,un=isD?ag.dismGapOpen:ag.notSubmittedAtp;const den=isD?ag.dismScopeTotal:ag.mos,dn=isD?ag.dismScopeClosed:ag.atp,p=den?dn/den*100:100;return{sow:s,pending,un,p,den,dn,score:(pending*2.5)+(un*1.5)+(100-p)}}).filter(x=>x.pending>0||x.p<100).sort((x,y)=>y.score-x.score).slice(0,3);
   $('top3SowList').innerHTML=stats.length?stats.map((it,i)=>`<div class="top-sow-row"><span class="top-sow-rank rank-${i+1}">#${i+1}</span><div class="top-sow-info"><span class="top-sow-name">${esc(it.sow)}</span><span class="top-sow-sub">Unsubmitted: ${fmt(it.un)} · Done: ${fmt(it.dn)}/${fmt(it.den)}</span></div><div class="top-sow-badge"><span class="top-sow-gap">GAP ${fmt(it.pending)}</span><span class="top-sow-pct">${it.p.toFixed(1)}%</span></div></div>`).join(''):'<div class="smallmuted">All SOWs 100% complete.</div>';
   $('insightTopSowSug').innerHTML=stats.length?`<strong>Suggestion:</strong> Assign daily task force to Rank #1 <b>${esc(stats[0].sow)}</b> (GAP ${fmt(stats[0].pending)}).`:`<strong>Suggestion:</strong> Proceed with final handover audit.`;
 }
 
+function getProdColValue(g,col){
+  if(col==='mos')return String(g.mos);
+  if(col==='earned')return String(Math.round(g.earned));
+  return clean(g[col])||'—';
+}
+
+function openProdPopover(btn){
+  const col=btn.dataset.col,lbl=btn.dataset.label||col,pop=$('prodColPopover');
+  if(pop.classList.contains('show')&&activeProdPopCol===col){pop.classList.remove('show');activeProdPopCol='';return}
+  activeProdPopCol=col;
+  $('prodPopTitle').textContent=`Filter: ${lbl}`;
+  $('prodPopSearch').value='';
+  const uVals=[...new Set(lastProdBaseRows.map(g=>getProdColValue(g,col)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const curSet=prodColSelections[col]||new Set(uVals);
+  const drawList=()=>{
+    const q=clean($('prodPopSearch').value).toLowerCase();
+    const list=uVals.filter(v=>!q||v.toLowerCase().includes(q));
+    $('prodPopList').innerHTML=list.map(v=>`<label class="pop-item"><input type="checkbox" value="${esc(v)}" ${curSet.has(v)?'checked':''}><span>${esc(v)}</span></label>`).join('');
+    const bx=[...$('prodPopList').querySelectorAll('input')];
+    $('prodPopSelectAll').checked=bx.length>0&&bx.every(x=>x.checked);
+  };
+  drawList();
+  $('prodPopSearch').oninput=drawList;
+  $('prodPopSelectAll').onchange=e=>{
+    const checked=e.target.checked;
+    $('prodPopList').querySelectorAll('input').forEach(x=>{x.checked=checked;if(checked)curSet.add(x.value);else curSet.delete(x.value)});
+  };
+  $('prodPopList').onchange=e=>{
+    const inp=e.target;if(!inp||inp.type!=='checkbox')return;
+    if(inp.checked)curSet.add(inp.value);else curSet.delete(inp.value);
+    const bx=[...$('prodPopList').querySelectorAll('input')];
+    $('prodPopSelectAll').checked=bx.length>0&&bx.every(x=>x.checked);
+  };
+  $('prodPopSortAsc').onclick=()=>{prodActiveSort={col,dir:1};pop.classList.remove('show');renderProductivityAndRevenue()};
+  $('prodPopSortDesc').onclick=()=>{prodActiveSort={col,dir:-1};pop.classList.remove('show');renderProductivityAndRevenue()};
+  $('prodPopClear').onclick=()=>{delete prodColSelections[col];prodActiveSort={col:'period_latest',dir:-1};pop.classList.remove('show');renderProductivityAndRevenue()};
+  $('prodPopApply').onclick=()=>{
+    if(curSet.size===uVals.length)delete prodColSelections[col];
+    else prodColSelections[col]=new Set(curSet);
+    pop.classList.remove('show');renderProductivityAndRevenue();
+  };
+  const rc=btn.getBoundingClientRect();
+  pop.style.left=`${Math.min(window.innerWidth-268,Math.max(10,rc.right-255))}px`;
+  pop.style.top=`${Math.min(window.innerHeight-380,rc.bottom+6)}px`;
+  pop.classList.add('show');
+}
+
 function renderProductivityAndRevenue(){
-  const compF=$('perfCompanyFilter').value;
-  const tlF=clean($('perfTlFilter').value).toLowerCase();
-  const poCatF=$('perfPoCatFilter').value;
-  let perfRows=filteredRows.filter(r=>(!compF||r.company===compF)&&(!tlF||r.tl_account.toLowerCase().includes(tlF))&&(!poCatF||r.po_category===poCatF));
+  const compF=$('perfCompanyFilter').value,tlF=clean($('perfTlFilter').value).toLowerCase(),poCatF=$('perfPoCatFilter').value;
+  const perfRows=filteredRows.filter(r=>(!compF||r.company===compF)&&(!tlF||r.tl_account.toLowerCase().includes(tlF))&&(!poCatF||r.po_category===poCatF));
 
-  const activeTlSet=new Set();
-  perfRows.forEach(r=>{if(r.tl_account!=='Unassigned'&&r.tl_status==='active')activeTlSet.add(r.tl_key)});
-  const totalMos=perfRows.filter(r=>r.mos_done).length;
-  const totalEarned=perfRows.reduce((s,r)=>s+r.earned_po,0);
-  const totalPoScope=perfRows.reduce((s,r)=>s+r.po_amount,0);
-  const totReg=perfRows.reduce((s,r)=>s+(r.e_inst+r.e_integ+r.e_l1+r.e_l4),0);
-  const totDism=perfRows.reduce((s,r)=>s+r.e_dism_drop,0);
-
+  const activeTlSet=new Set();perfRows.forEach(r=>{if(r.tl_account!=='Unassigned'&&r.tl_status==='active')activeTlSet.add(r.tl_key)});
+  const totalMos=perfRows.filter(r=>r.mos_done).length,totalEarned=perfRows.reduce((s,r)=>s+r.earned_po,0),totalPoScope=perfRows.reduce((s,r)=>s+r.po_amount,0);
+  const totReg=perfRows.reduce((s,r)=>s+(r.e_inst+r.e_integ+r.e_l1+r.e_l4),0),totDism=perfRows.reduce((s,r)=>s+r.e_dism_drop,0);
   const tableRows=tlStatusFilter==='active'?perfRows.filter(r=>r.tl_status==='active'):perfRows;
 
   const map=new Map();
   tableRows.forEach(r=>{
     const per=getPeriodLabel(r.sort_date,periodMode);
     const key=[r.region,r.tl_account,r.company,r.po_category,per].join('||');
-    if(!map.has(key))map.set(key,{region:r.region,tl:r.tl_account,tlStatus:r.tl_status,company:r.company,poCat:r.po_category,period:per,sites:0,mos:0,eInst:0,eInteg:0,eL1:0,eL4:0,eDism:0,poTot:0,earned:0});
-    const g=map.get(key);
-    g.sites++;if(r.mos_done)g.mos++;
-    g.eInst+=r.e_inst;g.eInteg+=r.e_integ;g.eL1+=r.e_l1;g.eL4+=r.e_l4;g.eDism+=r.e_dism_drop;
-    g.poTot+=r.po_amount;g.earned+=r.earned_po;
+    if(!map.has(key))map.set(key,{key,region:r.region,tl:r.tl_account,tlStatus:r.tl_status,company:r.company,poCat:r.po_category,period:per,sites:0,mos:0,eInst:0,eInteg:0,eL1:0,eL4:0,eDism:0,poTot:0,earned:0});
+    const g=map.get(key);g.sites++;if(r.mos_done)g.mos++;g.eInst+=r.e_inst;g.eInteg+=r.e_integ;g.eL1+=r.e_l1;g.eL4+=r.e_l4;g.eDism+=r.e_dism_drop;g.poTot+=r.po_amount;g.earned+=r.earned_po;
   });
-  lastProdAgg=[...map.values()].sort((a,b)=>b.earned-a.earned);
+  lastProdBaseRows=[...map.values()];
 
-  $('pActiveTl').textContent=fmt(activeTlSet.size);
-  $('pActiveTlSub').textContent=tlMasterMap.size?`Synced with TL Master (${tlMasterMap.size} total)`:'Derived from tracker TL Account';
-  $('pTotalSites').textContent=fmt(perfRows.length);
-  $('pMosSitesSub').textContent=`MOS Completed: ${fmt(totalMos)}`;
-  const avgDen=activeTlSet.size||1;
-  $('pAvgPo').textContent=fmtRp(totalEarned/avgDen);
-  $('pTotalEarnedSub').textContent=`Total Earned: ${fmtCompactRp(totalEarned)}`;
-  const topRec=lastProdAgg[0];
-  $('pTopTl').textContent=topRec?topRec.tl:'—';
-  $('pTopTlSub').textContent=topRec?`${topRec.company} · ${fmtRp(topRec.earned)}`:'—';
+  const validPeriods=[...new Set(lastProdBaseRows.map(g=>g.period).filter(p=>p&&p!=='No Date'&&p!=='All Time'))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
+  const latestPeriod=validPeriods[0]||'';
 
-  $('prodCount').textContent=`${fmt(lastProdAgg.length)} grouped rows`;
-  $('prodRows').innerHTML=lastProdAgg.length?lastProdAgg.map((g,i)=>{
-    const rank=i+1;
-    const rankBadge=rank===1?`<span class="medal gold">1</span>`:rank===2?`<span class="medal silver">2</span>`:rank===3?`<span class="medal bronze">3</span>`:rank;
+  // Filter kolom pada tabel Productivity
+  let rows=lastProdBaseRows.filter(g=>{for(const [c,s] of Object.entries(prodColSelections)){if(!s.has(getProdColValue(g,c)))return false}return true});
+
+  // Sorting: default periode terbaru di atas, lalu urutan kolom jika dipilih
+  rows.sort((a,b)=>{
+    if(prodActiveSort.col==='period_latest'||!prodActiveSort.col){
+      const aL=a.period===latestPeriod?1:0,bL=b.period===latestPeriod?1:0;
+      if(aL!==bL)return bL-aL;
+      const pCmp=String(b.period).localeCompare(String(a.period),undefined,{numeric:true});
+      if(pCmp!==0)return pCmp;
+      return b.earned-a.earned;
+    }
+    const col=prodActiveSort.col;
+    if(col==='earned'||col==='mos')return (Number(a[col]||0)-Number(b[col]||0))*prodActiveSort.dir;
+    return getProdColValue(a,col).localeCompare(getProdColValue(b,col),undefined,{numeric:true})*prodActiveSort.dir;
+  });
+  lastProdRenderedRows=rows;
+
+  // Top 1-3 diambil dari Total Earned PO terbesar pada periode terbaru
+  const latestTop3Keys=new Set(rows.filter(g=>g.period===latestPeriod).sort((a,b)=>b.earned-a.earned).slice(0,3).map(g=>g.key));
+  const latestRankMap=new Map(rows.filter(g=>g.period===latestPeriod).sort((a,b)=>b.earned-a.earned).slice(0,3).map((g,idx)=>[g.key,idx+1]));
+
+  document.querySelectorAll('.prod-th-btn').forEach(b=>b.classList.toggle('active',Boolean(prodColSelections[b.dataset.col])||(prodActiveSort.col===b.dataset.col)));
+
+  $('pActiveTl').textContent=fmt(activeTlSet.size);$('pActiveTlSub').textContent=tlMasterMap.size?`Synced with TL Master (${tlMasterMap.size} total)`:'Derived from tracker TL Account';
+  $('pTotalSites').textContent=fmt(perfRows.length);$('pMosSitesSub').textContent=`MOS Completed: ${fmt(totalMos)}`;
+  const avgDen=activeTlSet.size||1;$('pAvgPo').textContent=fmtRp(totalEarned/avgDen);$('pTotalEarnedSub').textContent=`Total Earned: ${fmtCompactRp(totalEarned)}`;
+  const topLatest=rows.filter(g=>g.period===latestPeriod).sort((a,b)=>b.earned-a.earned)[0]||rows[0];
+  $('pTopTl').textContent=topLatest?topLatest.tl:'—';$('pTopTlSub').textContent=topLatest?`${topLatest.period} · ${fmtRp(topLatest.earned)}`:'—';
+
+  $('prodRankingNote').textContent=latestPeriod?`Latest period: ${latestPeriod} · Top 1–3 by Earned PO`:'Sorted by Earned PO';
+  $('prodCount').textContent=`${fmt(rows.length)} grouped rows`;
+  $('prodRows').innerHTML=rows.length?rows.map((g,i)=>{
+    let rankBadge=i+1;
+    if(latestRankMap.has(g.key)){
+      const rnk=latestRankMap.get(g.key);
+      const cls=rnk===1?'gold':rnk===2?'silver':'bronze';
+      rankBadge=`<span class="medal ${cls}">${rnk}</span>`;
+    }else if(latestTop3Keys.size===0&&i<3){
+      const cls=i===0?'gold':i===1?'silver':'bronze';
+      rankBadge=`<span class="medal ${cls}">${i+1}</span>`;
+    }
     const chip=g.tlStatus==='resign'?`<span class="status-chip resign">RESIGN</span>`:(g.tlStatus==='active'?`<span class="status-chip active">ACT</span>`:'');
-    return `<tr>
-      <td>${rankBadge}</td>
-      <td>${esc(g.region)}</td>
-      <td><b>${esc(g.tl)}</b>${chip}</td>
-      <td>${esc(g.company)}</td>
-      <td><span class="tag">${esc(g.poCat)}</span></td>
-      <td>${esc(g.period)}</td>
-      <td class="num">${fmt(g.mos)}</td>
-      <td class="num">${fmtRp(g.eInst)}</td>
-      <td class="num">${fmtRp(g.eInteg)}</td>
-      <td class="num">${fmtRp(g.eL1)}</td>
-      <td class="num">${fmtRp(g.eL4)}</td>
-      <td class="num">${fmtRp(g.eDism)}</td>
-      <td class="num"><b>${fmtRp(g.earned)}</b></td>
-    </tr>`;
+    return `<tr><td>${rankBadge}</td><td>${esc(g.region)}</td><td><b>${esc(g.tl)}</b>${chip}</td><td>${esc(g.company)}</td><td><span class="tag">${esc(g.poCat)}</span></td><td>${esc(g.period)}</td><td class="num">${fmt(g.mos)}</td><td class="num">${fmtRp(g.eInst)}</td><td class="num">${fmtRp(g.eInteg)}</td><td class="num">${fmtRp(g.eL1)}</td><td class="num">${fmtRp(g.eL4)}</td><td class="num">${fmtRp(g.eDism)}</td><td class="num"><b>${fmtRp(g.earned)}</b></td></tr>`;
   }).join(''):'<tr><td colspan="13" class="empty">No matching TL productivity records.</td></tr>';
 
-  // Top 10 TL Horizontal Bar Chart
-  const tlAgg={};
-  tableRows.forEach(r=>{tlAgg[r.tl_account]=(tlAgg[r.tl_account]||0)+r.earned_po});
+  // Top 10 TL Chart
+  const tlAgg={};tableRows.forEach(r=>{tlAgg[r.tl_account]=(tlAgg[r.tl_account]||0)+r.earned_po});
   const top10=Object.entries(tlAgg).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  renderChart('topTl','topTlChart',{
-    type:'bar',
-    data:{labels:top10.map(x=>x[0]),datasets:[{label:'Earned PO (Rp)',data:top10.map(x=>x[1]),backgroundColor:top10.map((_,i)=>i===0?'#e68a1e':'#18325e'),borderRadius:6}]},
-    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmtRp(c.raw)}}},scales:{x:{ticks:{callback:v=>fmtCompactRp(v)}}}}
-  });
+  renderChart('topTl','topTlChart',{type:'bar',data:{labels:top10.map(x=>x[0]),datasets:[{label:'Earned PO (Rp)',data:top10.map(x=>x[1]),backgroundColor:top10.map((_,i)=>i===0?'#e68a1e':'#18325e'),borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>fmtRp(c.raw)}}},scales:{x:{ticks:{callback:v=>fmtCompactRp(v)}}}}});
 
-  // 3D Donut Productivity: Milestone Earning Contribution
-  const mSum=[
-    perfRows.reduce((s,r)=>s+r.e_inst,0),
-    perfRows.reduce((s,r)=>s+r.e_integ,0),
-    perfRows.reduce((s,r)=>s+r.e_l1,0),
-    perfRows.reduce((s,r)=>s+r.e_l4,0),
-    totDism
-  ];
-  const mLabels=['Install (40%)','Integ (20%)','ATP L1/SIR (20%)','M-10 ATP (20%)','Dismantle Drop'];
-  const mColors=['#2563eb','#06b6d4','#f59e0b','#10b981','#475569'];
-  const mTotal=mSum.reduce((a,b)=>a+b,0);
+  // 3D Donut Productivity
+  const mSum=[perfRows.reduce((s,r)=>s+r.e_inst,0),perfRows.reduce((s,r)=>s+r.e_integ,0),perfRows.reduce((s,r)=>s+r.e_l1,0),perfRows.reduce((s,r)=>s+r.e_l4,0),totDism];
+  const mLabels=['Install (40%)','Integ (20%)','ATP L1/SIR (20%)','M-10 ATP (20%)','Dismantle Drop'],mColors=['#2563eb','#06b6d4','#f59e0b','#10b981','#475569'],mTotal=mSum.reduce((a,b)=>a+b,0);
   $('mPieCenterVal').textContent=fmtCompactRp(mTotal);
-  $('mPieLegendList').innerHTML=mLabels.map((lbl,i)=>{
-    const v=mSum[i]||0,p=mTotal?(v/mTotal*100).toFixed(1):'0.0';
-    return `<div class="donut-legend-item"><div class="donut-legend-left"><span class="donut-legend-dot" style="background:${mColors[i]}"></span><span class="donut-legend-name">${lbl}</span></div><div class="donut-legend-right"><span class="donut-legend-val">${fmtRp(v)}</span><span class="donut-legend-pct">${p}%</span></div></div>`;
-  }).join('');
-  renderChart('mPie','milestonePieChart',{
-    type:'doughnut',plugins:[donut3dExecPlugin],
-    data:{labels:mLabels,datasets:[{data:mTotal?mSum:[1],backgroundColor:mTotal?mColors:['#e2e8f0'],borderWidth:2,borderColor:'#ffffff',hoverOffset:8}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',showSlicePct:mTotal>0,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)} (${mTotal?(c.raw/mTotal*100).toFixed(1):0}%)`}}}}
-  });
+  $('mPieLegendList').innerHTML=mLabels.map((lbl,i)=>{const v=mSum[i]||0,p=mTotal?(v/mTotal*100).toFixed(1):'0.0';return `<div class="donut-legend-item"><div class="donut-legend-left"><span class="donut-legend-dot" style="background:${mColors[i]}"></span><span class="donut-legend-name">${lbl}</span></div><div class="donut-legend-right"><span class="donut-legend-val">${fmtRp(v)}</span><span class="donut-legend-pct">${p}%</span></div></div>`}).join('');
+  renderChart('mPie','milestonePieChart',{type:'doughnut',plugins:[donut3dExecPlugin],data:{labels:mLabels,datasets:[{data:mTotal?mSum:[1],backgroundColor:mTotal?mColors:['#e2e8f0'],borderWidth:2,borderColor:'#ffffff',hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',showSlicePct:mTotal>0,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)} (${mTotal?(c.raw/mTotal*100).toFixed(1):0}%)`}}}}});
 
-  // ==================== REVENUE SUB-TAB ====================
-  $('revTotalEarned').textContent=fmtRp(totalEarned);
-  $('revTotalPoSub').textContent=`Total PO Scope: ${fmtRp(totalPoScope)}`;
-  $('revRegular').textContent=fmtRp(totReg);
-  $('revDismDrop').textContent=fmtRp(totDism);
-  $('revAchieveRate').textContent=pct(totalEarned,totalPoScope);
-  $('revRemainingSub').textContent=`Remaining PO: ${fmtRp(Math.max(0,totalPoScope-totalEarned))}`;
+  // Revenue Sub-tab
+  $('revTotalEarned').textContent=fmtRp(totalEarned);$('revTotalPoSub').textContent=`Total PO Scope: ${fmtRp(totalPoScope)}`;$('revRegular').textContent=fmtRp(totReg);$('revDismDrop').textContent=fmtRp(totDism);$('revAchieveRate').textContent=pct(totalEarned,totalPoScope);$('revRemainingSub').textContent=`Remaining PO: ${fmtRp(Math.max(0,totalPoScope-totalEarned))}`;
+  const byPer={};perfRows.forEach(r=>{const k=getPeriodLabel(r.sort_date,periodMode==='all'?'monthly':periodMode);byPer[k]=(byPer[k]||0)+r.earned_po});
+  const pKeys=Object.keys(byPer).filter(k=>k!=='No Date').sort();let cumR=0;const barR=[],lineR=[];pKeys.forEach(k=>{barR.push(byPer[k]);cumR+=byPer[k];lineR.push(cumR)});
+  renderChart('revTrend','revTrendChart',{data:{labels:pKeys,datasets:[{type:'bar',label:'Period Earned PO (Rp)',data:barR,backgroundColor:'#3478f6',borderRadius:5,yAxisID:'y1'},{type:'line',label:'Cumulative Revenue (Rp)',data:lineR,borderColor:'#e68a1e',backgroundColor:'#e68a1e',tension:.25,yAxisID:'y2'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmtRp(c.raw)}`}}},scales:{y1:{type:'linear',position:'left',ticks:{callback:v=>fmtCompactRp(v)}},y2:{type:'linear',position:'right',ticks:{callback:v=>fmtCompactRp(v)},grid:{drawOnChartArea:false}}}}});
 
-  const byPer={};
-  perfRows.forEach(r=>{const k=getPeriodLabel(r.sort_date,periodMode==='all'?'monthly':periodMode);byPer[k]=(byPer[k]||0)+r.earned_po});
-  const pKeys=Object.keys(byPer).filter(k=>k!=='No Date').sort();
-  let cumR=0;const barR=[],lineR=[];
-  pKeys.forEach(k=>{barR.push(byPer[k]);cumR+=byPer[k];lineR.push(cumR)});
-  renderChart('revTrend','revTrendChart',{
-    data:{labels:pKeys,datasets:[
-      {type:'bar',label:'Period Earned PO (Rp)',data:barR,backgroundColor:'#3478f6',borderRadius:5,yAxisID:'y1'},
-      {type:'line',label:'Cumulative Revenue (Rp)',data:lineR,borderColor:'#e68a1e',backgroundColor:'#e68a1e',tension:.25,yAxisID:'y2'}
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmtRp(c.raw)}`}}},scales:{y1:{type:'linear',position:'left',ticks:{callback:v=>fmtCompactRp(v)}},y2:{type:'linear',position:'right',ticks:{callback:v=>fmtCompactRp(v)},grid:{drawOnChartArea:false}}}}
-  });
-
-  // 3D Donut Revenue: Breakdown by PO Category
-  const byCat={};
-  perfRows.forEach(r=>{byCat[r.po_category]=(byCat[r.po_category]||0)+r.earned_po});
-  const catEntries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
-  const catTotal=catEntries.reduce((a,x)=>a+x[1],0);
-  const catColors=['#10b981','#f59e0b','#2563eb','#06b6d4','#64748b'];
+  const byCat={};perfRows.forEach(r=>{byCat[r.po_category]=(byCat[r.po_category]||0)+r.earned_po});
+  const catEntries=Object.entries(byCat).sort((a,b)=>b[1]-a[1]),catTotal=catEntries.reduce((a,x)=>a+x[1],0),catColors=['#10b981','#f59e0b','#2563eb','#06b6d4','#64748b'];
   $('revCatCenterVal').textContent=fmtCompactRp(catTotal);
-  $('revCatLegendList').innerHTML=catEntries.map((x,i)=>{
-    const v=x[1]||0,p=catTotal?(v/catTotal*100).toFixed(1):'0.0';
-    return `<div class="donut-legend-item"><div class="donut-legend-left"><span class="donut-legend-dot" style="background:${catColors[i%catColors.length]}"></span><span class="donut-legend-name">${esc(x[0])}</span></div><div class="donut-legend-right"><span class="donut-legend-val">${fmtRp(v)}</span><span class="donut-legend-pct">${p}%</span></div></div>`;
-  }).join('');
-  renderChart('revCat','revCatChart',{
-    type:'doughnut',plugins:[donut3dExecPlugin],
-    data:{labels:catEntries.map(x=>x[0]),datasets:[{data:catTotal?catEntries.map(x=>x[1]):[1],backgroundColor:catTotal?catColors:['#e2e8f0'],borderWidth:2,borderColor:'#ffffff',hoverOffset:8}]},
-    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',showSlicePct:catTotal>0,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)} (${catTotal?(c.raw/catTotal*100).toFixed(1):0}%)`}}}}
-  });
+  $('revCatLegendList').innerHTML=catEntries.map((x,i)=>{const v=x[1]||0,p=catTotal?(v/catTotal*100).toFixed(1):'0.0';return `<div class="donut-legend-item"><div class="donut-legend-left"><span class="donut-legend-dot" style="background:${catColors[i%catColors.length]}"></span><span class="donut-legend-name">${esc(x[0])}</span></div><div class="donut-legend-right"><span class="donut-legend-val">${fmtRp(v)}</span><span class="donut-legend-pct">${p}%</span></div></div>`}).join('');
+  renderChart('revCat','revCatChart',{type:'doughnut',plugins:[donut3dExecPlugin],data:{labels:catEntries.map(x=>x[0]),datasets:[{data:catTotal?catEntries.map(x=>x[1]):[1],backgroundColor:catTotal?catColors:['#e2e8f0'],borderWidth:2,borderColor:'#ffffff',hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'58%',showSlicePct:catTotal>0,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.label}: ${fmtRp(c.raw)} (${catTotal?(c.raw/catTotal*100).toFixed(1):0}%)`}}}}});
 
   const revMap=new Map();
-  perfRows.forEach(r=>{
-    const k=[r.region,r.tl_account,r.company,r.po_category].join('||');
-    if(!revMap.has(k))revMap.set(k,{region:r.region,tl:r.tl_account,tlStatus:r.tl_status,company:r.company,poCat:r.po_category,sites:0,mos:0,poTot:0,earned:0});
-    const g=revMap.get(k);g.sites++;if(r.mos_done)g.mos++;g.poTot+=r.po_amount;g.earned+=r.earned_po;
-  });
+  perfRows.forEach(r=>{const k=[r.region,r.tl_account,r.company,r.po_category].join('||');if(!revMap.has(k))revMap.set(k,{region:r.region,tl:r.tl_account,tlStatus:r.tl_status,company:r.company,poCat:r.po_category,sites:0,mos:0,poTot:0,earned:0});const g=revMap.get(k);g.sites++;if(r.mos_done)g.mos++;g.poTot+=r.po_amount;g.earned+=r.earned_po});
   const revList=[...revMap.values()].sort((a,b)=>b.earned-a.earned);
   $('revCount').textContent=`${fmt(revList.length)} TL records`;
-  $('revRows').innerHTML=revList.length?revList.map((g,i)=>{
-    const rnk=i+1,b=rnk===1?`<span class="medal gold">1</span>`:rnk===2?`<span class="medal silver">2</span>`:rnk===3?`<span class="medal bronze">3</span>`:rnk;
-    const chip=g.tlStatus==='resign'?`<span class="status-chip resign">RESIGN</span>`:'';
-    return `<tr><td>${b}</td><td>${esc(g.region)}</td><td><b>${esc(g.tl)}</b>${chip}</td><td>${esc(g.company)}</td><td><span class="tag">${esc(g.poCat)}</span></td><td class="num">${fmt(g.sites)}</td><td class="num">${fmt(g.mos)}</td><td class="num">${fmtRp(g.poTot)}</td><td class="num"><b>${fmtRp(g.earned)}</b></td><td class="num">${pct(g.earned,g.poTot)}</td></tr>`;
-  }).join(''):'<tr><td colspan="10" class="empty">No revenue records available.</td></tr>';
+  $('revRows').innerHTML=revList.length?revList.map((g,i)=>{const rnk=i+1,b=rnk===1?`<span class="medal gold">1</span>`:rnk===2?`<span class="medal silver">2</span>`:rnk===3?`<span class="medal bronze">3</span>`:rnk;const chip=g.tlStatus==='resign'?`<span class="status-chip resign">RESIGN</span>`:'';return `<tr><td>${b}</td><td>${esc(g.region)}</td><td><b>${esc(g.tl)}</b>${chip}</td><td>${esc(g.company)}</td><td><span class="tag">${esc(g.poCat)}</span></td><td class="num">${fmt(g.sites)}</td><td class="num">${fmt(g.mos)}</td><td class="num">${fmtRp(g.poTot)}</td><td class="num"><b>${fmtRp(g.earned)}</b></td><td class="num">${pct(g.earned,g.poTot)}</td></tr>`}).join(''):'<tr><td colspan="10" class="empty">No revenue records available.</td></tr>';
 }
 
-// ==================== DETAILED SITE TABLE ====================
-function getColDisplayValue(r,col,isTsel){
-  if(col==='dismantle_col')return clean(isTsel?r.m09_date_display:r.dismantle_category)||'—';
-  if(col==='gap_val')return String(r.gap_val);
-  return clean(r[col])||'—';
-}
+// Detailed Site Table Popover
+function getColDisplayValue(r,col,isTsel){if(col==='dismantle_col')return clean(isTsel?r.m09_date_display:r.dismantle_category)||'—';if(col==='gap_val')return String(r.gap_val);return clean(r[col])||'—'}
 function openColPopover(btn){
   const col=btn.dataset.col,lbl=btn.dataset.label||col,pop=$('colPopover');
   if(pop.classList.contains('show')&&activePopCol===col){pop.classList.remove('show');activePopCol='';return}
-  activePopCol=col;const isTsel=$('operatorFilter').value==='TELKOMSEL';
-  $('popTitle').textContent=`Filter: ${lbl}`;
+  activePopCol=col;const isTsel=$('operatorFilter').value==='TELKOMSEL';$('popTitle').textContent=`Filter: ${lbl}`;
   const uVals=[...new Set(filteredRows.map(r=>getColDisplayValue(r,col,isTsel)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   const curSet=colSelections[col]||new Set(uVals);
   $('popList').innerHTML=uVals.map(v=>`<label class="pop-item"><input type="checkbox" value="${esc(v)}" ${curSet.has(v)?'checked':''}><span>${esc(v)}</span></label>`).join('');
@@ -1292,11 +1078,11 @@ function openColPopover(btn){
   $('popSortDesc').onclick=()=>{activeSort={col,dir:-1};pop.classList.remove('show');renderDetailTable()};
   $('popClear').onclick=()=>{delete colSelections[col];if(activeSort.col===col)activeSort={col:'',dir:1};pop.classList.remove('show');renderDetailTable()};
   $('popApply').onclick=()=>{const chk=[...$('popList').querySelectorAll('input:checked')].map(x=>x.value);if(chk.length===uVals.length)delete colSelections[col];else colSelections[col]=new Set(chk);pop.classList.remove('show');renderDetailTable()};
-  const rc=btn.getBoundingClientRect();pop.style.left=`${Math.min(window.innerWidth-262,Math.max(10,rc.right-250))}px`;pop.style.top=`${Math.min(window.innerHeight-360,rc.bottom+6)}px`;pop.classList.add('show');
+  const rc=btn.getBoundingClientRect();pop.style.left=`${Math.min(window.innerWidth-262,Math.max(10,rc.right-255))}px`;pop.style.top=`${Math.min(window.innerHeight-360,rc.bottom+6)}px`;pop.classList.add('show');
 }
 function renderDetailTable(){
   const isTsel=$('operatorFilter').value==='TELKOMSEL';
-  document.querySelectorAll('.th-btn').forEach(b=>b.classList.toggle('active',Boolean(colSelections[b.dataset.col])||activeSort.col===b.dataset.col));
+  document.querySelectorAll('.dt-th-btn').forEach(b=>b.classList.toggle('active',Boolean(colSelections[b.dataset.col])||activeSort.col===b.dataset.col));
   detailMatchedRows=filteredRows.filter(r=>{for(const [c,s] of Object.entries(colSelections)){if(!s.has(getColDisplayValue(r,c,isTsel)))return false}return true});
   if(activeSort.col){detailMatchedRows.sort((a,b)=>getColDisplayValue(a,activeSort.col,isTsel).localeCompare(getColDisplayValue(b,activeSort.col,isTsel),undefined,{numeric:true})*activeSort.dir)}
   $('tableCount').textContent=`${fmt(detailMatchedRows.length)} records`;
@@ -1309,61 +1095,35 @@ function openDetail(idx){
   $('detailModal').classList.add('show');
 }
 
-// ==================== TAB SWITCHING & EVENTS ====================
-document.querySelectorAll('.nav-tab').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-  const t=btn.dataset.mainTab;
-  $('tab-overview').classList.toggle('hidden',t!=='overview');
-  $('tab-performance').classList.toggle('hidden',t!=='performance');
-  if(t==='performance')renderProductivityAndRevenue();
-}));
-document.querySelectorAll('.sub-tab').forEach(btn=>btn.addEventListener('click',()=>{
-  document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-  const s=btn.dataset.subTab;
-  $('sub-productivity').classList.toggle('hidden',s!=='productivity');
-  $('sub-detailed').classList.toggle('hidden',s!=='detailed');
-  $('sub-revenue').classList.toggle('hidden',s!=='revenue');
-  $('perfFilters').classList.toggle('hidden',s==='detailed');
-  if(s==='productivity'||s==='revenue')renderProductivityAndRevenue();
-}));
-document.querySelectorAll('#periodModeToggle button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('#periodModeToggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-  periodMode=b.dataset.period;renderProductivityAndRevenue();
-}));
-document.querySelectorAll('#tlStatusToggle button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('#tlStatusToggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
-  tlStatusFilter=b.dataset.status;renderProductivityAndRevenue();
-}));
-
+// Events
+document.querySelectorAll('.nav-tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const t=btn.dataset.mainTab;$('tab-overview').classList.toggle('hidden',t!=='overview');$('tab-performance').classList.toggle('hidden',t!=='performance');if(t==='performance')renderProductivityAndRevenue()}));
+document.querySelectorAll('.sub-tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.sub-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const s=btn.dataset.subTab;$('sub-productivity').classList.toggle('hidden',s!=='productivity');$('sub-detailed').classList.toggle('hidden',s!=='detailed');$('sub-revenue').classList.toggle('hidden',s!=='revenue');$('perfFilters').classList.toggle('hidden',s==='detailed');if(s==='productivity'||s==='revenue')renderProductivityAndRevenue()}));
+document.querySelectorAll('#periodModeToggle button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#periodModeToggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');periodMode=b.dataset.period;renderProductivityAndRevenue()}));
+document.querySelectorAll('#tlStatusToggle button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tlStatusToggle button').forEach(x=>x.classList.remove('active'));b.classList.add('active');tlStatusFilter=b.dataset.status;renderProductivityAndRevenue()}));
 ['perfCompanyFilter','perfPoCatFilter'].forEach(id=>$(id).addEventListener('change',renderProductivityAndRevenue));
 $('perfTlFilter').addEventListener('input',renderProductivityAndRevenue);
 $('clearTlFilter').addEventListener('click',()=>{$('perfTlFilter').value='';renderProductivityAndRevenue()});
 ['operatorFilter','regionFilter','sowFilter','dateFrom','dateTo'].forEach(id=>$(id).addEventListener('change',applyFilters));
-$('resetFilters').addEventListener('click',()=>{$('operatorFilter').value='';$('regionFilter').value='';$('sowFilter').value='';$('dateFrom').value='';$('dateTo').value='';$('perfCompanyFilter').value='';$('perfTlFilter').value='';$('perfPoCatFilter').value='';applyFilters()});
+$('resetFilters').addEventListener('click',()=>{$('operatorFilter').value='';$('regionFilter').value='';$('sowFilter').value='';$('dateFrom').value='';$('dateTo').value='';$('perfCompanyFilter').value='';$('perfTlFilter').value='';$('perfPoCatFilter').value='';prodColSelections={};prodActiveSort={col:'period_latest',dir:-1};applyFilters()});
+$('prodReset').addEventListener('click',()=>{prodColSelections={};prodActiveSort={col:'period_latest',dir:-1};renderProductivityAndRevenue()});
 $('refreshBtn').addEventListener('click',()=>loadData());
 $('openAuthBtn').addEventListener('click',()=>{$('authMsg').textContent='';$('authModal').classList.add('show')});
 $('closeAuthModal').addEventListener('click',()=>$('authModal').classList.remove('show'));
-$('authForm').addEventListener('submit',async e=>{
-  e.preventDefault();if(!sb)return;
-  const {data,error}=await sb.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});
-  if(error){$('authMsg').textContent='Login failed: '+error.message;$('authMsg').className='status bad';return}
-  user=data.user;if(!(await checkAdmin())){await sb.auth.signOut();user=null;updateAuthUI();$('authMsg').textContent='Not an admin account.';$('authMsg').className='status bad';return}
-  $('authModal').classList.remove('show');$('adminPassword').value='';
-});
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();if(!sb)return;const {data,error}=await sb.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});if(error){$('authMsg').textContent='Login failed: '+error.message;$('authMsg').className='status bad';return}user=data.user;if(!(await checkAdmin())){await sb.auth.signOut();user=null;updateAuthUI();$('authMsg').textContent='Not an admin account.';$('authMsg').className='status bad';return}$('authModal').classList.remove('show');$('adminPassword').value=''});
 $('logoutBtn').addEventListener('click',async()=>{if(sb)await sb.auth.signOut();user=null;isAdmin=false;updateAuthUI()});
-document.querySelectorAll('.th-btn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openColPopover(b)}));
-document.addEventListener('click',e=>{const p=$('colPopover');if(p.classList.contains('show')&&!p.contains(e.target)&&!e.target.closest('.th-btn')){p.classList.remove('show');activePopCol=''}});
+document.querySelectorAll('.dt-th-btn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openColPopover(b)}));
+document.querySelectorAll('.prod-th-btn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openProdPopover(b)}));
+document.addEventListener('click',e=>{
+  const p=$('colPopover');if(p.classList.contains('show')&&!p.contains(e.target)&&!e.target.closest('.dt-th-btn')){p.classList.remove('show');activePopCol=''}
+  const pp=$('prodColPopover');if(pp.classList.contains('show')&&!pp.contains(e.target)&&!e.target.closest('.prod-th-btn')){pp.classList.remove('show');activeProdPopCol=''}
+});
 $('dtReset').addEventListener('click',()=>{colSelections={};activeSort={col:'',dir:1};renderDetailTable()});
 $('siteRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-idx]');if(tr)openDetail(Number(tr.dataset.idx))});
 $('closeModal').addEventListener('click',()=>$('detailModal').classList.remove('show'));
 $('excelFile').addEventListener('change',handleExcelUpload);
 
 $('exportProdXlsx').addEventListener('click',()=>{
-  const ws=XLSX.utils.json_to_sheet(lastProdAgg.map((g,i)=>({
-    Rank:i+1,Delivery_Region:g.region,TL_Account:g.tl,TL_Status:g.tlStatus,Company:g.company,PO_Category:g.poCat,Period:g.period,
-    MOS_Sites:g.mos,Earned_Install_40:Math.round(g.eInst),Earned_Integ_20:Math.round(g.eInteg),Earned_L1_SIR_20:Math.round(g.eL1),
-    Earned_M10_ATP_20:Math.round(g.eL4),Earned_Dismantle_Drop:Math.round(g.eDism),Total_Earned_PO_Rp:Math.round(g.earned)
-  })));
+  const ws=XLSX.utils.json_to_sheet(lastProdRenderedRows.map((g,i)=>({Rank:i+1,Delivery_Region:g.region,TL_Account:g.tl,TL_Status:g.tlStatus,Company:g.company,PO_Category:g.poCat,Period:g.period,MOS_Sites:g.mos,Earned_Install_40:Math.round(g.eInst),Earned_Integ_20:Math.round(g.eInteg),Earned_L1_SIR_20:Math.round(g.eL1),Earned_M10_ATP_20:Math.round(g.eL4),Earned_Dismantle_Drop:Math.round(g.eDism),Total_Earned_PO_Rp:Math.round(g.earned)})));
   const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Productivity');XLSX.writeFile(wb,'productivity-ranking-sumatera.xlsx');
 });
 $('exportXlsx').addEventListener('click',()=>{
