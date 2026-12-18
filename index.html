@@ -173,6 +173,9 @@ th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
 
 #prodTable{min-width:100%;table-layout:auto}
 #prodTable th,#prodTable td{padding:8px 7px;font-size:11.5px}
+#prodTable tbody tr{cursor:pointer}
+#prodTable .tl-link{color:#0f4c81;font-weight:800;text-decoration:underline;text-decoration-color:rgba(15,76,129,.35);text-underline-offset:2px}
+#prodTable tbody tr:hover .tl-link{color:var(--blue)}
 #prodTable th.col-dism-drop{max-width:108px;white-space:normal;line-height:1.15}
 #prodTable th.col-dism-drop small{display:block;font-size:8.5px;font-weight:600;opacity:.82;margin-top:2px;letter-spacing:0}
 #prodTable .th-btn{height:20px;padding:0 5px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#e2e8f0}
@@ -207,7 +210,7 @@ tbody tr:hover{background:#f4f9ff}
 .tag{padding:4px 7px;border-radius:20px;background:#edf4ff;color:#3565a9;font-size:10px;font-weight:700}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 .footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;color:var(--muted);font-size:11px}
-.modal{position:fixed;inset:0;background:#0c1834a6;display:none;align-items:center;justify-content:center;padding:20px;z-index:25}
+.modal{position:fixed;inset:0;background:#0c1834a6;display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
 .modal.show{display:flex}
 .modalbox{background:white;border-radius:16px;max-width:850px;width:100%;max-height:85vh;overflow:auto;padding:20px;box-shadow:0 20px 50px rgba(10,20,45,.3)}
 .modalbox.sm{max-width:420px}
@@ -223,11 +226,41 @@ tbody tr:hover{background:#f4f9ff}
 .water:after{content:"";display:block;height:100%;width:45%;background:linear-gradient(90deg,transparent,var(--gold),var(--cyan),transparent);animation:flow 2.7s linear infinite}
 @keyframes flow{from{transform:translateX(-110%)}to{transform:translateX(240%)}}
 .smallmuted{font-size:10px;color:var(--muted)}
+
+/* TL Account Detail Drawer */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(10,20,42,.52);backdrop-filter:blur(2px);z-index:30;display:none;justify-content:flex-end}
+.drawer-backdrop.show{display:flex}
+.drawer-panel{width:min(940px,96vw);height:100%;background:#f8fafd;box-shadow:-16px 0 48px rgba(11,22,44,.28);display:flex;flex-direction:column;overflow:hidden;border-left:3px solid var(--gold)}
+.drawer-head{background:linear-gradient(110deg,#0f1d38 0%,#1a315a 100%);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.drawer-head h2{margin:0;font-size:17px;letter-spacing:.2px}
+.drawer-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.drawer-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;color:#e2e8f0}
+.drawer-body{padding:18px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;flex:1}
+.drawer-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.drawer-kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 4px 14px rgba(16,29,56,.04)}
+.drawer-kpi small{display:block;font-size:10px;font-weight:800;text-transform:uppercase;color:var(--muted);letter-spacing:.5px}
+.drawer-kpi b{display:block;font-size:17px;font-weight:900;color:var(--navy);margin-top:4px}
+.stacked-bar{display:flex;height:16px;width:100%;border-radius:999px;overflow:hidden;background:#e5eaf2;border:1px solid #d5deeb}
+.stacked-seg{height:100%;transition:width .3s ease}
+.milestone-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.ms-card{background:#f8fbff;border:1px solid #dce6f4;border-radius:11px;padding:11px 12px}
+.ms-card .ms-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#475569}
+.ms-card .ms-val{font-size:14.5px;font-weight:900;color:var(--navy);margin-top:5px}
+.ms-card .ms-pct{font-size:11px;font-weight:750;color:#0f766e;margin-top:2px}
+.dism-note{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:12px;font-weight:650}
+.drawer-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.drawer-search{border:1px solid #cbd5e1;border-radius:8px;padding:7px 11px;font-size:12.5px;min-width:220px;background:#fff}
+.pill-group{display:inline-flex;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff}
+.pill-group button{border:0;background:transparent;padding:7px 12px;font-size:11.5px;font-weight:750;color:#475569;cursor:pointer}
+.pill-group button.active{background:var(--navy);color:#fff}
+.badge-ok{display:inline-block;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#15803d;font-size:10.5px;font-weight:800}
+.badge-prog{display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#b45309;font-size:10.5px;font-weight:800}
+
 @media(max-width:1280px){.exec-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1100px){.insights-steps,.two,.two-eq{grid-template-columns:1fr}.top{flex-wrap:wrap}.topright{max-width:100%;justify-content:flex-start}}
-@media(max-width:1000px){.grid,.exec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.grid,.exec-grid,.drawer-kpis,.milestone-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.donut-exec-wrap{flex-direction:column;align-items:stretch}.donut-canvas-box{margin:auto}}
-@media(max-width:600px){.app{padding:10px}.top{flex-direction:column;align-items:flex-start}.grid,.exec-grid{grid-template-columns:1fr 1fr;gap:8px}.detailgrid{grid-template-columns:1fr}.donut-top{flex-direction:column;align-items:flex-start}.brandmark{width:64px;height:64px}.sum-logo-blink{height:64px;max-height:64px}}
+@media(max-width:600px){.app{padding:10px}.top{flex-direction:column;align-items:flex-start}.grid,.exec-grid,.drawer-kpis,.milestone-cards{grid-template-columns:1fr 1fr;gap:8px}.detailgrid{grid-template-columns:1fr}.donut-top{flex-direction:column;align-items:flex-start}.brandmark{width:64px;height:64px}.sum-logo-blink{height:64px;max-height:64px}}
 </style>
 </head>
 <body>
@@ -437,7 +470,7 @@ tbody tr:hover{background:#f4f9ff}
       <div class="sectionhead">
         <h2>TL Account Productivity &amp; PO Earnings Ranking</h2>
         <div style="display:flex;align-items:center;gap:10px">
-          <small id="prodRankingNote">Latest period first · Top 1–3 by Earned PO</small>
+          <small id="prodRankingNote">Latest period first · Click TL row to open drawer</small>
           <button class="btn secondary" id="prodReset" type="button" style="padding:5px 10px;font-size:11px">Reset Table Filters</button>
         </div>
       </div>
@@ -464,7 +497,7 @@ tbody tr:hover{background:#f4f9ff}
             <tbody id="prodRows"><tr><td colspan="13" class="empty">Loading data...</td></tr></tbody>
           </table>
         </div>
-        <div class="footer"><span id="prodCount">0 rows</span><span>Note: Empty TOTAL PO AMOUNT automatically falls back to POSP + PO SP + PO SB (or Rp 0).</span></div>
+        <div class="footer"><span id="prodCount">0 rows</span><span>Tip: Klik TL Account / baris untuk membuka Detail Drawer.</span></div>
       </section>
     </div>
 
@@ -557,6 +590,72 @@ tbody tr:hover{background:#f4f9ff}
   <p class="smallmuted" style="margin:18px 3px">Data source: XL SMART South Sumatera, XL SMART Central Sumatera, Telkomsel South Sumatera, and TL Master sheets. Verify milestone definitions before operational sign-off.</p>
 </main>
 
+<!-- TL Account Detail Drawer -->
+<div class="drawer-backdrop" id="tlDrawer">
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawerTitle">TL Account Detail</h2>
+        <div class="drawer-meta" id="drawerMeta"></div>
+      </div>
+      <button type="button" class="btn secondary" id="closeDrawerBtn">Close</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-kpis">
+        <div class="drawer-kpi"><small>MOS Sites</small><b id="dMosCount">0</b></div>
+        <div class="drawer-kpi"><small>PO Scope (MOS)</small><b id="dPoScope">Rp 0</b></div>
+        <div class="drawer-kpi"><small>Earned PO</small><b id="dEarnedPo">Rp 0</b></div>
+        <div class="drawer-kpi"><small>Achievement</small><b id="dAchievePct">0%</b></div>
+      </div>
+
+      <div class="card">
+        <h3>Productivity &amp; Milestone Breakdown (Target 100%)</h3>
+        <div class="stacked-bar" id="dStackedBar"></div>
+        <div class="milestone-cards" id="dMilestoneCards"></div>
+        <div class="dism-note hidden" id="dDismNote"></div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:14px 16px;border-bottom:1px solid var(--line)">
+          <div class="drawer-toolbar">
+            <div>
+              <h3 style="margin:0">MOS Sitelist Table</h3>
+              <small class="smallmuted" id="dSiteCount">0 sites</small>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <input type="text" class="drawer-search" id="dSearchInput" placeholder="Cari Site ID / DU Name / SOW...">
+              <div class="pill-group" id="dStatusPills">
+                <button type="button" data-dstatus="all" class="active">All</button>
+                <button type="button" data-dstatus="progress">In Progress</button>
+                <button type="button" data-dstatus="approved">ATP Approved</button>
+              </div>
+              <button type="button" class="btn gold" id="dExportCsvBtn">Export CSV</button>
+            </div>
+          </div>
+        </div>
+        <div class="tablewrap clickable-rows" style="min-height:180px;max-height:360px">
+          <table style="min-width:780px">
+            <thead>
+              <tr>
+                <th>Site ID</th>
+                <th>DU Name</th>
+                <th>SOW</th>
+                <th>Install</th>
+                <th>Integ</th>
+                <th>ATP L1/SIR</th>
+                <th>ATP L4</th>
+                <th class="num">Earned PO</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="dSiteRows"><tr><td colspan="9" class="empty">No sites</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
 <!-- Popover Filter Column (Detailed Site Table) -->
 <div class="col-popover" id="colPopover">
   <div class="pop-title" id="popTitle">Filter Column</div>
@@ -615,6 +714,7 @@ let colSelections={},activeSort={col:'',dir:1},activePopCol='';
 let prodColSelections={},prodActiveSort={col:'period_latest',dir:-1},activeProdPopCol='';
 let periodMode='monthly',tlStatusFilter='active';
 let lastProdBaseRows=[],lastProdRenderedRows=[];
+let drawerContext=null,drawerStatusFilter='all',drawerFilteredSites=[];
 
 const $=id=>document.getElementById(id);
 const clean=v=>v===null||v===undefined?'':String(v).trim();
@@ -986,10 +1086,8 @@ function renderProductivityAndRevenue(){
   const validPeriods=[...new Set(lastProdBaseRows.map(g=>g.period).filter(p=>p&&p!=='No Date'&&p!=='All Time'))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
   const latestPeriod=validPeriods[0]||'';
 
-  // Filter kolom pada tabel Productivity
   let rows=lastProdBaseRows.filter(g=>{for(const [c,s] of Object.entries(prodColSelections)){if(!s.has(getProdColValue(g,c)))return false}return true});
 
-  // Sorting: default periode terbaru di atas, lalu urutan kolom jika dipilih
   rows.sort((a,b)=>{
     if(prodActiveSort.col==='period_latest'||!prodActiveSort.col){
       const aL=a.period===latestPeriod?1:0,bL=b.period===latestPeriod?1:0;
@@ -1004,19 +1102,31 @@ function renderProductivityAndRevenue(){
   });
   lastProdRenderedRows=rows;
 
-  // Top 1-3 diambil dari Total Earned PO terbesar pada periode terbaru
   const latestTop3Keys=new Set(rows.filter(g=>g.period===latestPeriod).sort((a,b)=>b.earned-a.earned).slice(0,3).map(g=>g.key));
   const latestRankMap=new Map(rows.filter(g=>g.period===latestPeriod).sort((a,b)=>b.earned-a.earned).slice(0,3).map((g,idx)=>[g.key,idx+1]));
 
   document.querySelectorAll('.prod-th-btn').forEach(b=>b.classList.toggle('active',Boolean(prodColSelections[b.dataset.col])||(prodActiveSort.col===b.dataset.col)));
 
+  // Akumulasi Earned PO per TL dari tableRows (sinkron dengan periodMode & tlStatusFilter)
+  const tlSumMap=new Map();
+  tableRows.forEach(r=>{
+    const k=r.tl_key||clean(r.tl_account).toLowerCase();
+    if(!k||k==='unassigned')return;
+    const cur=tlSumMap.get(k)||{tl:r.tl_account,earned:0};
+    cur.earned+=Number(r.earned_po||0);
+    tlSumMap.set(k,cur);
+  });
+  const topTlEntry=[...tlSumMap.values()].sort((a,b)=>b.earned-a.earned)[0];
+
   $('pActiveTl').textContent=fmt(activeTlSet.size);$('pActiveTlSub').textContent=tlMasterMap.size?`Synced with TL Master (${tlMasterMap.size} total)`:'Derived from tracker TL Account';
   $('pTotalSites').textContent=fmt(perfRows.length);$('pMosSitesSub').textContent=`MOS Completed: ${fmt(totalMos)}`;
   const avgDen=activeTlSet.size||1;$('pAvgPo').textContent=fmtRp(totalEarned/avgDen);$('pTotalEarnedSub').textContent=`Total Earned: ${fmtCompactRp(totalEarned)}`;
-  const topLatest=rows.filter(g=>g.period===latestPeriod).sort((a,b)=>b.earned-a.earned)[0]||rows[0];
-  $('pTopTl').textContent=topLatest?topLatest.tl:'—';$('pTopTlSub').textContent=topLatest?`${topLatest.period} · ${fmtRp(topLatest.earned)}`:'—';
+  $('pTopTl').textContent=topTlEntry?topTlEntry.tl:'—';
+  $('pTopTlSub').textContent=topTlEntry?`${periodMode==='all'?'All Time':(latestPeriod||'Selected')} · ${fmtRp(topTlEntry.earned)}`:'—';
 
-  $('prodRankingNote').textContent=latestPeriod?`Latest period: ${latestPeriod} · Top 1–3 by Earned PO`:'Sorted by Earned PO';
+  window.__perfDebug={perfRows,tableRows,rows,totalEarned,tlSumMap};
+
+  $('prodRankingNote').textContent=latestPeriod?`Latest period: ${latestPeriod} · Click TL row to open drawer`:'Sorted by Earned PO · Click TL row to open drawer';
   $('prodCount').textContent=`${fmt(rows.length)} grouped rows`;
   $('prodRows').innerHTML=rows.length?rows.map((g,i)=>{
     let rankBadge=i+1;
@@ -1029,7 +1139,7 @@ function renderProductivityAndRevenue(){
       rankBadge=`<span class="medal ${cls}">${i+1}</span>`;
     }
     const chip=g.tlStatus==='resign'?`<span class="status-chip resign">RESIGN</span>`:(g.tlStatus==='active'?`<span class="status-chip active">ACT</span>`:'');
-    return `<tr><td>${rankBadge}</td><td>${esc(g.region)}</td><td><b>${esc(g.tl)}</b>${chip}</td><td>${esc(g.company)}</td><td><span class="tag">${esc(g.poCat)}</span></td><td>${esc(g.period)}</td><td class="num">${fmt(g.mos)}</td><td class="num">${fmtRp(g.eInst)}</td><td class="num">${fmtRp(g.eInteg)}</td><td class="num">${fmtRp(g.eL1)}</td><td class="num">${fmtRp(g.eL4)}</td><td class="num">${fmtRp(g.eDism)}</td><td class="num"><b>${fmtRp(g.earned)}</b></td></tr>`;
+    return `<tr data-prod-idx="${i}"><td>${rankBadge}</td><td>${esc(g.region)}</td><td><span class="tl-link">${esc(g.tl)}</span>${chip}</td><td>${esc(g.company)}</td><td><span class="tag">${esc(g.poCat)}</span></td><td>${esc(g.period)}</td><td class="num">${fmt(g.mos)}</td><td class="num">${fmtRp(g.eInst)}</td><td class="num">${fmtRp(g.eInteg)}</td><td class="num">${fmtRp(g.eL1)}</td><td class="num">${fmtRp(g.eL4)}</td><td class="num">${fmtRp(g.eDism)}</td><td class="num"><b>${fmtRp(g.earned)}</b></td></tr>`;
   }).join(''):'<tr><td colspan="13" class="empty">No matching TL productivity records.</td></tr>';
 
   // Top 10 TL Chart
@@ -1063,6 +1173,95 @@ function renderProductivityAndRevenue(){
   $('revRows').innerHTML=revList.length?revList.map((g,i)=>{const rnk=i+1,b=rnk===1?`<span class="medal gold">1</span>`:rnk===2?`<span class="medal silver">2</span>`:rnk===3?`<span class="medal bronze">3</span>`:rnk;const chip=g.tlStatus==='resign'?`<span class="status-chip resign">RESIGN</span>`:'';return `<tr><td>${b}</td><td>${esc(g.region)}</td><td><b>${esc(g.tl)}</b>${chip}</td><td>${esc(g.company)}</td><td><span class="tag">${esc(g.poCat)}</span></td><td class="num">${fmt(g.sites)}</td><td class="num">${fmt(g.mos)}</td><td class="num">${fmtRp(g.poTot)}</td><td class="num"><b>${fmtRp(g.earned)}</b></td><td class="num">${pct(g.earned,g.poTot)}</td></tr>`}).join(''):'<tr><td colspan="10" class="empty">No revenue records available.</td></tr>';
 }
 
+// TL Account Detail Drawer
+function openTlDrawer(group){
+  if(!group)return;
+  drawerContext=group;
+  drawerStatusFilter='all';
+  $('dSearchInput').value='';
+  document.querySelectorAll('#dStatusPills button').forEach(b=>b.classList.toggle('active',b.dataset.dstatus==='all'));
+
+  const mosSites=filteredRows.filter(r=>
+    r.mos_done &&
+    r.tl_account===group.tl &&
+    r.region===group.region &&
+    r.company===group.company &&
+    r.po_category===group.poCat &&
+    getPeriodLabel(r.sort_date,periodMode)===group.period
+  );
+
+  const poScope=mosSites.reduce((s,r)=>s+r.po_amount,0);
+  const earnedPo=mosSites.reduce((s,r)=>s+r.earned_po,0);
+  const eInst=mosSites.reduce((s,r)=>s+r.e_inst,0);
+  const eInteg=mosSites.reduce((s,r)=>s+r.e_integ,0);
+  const eL1=mosSites.reduce((s,r)=>s+r.e_l1,0);
+  const eL4=mosSites.reduce((s,r)=>s+r.e_l4,0);
+  const eDism=mosSites.reduce((s,r)=>s+r.e_dism_drop,0);
+
+  $('drawerTitle').textContent=group.tl;
+  $('drawerMeta').innerHTML=[group.region,group.company,group.poCat,group.period,group.tlStatus.toUpperCase()].map(x=>`<span class="drawer-chip">${esc(x)}</span>`).join('');
+  $('dMosCount').textContent=fmt(mosSites.length);
+  $('dPoScope').textContent=fmtRp(poScope);
+  $('dEarnedPo').textContent=fmtRp(earnedPo);
+  $('dAchievePct').textContent=pct(earnedPo,poScope);
+
+  const denom=poScope||1;
+  const segs=[
+    {lbl:'Install (40%)',val:eInst,color:'#2563eb'},
+    {lbl:'Integ (20%)',val:eInteg,color:'#06b6d4'},
+    {lbl:'ATP L1/SIR (20%)',val:eL1,color:'#f59e0b'},
+    {lbl:'M-10 ATP (20%)',val:eL4,color:'#10b981'}
+  ];
+  $('dStackedBar').innerHTML=segs.map(s=>`<div class="stacked-seg" style="width:${Math.min(100,(s.val/denom)*100)}%;background:${s.color}" title="${s.lbl}: ${fmtRp(s.val)}"></div>`).join('');
+  $('dMilestoneCards').innerHTML=segs.map(s=>`<div class="ms-card"><div class="ms-top"><span>${s.lbl}</span><span style="color:${s.color}">●</span></div><div class="ms-val">${fmtRp(s.val)}</div><div class="ms-pct">${(s.val/denom*100).toFixed(1)}% of PO Scope</div></div>`).join('');
+
+  const dismNote=$('dDismNote');
+  if(eDism>0){
+    dismNote.classList.remove('hidden');
+    dismNote.textContent=`Dismantle Drop Earned PO (NE 30% · FE 30% · M-08b 40%): ${fmtRp(eDism)}`;
+  }else{
+    dismNote.classList.add('hidden');
+  }
+
+  drawerContext.mosSites=mosSites;
+  renderDrawerSitelist();
+  $('tlDrawer').classList.add('show');
+}
+
+function renderDrawerSitelist(){
+  if(!drawerContext)return;
+  const q=clean($('dSearchInput').value).toLowerCase();
+  drawerFilteredSites=(drawerContext.mosSites||[]).filter(r=>{
+    if(drawerStatusFilter==='approved'&&!r.atp_done)return false;
+    if(drawerStatusFilter==='progress'&&r.atp_done)return false;
+    if(!q)return true;
+    return [r.site_id,r.du_name,r.sow,r.milestone_status].some(v=>clean(v).toLowerCase().includes(q));
+  });
+  $('dSiteCount').textContent=`${fmt(drawerFilteredSites.length)} MOS sites`;
+  $('dSiteRows').innerHTML=drawerFilteredSites.length?drawerFilteredSites.map(r=>{
+    const l1Val=r.operator==='TELKOMSEL'?r.m09_date_display:(r.atp_l1_done?'Done':'—');
+    const badge=r.atp_done?'<span class="badge-ok">ATP Approved</span>':'<span class="badge-prog">In Progress</span>';
+    return `<tr data-site-id="${esc(r.site_id)}"><td><b>${esc(r.site_id)}</b></td><td>${esc(r.du_name)}</td><td><span class="tag">${esc(r.sow)}</span></td><td>${esc(r.install_display)}</td><td>${esc(r.integ_display)}</td><td>${esc(l1Val)}</td><td>${esc(r.atp_display)}</td><td class="num"><b>${fmtRp(r.earned_po)}</b></td><td>${badge}</td></tr>`;
+  }).join(''):'<tr><td colspan="9" class="empty">No MOS sites match filter.</td></tr>';
+}
+
+function exportDrawerCsv(){
+  if(!drawerFilteredSites.length)return;
+  const headers=['Site_ID','DU_Name','SOW','Operator','Region','Company','PO_Category','Period','MOS','Install','Integ','ATP_L1_SIR','ATP_L4','PO_Amount_Rp','Earned_PO_Rp','Status'];
+  const lines=[headers.join(',')];
+  drawerFilteredSites.forEach(r=>{
+    const l1Val=r.operator==='TELKOMSEL'?r.m09_date_display:(r.atp_l1_done?'Done':'');
+    const vals=[r.site_id,r.du_name,r.sow,r.operator,r.region,r.company,r.po_category,drawerContext?.period||'',r.mos_display,r.install_display,r.integ_display,l1Val,r.atp_display,Math.round(r.po_amount),Math.round(r.earned_po),r.atp_done?'ATP Approved':'In Progress'];
+    lines.push(vals.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(','));
+  });
+  const blob=new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`tl-mos-sitelist-${(drawerContext?.tl||'tl').replace(/[^a-z0-9_-]/gi,'_')}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
 // Detailed Site Table Popover
 function getColDisplayValue(r,col,isTsel){if(col==='dismantle_col')return clean(isTsel?r.m09_date_display:r.dismantle_category)||'—';if(col==='gap_val')return String(r.gap_val);return clean(r[col])||'—'}
 function openColPopover(btn){
@@ -1088,12 +1287,13 @@ function renderDetailTable(){
   $('tableCount').textContent=`${fmt(detailMatchedRows.length)} records`;
   $('siteRows').innerHTML=detailMatchedRows.length?detailMatchedRows.slice(0,300).map((r,i)=>`<tr data-idx="${i}"><td>${esc(r.operator)}</td><td>${esc(r.region)}</td><td><b>${esc(r.site_id)}</b></td><td>${esc(r.du_name)}</td><td><span class="tag">${esc(r.sow)}</span></td><td>${esc(r.tl_account)}</td><td>${esc(r.po_category)}</td><td>${esc(r.mos_display)}</td><td>${esc(r.install_display)}</td><td>${esc(r.integ_display)}</td><td>${esc(r.atp_display)}</td><td>${r.gap_val}</td><td>${esc(isTsel?r.m09_date_display:r.dismantle_category)}</td><td>${esc(r.milestone_status)}</td></tr>`).join(''):'<tr><td colspan="14" class="empty">No matching site records.</td></tr>';
 }
-function openDetail(idx){
-  const r=detailMatchedRows[idx];if(!r)return;
+function openDetailByRow(r){
+  if(!r)return;
   $('detailTitle').textContent=r.site_id||'Site Details';
   $('detailGrid').innerHTML=Object.entries(r).filter(([k])=>!['mos_done','install_done','integ_done','atp_done','atp_l1_done','atp_submitted_open','not_submitted_atp','m08_done','m09_done','dism_keep','dism_drop','dism_scope','gap_val','sort_date','category_norm','tl_key','e_inst','e_integ','e_l1','e_l4','e_ne','e_fe','e_m08','e_dism_drop'].includes(k)).map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><b>${esc(v??'—')}</b></div>`).join('');
   $('detailModal').classList.add('show');
 }
+function openDetail(idx){openDetailByRow(detailMatchedRows[idx])}
 
 // Events
 document.querySelectorAll('.nav-tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const t=btn.dataset.mainTab;$('tab-overview').classList.toggle('hidden',t!=='overview');$('tab-performance').classList.toggle('hidden',t!=='performance');if(t==='performance')renderProductivityAndRevenue()}));
@@ -1106,6 +1306,13 @@ $('clearTlFilter').addEventListener('click',()=>{$('perfTlFilter').value='';rend
 ['operatorFilter','regionFilter','sowFilter','dateFrom','dateTo'].forEach(id=>$(id).addEventListener('change',applyFilters));
 $('resetFilters').addEventListener('click',()=>{$('operatorFilter').value='';$('regionFilter').value='';$('sowFilter').value='';$('dateFrom').value='';$('dateTo').value='';$('perfCompanyFilter').value='';$('perfTlFilter').value='';$('perfPoCatFilter').value='';prodColSelections={};prodActiveSort={col:'period_latest',dir:-1};applyFilters()});
 $('prodReset').addEventListener('click',()=>{prodColSelections={};prodActiveSort={col:'period_latest',dir:-1};renderProductivityAndRevenue()});
+$('prodRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-prod-idx]');if(!tr)return;openTlDrawer(lastProdRenderedRows[Number(tr.dataset.prodIdx)])});
+$('closeDrawerBtn').addEventListener('click',()=>$('tlDrawer').classList.remove('show'));
+$('tlDrawer').addEventListener('click',e=>{if(e.target===$('tlDrawer'))$('tlDrawer').classList.remove('show')});
+$('dSearchInput').addEventListener('input',renderDrawerSitelist);
+document.querySelectorAll('#dStatusPills button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#dStatusPills button').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawerStatusFilter=b.dataset.dstatus;renderDrawerSitelist()}));
+$('dExportCsvBtn').addEventListener('click',exportDrawerCsv);
+$('dSiteRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-site-id]');if(!tr)return;const rec=drawerFilteredSites.find(x=>x.site_id===tr.dataset.siteId);if(rec)openDetailByRow(rec)});
 $('refreshBtn').addEventListener('click',()=>loadData());
 $('openAuthBtn').addEventListener('click',()=>{$('authMsg').textContent='';$('authModal').classList.add('show')});
 $('closeAuthModal').addEventListener('click',()=>$('authModal').classList.remove('show'));
