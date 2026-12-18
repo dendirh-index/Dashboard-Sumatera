@@ -174,6 +174,8 @@ th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
 #prodTable{min-width:100%;table-layout:auto}
 #prodTable th,#prodTable td{padding:8px 7px;font-size:11.5px}
 #prodTable tbody tr,#revRows tr{cursor:pointer}
+#revRows tr:hover{background:#eef6ff}
+#revRows .tl-link{pointer-events:none}
 .tl-link{color:#0f4c81;font-weight:800;text-decoration:underline;text-decoration-color:rgba(15,76,129,.35);text-underline-offset:2px}
 tbody tr:hover .tl-link{color:var(--blue)}
 #prodTable th.col-dism-drop{max-width:108px;white-space:normal;line-height:1.15}
@@ -210,7 +212,7 @@ tbody tr:hover{background:#f4f9ff}
 .tag{padding:4px 7px;border-radius:20px;background:#edf4ff;color:#3565a9;font-size:10px;font-weight:700}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 .footer{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 14px;color:var(--muted);font-size:11px}
-.modal{position:fixed;inset:0;background:#0c1834a6;display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
+.modal{position:fixed;inset:0;background:#0c1834a6;display:none;align-items:center;justify-content:center;padding:20px;z-index:10010}
 .modal.show{display:flex}
 .modalbox{background:white;border-radius:16px;max-width:850px;width:100%;max-height:85vh;overflow:auto;padding:20px;box-shadow:0 20px 50px rgba(10,20,45,.3)}
 .modalbox.sm{max-width:420px}
@@ -228,7 +230,7 @@ tbody tr:hover{background:#f4f9ff}
 .smallmuted{font-size:10px;color:var(--muted)}
 
 /* TL Account Detail Drawer */
-.drawer-backdrop{position:fixed;inset:0;background:rgba(10,20,42,.52);backdrop-filter:blur(2px);z-index:30;display:none;justify-content:flex-end}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(10,20,42,.52);backdrop-filter:blur(2px);z-index:9990;display:none;justify-content:flex-end}
 .drawer-backdrop.show{display:flex}
 .drawer-panel{width:min(1020px,97vw);height:100%;background:#f8fafd;box-shadow:-16px 0 48px rgba(11,22,44,.28);display:flex;flex-direction:column;overflow:hidden;border-left:3px solid var(--gold)}
 .drawer-head{background:linear-gradient(110deg,#0f1d38 0%,#1a315a 100%);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -811,7 +813,7 @@ function normalizeViewRow(r){
   const hasAnyAtpSub=operatorVal==='TELKOMSEL'?m09Done:atpL1Done;
 
   // Tanggal acuan revenue & filter: PRIORITAS MOS DATE agar PO Service Package MOS 2025 masuk 2025
-  const revenueDate=mosDateStr||(isDismDrop?(m08DateStr||asDateStr(r.dismantle_fe)||asDateStr(r.dismantle_ne)): '');
+  const revenueDate=mosDateStr||(isDismDrop?(m08DateStr||asDateStr(r.dismantle_fe)||asDateStr(r.dismantle_ne)):'');
   const sortDate=mosDateStr||asDateStr(atpRaw)||asDateStr(m09DateStr)||asDateStr(integRaw)||asDateStr(instRaw)||asDateStr(r.source_updated_at)||'';
 
   const tlAccount=clean(r.tl_account)||'Unassigned';
@@ -1204,7 +1206,7 @@ function renderProductivityAndRevenue(){
   const revMap=new Map();
   perfRows.forEach(r=>{
     const k=[r.region,r.tl_account,r.company,r.po_category].join('||');
-    if(!revMap.has(k))revMap.set(k,{region:r.region,tl:r.tl_account,tlStatus:r.tl_status,company:r.company,poCat:r.po_category,period:periodMode==='all'?'All Time':'Filtered MOS Period',sites:0,mos:0,poTot:0,earned:0,eInst:0,eInteg:0,eL1:0,eL4:0,eDism:0,allSites:[]});
+    if(!revMap.has(k))revMap.set(k,{region:r.region,tl:r.tl_account,tlStatus:r.tl_status,company:r.company,poCat:r.po_category,period:periodMode==='all'?'All Time':'MOS Based (Filtered)',sites:0,mos:0,poTot:0,earned:0,eInst:0,eInteg:0,eL1:0,eL4:0,eDism:0,allSites:[]});
     const g=revMap.get(k);
     g.allSites.push(r);
     g.sites++;
@@ -1276,6 +1278,28 @@ function openTlDrawer(group, opts={showAllSites:false}){
   drawerContext={...group,mosSites:sitesList};
   renderDrawerSitelist();
   $('tlDrawer').classList.add('show');
+}
+
+function openTlDrawerFromRevenue(group){
+  if(!group)return;
+  const tlKey=clean(group.tl).toLowerCase();
+  const regKey=clean(group.region).toLowerCase();
+  const compKey=clean(group.company).toLowerCase();
+  const poKey=clean(group.poCat).toLowerCase();
+
+  const sourcePool=(group.allSites&&group.allSites.length)
+    ?group.allSites
+    :allRows.filter(r=>
+        clean(r.tl_account).toLowerCase()===tlKey &&
+        clean(r.region).toLowerCase()===regKey &&
+        clean(r.company).toLowerCase()===compKey &&
+        clean(r.po_category).toLowerCase()===poKey
+      );
+
+  openTlDrawer(
+    {...group,period:group.period||'MOS Based (Filtered)',allSites:sourcePool},
+    {showAllSites:true}
+  );
 }
 
 function renderDrawerSitelist(){
@@ -1357,7 +1381,7 @@ $('clearTlFilter').addEventListener('click',()=>{$('perfTlFilter').value='';rend
 $('resetFilters').addEventListener('click',()=>{$('operatorFilter').value='';$('regionFilter').value='';$('sowFilter').value='';$('dateFrom').value='';$('dateTo').value='';$('perfCompanyFilter').value='';$('perfTlFilter').value='';$('perfPoCatFilter').value='';prodColSelections={};prodActiveSort={col:'period_latest',dir:-1};applyFilters()});
 $('prodReset').addEventListener('click',()=>{prodColSelections={};prodActiveSort={col:'period_latest',dir:-1};renderProductivityAndRevenue()});
 $('prodRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-prod-idx]');if(!tr)return;openTlDrawer(lastProdRenderedRows[Number(tr.dataset.prodIdx)],{showAllSites:false})});
-$('revRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-rev-idx]');if(!tr)return;openTlDrawer(lastRevRows[Number(tr.dataset.rev-idx)],{showAllSites:true})});
+$('revRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-rev-idx]');if(!tr)return;const group=lastRevRows[Number(tr.dataset.revIdx)];if(!group)return;openTlDrawerFromRevenue(group)});
 $('closeDrawerBtn').addEventListener('click',()=>$('tlDrawer').classList.remove('show'));
 $('tlDrawer').addEventListener('click',e=>{if(e.target===$('tlDrawer'))$('tlDrawer').classList.remove('show')});
 $('dSearchInput').addEventListener('input',renderDrawerSitelist);
